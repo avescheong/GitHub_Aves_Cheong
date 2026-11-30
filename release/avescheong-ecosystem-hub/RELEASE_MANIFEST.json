@@ -1,7 +1,7 @@
 {
   "package": "avescheong-ecosystem-hub",
   "version": "1.0.0",
-  "builtAt": "2026-11-30T11:53:02.221Z",
+  "builtAt": "2026-11-30T12:04:45.889Z",
   "owner": "Cheong Hon Loong (avescheong)",
   "contactEmail": "avescheong@gmail.com",
   "githubProfile": "https://github.com/avescheong",
@@ -11,7 +11,7 @@
     "Netlify (with netlify.toml pretty redirects)"
   ],
   "fileCount": 31,
-  "totalUnpackedBytes": 3914019,
+  "totalUnpackedBytes": 3914048,
   "files": [
     {
       "path": ".github/workflows/deploy-pages.yml",
@@ -25,8 +25,8 @@
     },
     {
       "path": "assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html",
-      "bytes": 132990,
-      "sha256": "5efd3c32260a8683dc756c33a8dcd9865a30b8da1a0acd59732eac1af2baeef9"
+      "bytes": 133019,
+      "sha256": "95fa4371a631d17760f1fc70c570bcf23e241efc363e0eb3a0de385e9576b7f2"
     },
     {
       "path": "assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg",
@@ -36,7 +36,7 @@
     {
       "path": "CHANGELOG.md",
       "bytes": 1866,
-      "sha256": "462ac20cc263ea3b3aa23de0e5ad110b261a32d71b6e8e27fa387ebe5bd47989"
+      "sha256": "ecf48a28b8c749d74e4b0a4f9faf9c8b13a2280ab60f646cbca1fb13523afead"
     },
     {
       "path": "css/layout.css",
@@ -66,12 +66,12 @@
     {
       "path": "ecosystem-registry.json",
       "bytes": 4176,
-      "sha256": "0b01665d7833d1c5d1547379d8ada8f085f9644ba029a612176da17a00231220"
+      "sha256": "67423795dcfddb502fb97bf73c406dd6216fd21c7cc1860f2878e8ea0ee22a78"
     },
     {
       "path": "index.html",
       "bytes": 42756,
-      "sha256": "4454203a15aa63ddd800eba0eca5cd2c7f164c2db40b5354f78812fdc7332e80"
+      "sha256": "7bb32394b7fac154f11dbde3186c05125a2155dda81278ae3aa469d4c9bba2a8"
     },
     {
       "path": "js/app.js",
@@ -116,7 +116,7 @@
     {
       "path": "js/registry.js",
       "bytes": 15575,
-      "sha256": "1aec8b3d57c9c3d3ca056a62674c44fe9a24c2b0394bacfbbc69a8846f765017"
+      "sha256": "cfe242c141b92e6eb7d5f9efd6c4f97c83ee35b9b5da996763affa801392ed54"
     },
     {
       "path": "js/store.js",
@@ -131,12 +131,12 @@
     {
       "path": "netlify.toml",
       "bytes": 972,
-      "sha256": "6a6d72a28e77c9f8de3e59844f17ffd91145ac8ed8e010d67969d0b551b023f6"
+      "sha256": "011bb4a1c57c9176c08493f718872ce5a34164530ad508838d153124b9240f83"
     },
     {
       "path": "README.md",
       "bytes": 25052,
-      "sha256": "4b64c7aeb0a6ade8b3465ad0771c198ac2acc83e451ae223e62147d91b48f0cb"
+      "sha256": "12c95a1a42ac91ff7100af86551a6de21703c3159324a060ed36a1aa0c02d8bc"
     },
     {
       "path": "src/assets/images/cloud_left_tropical_1795995864608.jpg",

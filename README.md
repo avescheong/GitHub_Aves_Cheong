@@ -52,7 +52,7 @@ When hosted on Netlify (using the included `netlify.toml`), clean vanity routes 
 | `/kai` | **Hero Kai Pythonia Adventures** | [kaipy.netlify.app](https://kaipy.netlify.app/) | `Hero-Kai-Pythonia-Adventures` | 🟢 Live |
 | `/studio` | **Hero Kai PYGameStudio** | [kaipystudio.netlify.app](https://kaipystudio.netlify.app/) | `Hero_Kai_Mini_Project_PYGameStudio` | 🟢 Live |
 | `/dashboard` | **Hero Kai Mission Dashboard** | [kaidash1.netlify.app](https://kaidash1.netlify.app/) | `Hero_Kai_Mini_Project_Dashboard` | 🟢 Live |
-| `/sanjie` | **San Jie Guardians Website & Comics** | [sanjie01.netlify.app](https://sanjie01.netlify.app/) | `San_Jie_Guardians_Website` & `San_Jie_Guardians_Core_Assets_With_Comics` | 🟢 Live |
+| `/sanjie` | **San Jie Guardians Website & Comics** | [sanjie26.netlify.app](https://sanjie26.netlify.app/) | `San_Jie_Guardians_Website` & `San_Jie_Guardians_Core_Assets_With_Comics` | 🟢 Live |
 | `/kindness` | **Kindness City** | [kindnesscity.netlify.app](https://kindnesscity.netlify.app/) | `Kindness_City_Website` | 🟢 Live |
 | `/github` | **Complete Repository Index** | [github.com/avescheong](https://github.com/avescheong?tab=repositories) | `avescheong` | 🟢 Live |
 
@@ -76,8 +76,8 @@ The portfolio organizes the curated baseline of **18 repositories** (plus any ne
 | [`Hero_Kai_Mini_Project_PYGameStudio`](https://github.com/avescheong/Hero_Kai_Mini_Project_PYGameStudio) 📌 | Browser game-building studio where kids learn Python by making games | JavaScript | [kaipystudio.netlify.app](https://kaipystudio.netlify.app/) |
 | [`Hero_Kai_Mini_Project_Dashboard`](https://github.com/avescheong/Hero_Kai_Mini_Project_Dashboard) 📌 | Student mission hub and mini-project progress launcher | JavaScript | [kaidash1.netlify.app](https://kaidash1.netlify.app/) |
 | [`Hero_Kai_Capybara_GO`](https://github.com/avescheong/Hero_Kai_Capybara_GO) | Hero Kai and companion image creator | HTML | Next deploy |
-| [`San_Jie_Guardians_Core_Assets_With_Comics`](https://github.com/avescheong/San_Jie_Guardians_Core_Assets_With_Comics) | San Jie Guardians core visual assets and comics showcase | HTML | [sanjie01.netlify.app](https://sanjie01.netlify.app/) |
-| [`San_Jie_Guardians_Website`](https://github.com/avescheong/San_Jie_Guardians_Website) | Live website for San Jie Class students — lessons applied in action | HTML | [sanjie01.netlify.app](https://sanjie01.netlify.app/) |
+| [`San_Jie_Guardians_Core_Assets_With_Comics`](https://github.com/avescheong/San_Jie_Guardians_Core_Assets_With_Comics) | San Jie Guardians core visual assets and comics showcase | HTML | [sanjie26.netlify.app](https://sanjie26.netlify.app/) |
+| [`San_Jie_Guardians_Website`](https://github.com/avescheong/San_Jie_Guardians_Website) | Live website for San Jie Class students — lessons applied in action | HTML | [sanjie26.netlify.app](https://sanjie26.netlify.app/) |
 
 ### Pillar 2 — AvEsLution Creative & Media Suite (`100% TypeScript Media Pipeline`)
 | Repository | Stage & Role | Stack | Deployment |
@@ -314,7 +314,7 @@ Drag and drop `release/avescheong-ecosystem-hub/` (or the `.zip` archive) onto [
 
 - **Phase 1 — Modular Foundation (Complete):** Standalone CSS/JS architecture, live GitHub sync, 2D Constellation auto-scaling, Kinetic 3D Atlas Motion Stage, unified 3D Elemental Cosmos bridge, San Jie Guardians live integration, and GitHub Pages/Netlify release packaging.
 - **Phase 2 — AvEsLution & Classroom Web Deploys (Next):** Deploy the next 5 interactive tools (`AvEsLution_Voice`, `AvEsLuTioN_Kinoframe`, `AvESLuTion_Hyperframe`, `Swift_Cut_Pro`, and `Spin_Wheel`) to Netlify and add their URLs to GitHub so the hub promotes them to Live automatically.
-- **Phase 3 — Ecosystem-Wide Cross-App Integration:** Embed the generated `hub-switcher.js` across `kaipy`, `kaipystudio`, `kaidash1`, `sanjie01`, `kindnesscity`, and all Phase-2 deployments, and pin the Master Hub URL directly to the GitHub profile bio.
+- **Phase 3 — Ecosystem-Wide Cross-App Integration:** Embed the generated `hub-switcher.js` across `kaipy`, `kaipystudio`, `kaidash1`, `sanjie26`, `kindnesscity`, and all Phase-2 deployments, and pin the Master Hub URL directly to the GitHub profile bio.
 
 ---
 

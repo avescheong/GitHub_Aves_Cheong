@@ -47,8 +47,8 @@
       "path": "/sanjie",
       "label": "San Jie Guardians",
       "repo": "San_Jie_Guardians_Website",
-      "url": "https://sanjie01.netlify.app/",
-      "host": "sanjie01.netlify.app",
+      "url": "https://sanjie26.netlify.app/",
+      "host": "sanjie26.netlify.app",
       "role": "San Jie Guardians class website & comics showcase",
       "status": 301,
       "live": true
@@ -107,7 +107,7 @@
       "repo": "San_Jie_Guardians_Core_Assets_With_Comics",
       "short": "San Jie Comics",
       "pillar": 1,
-      "url": "https://sanjie01.netlify.app/",
+      "url": "https://sanjie26.netlify.app/",
       "github": "https://github.com/avescheong/San_Jie_Guardians_Core_Assets_With_Comics"
     },
     {
@@ -115,7 +115,7 @@
       "repo": "San_Jie_Guardians_Website",
       "short": "San Jie Guardians",
       "pillar": 1,
-      "url": "https://sanjie01.netlify.app/",
+      "url": "https://sanjie26.netlify.app/",
       "github": "https://github.com/avescheong/San_Jie_Guardians_Website"
     },
     {

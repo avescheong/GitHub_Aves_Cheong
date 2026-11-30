@@ -278,7 +278,7 @@ test('deriveDeploymentStatus classifies Live, Beta, Maintenance, and fallback an
   assert.equal(anchor.detail, 'Verified Research Record');
 });
 
-test('San Jie Guardians Website and San Jie Comics both point to sanjie01.netlify.app and contact email is registered', () => {
+test('San Jie Guardians Website and San Jie Comics both point to sanjie26.netlify.app and contact email is registered', () => {
   assert.equal(CONTACT_EMAIL, 'avescheong@gmail.com');
   assert.equal(BASELINE_REGISTRY.contactEmail, 'avescheong@gmail.com');
 
@@ -287,12 +287,12 @@ test('San Jie Guardians Website and San Jie Comics both point to sanjie01.netlif
   assert.ok(website, 'sanjie-website should exist in baseline registry');
   assert.ok(comics, 'sanjie comics should exist in baseline registry');
   assert.equal(website.status, 'Live');
-  assert.equal(website.liveUrl, 'https://sanjie01.netlify.app/');
+  assert.equal(website.liveUrl, 'https://sanjie26.netlify.app/');
   assert.equal(comics.status, 'Live');
-  assert.equal(comics.liveUrl, 'https://sanjie01.netlify.app/');
+  assert.equal(comics.liveUrl, 'https://sanjie26.netlify.app/');
 
   const route = BASE_ROUTES.find((r) => r.id === 'sanjie-website');
   assert.ok(route, '/sanjie route should exist in BASE_ROUTES');
   assert.equal(route.path, '/sanjie');
-  assert.equal(route.url, 'https://sanjie01.netlify.app/');
+  assert.equal(route.url, 'https://sanjie26.netlify.app/');
 });
