@@ -9,6 +9,7 @@ All notable releases for the **avescheong Unified Ecosystem Master Hub** are doc
 - **3D Elemental Cosmos Parity & Security:** Updated baseline data and `PATHWAY_CHAINS` to 18 repos (`AvEsLuTioN_Kinoframe` + `San_Jie_Guardians_Website`), fixed the `/17 Repos` health monitor denominator, added HTML escaping / URL sanitization in inspector & directory modals, and hardened standalone GitHub sync.
 - **Workbench & Drop-in Switcher:** Fixed `highlightLine()` tokenization in `architecture.js`, added runnable `public/hub-switcher.js` (included in `release/`), synced Cosmos warp chips bidirectionally, raised `Ctrl+K` Quick Switcher above Fullscreen Cosmos (`z-index: 85`), and preserved single-layer `Escape` dismissal.
 - **Scroll, Atlas & Build Tooling:** Fixed desktop `#stats` counter scrub-reset in `hero-motion.js`, updated pre-hydration baseline counts in `index.html`, added `data-lenis-prevent` to scrollable modals/console, fixed Atlas `New` filter jump and card text clamping, upgraded `esbuild` to `^0.28.2` + `tsconfig.json` Node types, and made `vite.config.ts` / `build-release.mjs` subpath-safe and cross-platform.
+- **GitHub Pages & Ecosystem Sync:** Enabled GitHub Actions Pages deployment (`https://avescheong.github.io/GitHub_Aves_Cheong/`) and synchronized `README.md` Ecosystem Hub links, About descriptions, and `pillar-1`..`pillar-4` topics across all 19 public repositories.
 
 ## [1.0.0] — 2026-11-30
 

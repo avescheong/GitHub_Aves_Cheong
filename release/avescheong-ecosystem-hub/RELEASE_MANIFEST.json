@@ -1,7 +1,7 @@
 {
   "package": "avescheong-ecosystem-hub",
   "version": "1.0.1",
-  "builtAt": "2026-11-30T12:54:38.489Z",
+  "builtAt": "2026-11-30T23:56:29.475Z",
   "owner": "Cheong Hon Loong (avescheong)",
   "contactEmail": "avescheong@gmail.com",
   "githubProfile": "https://github.com/avescheong",
@@ -11,7 +11,7 @@
     "Netlify (with netlify.toml pretty redirects)"
   ],
   "fileCount": 32,
-  "totalUnpackedBytes": 3941760,
+  "totalUnpackedBytes": 3942030,
   "files": [
     {
       "path": ".github/workflows/deploy-pages.yml",
@@ -35,8 +35,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3276,
-      "sha256": "0b4433e2ce177c718632cd7a5fb4448a9ad3e548366f6d711e9ccc5900177082"
+      "bytes": 3546,
+      "sha256": "e04eb5583f893ce1b3a46efe0fe106d7353c28fe95278b8b4b38bc64c347fad0"
     },
     {
       "path": "css/layout.css",
