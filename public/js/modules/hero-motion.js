@@ -2,6 +2,15 @@
 // MODULE: HERO ATMOSPHERE, LENIS SCROLL, GSAP CHOREOGRAPHY & DYNAMIC COUNTS
 // ============================================================================
 
+import { summarizeLanguages, escapeHtml, sanitizeUrl } from '../github-sync.js';
+
+const PATHWAY_META = [
+  { code: 'A', pillar: 1, title: 'Pathway A · Pillar 1 (Hero Kai)' },
+  { code: 'B', pillar: 2, title: 'Pathway B · Pillar 2 (AvEsLution Suite)' },
+  { code: 'C', pillar: 3, title: 'Pathway C · Pillar 3 (AI Continuity OS)' },
+  { code: 'D', pillar: 4, title: 'Pathway D · Pillar 4 (Community + Real-World Anchor)' }
+];
+
 export const heroMotionModule = {
   id: 'hero-motion',
   mount(ctx) {
@@ -11,7 +20,7 @@ export const heroMotionModule = {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth <= 760;
 
-    let statsProgress = 0;
+    let statsProgress = reduce ? 1 : 0;
 
     // ------------------------------------------------------------------------
     // 1) SPLIT TEXT FOR WORD REVEALS
@@ -45,7 +54,7 @@ export const heroMotionModule = {
     document.querySelectorAll('.split').forEach(splitWords);
 
     // ------------------------------------------------------------------------
-    // 2) LIVE DYNAMIC COUNTS SYNCED FROM ECOSYSTEM STORE
+    // 2) LIVE DYNAMIC COUNTS + PATHWAYS ACCORDION SYNCED FROM ECOSYSTEM STORE
     // ------------------------------------------------------------------------
     function setSplitSafeText(el, text) {
       const innerWord = el.querySelector('.w');
@@ -53,9 +62,62 @@ export const heroMotionModule = {
       else el.textContent = String(text);
     }
 
+    function syncPathwayPanels(state) {
+      const panels = Array.from(document.querySelectorAll('#loop .panel'));
+      if (!panels.length) return;
+
+      panels.forEach((panel, idx) => {
+        const meta = PATHWAY_META[idx];
+        if (!meta) return;
+        const pillarRepos = state.registry.repos.filter((r) => r.pillar === meta.pillar);
+        const liveInPillar = pillarRepos.filter((r) => Boolean(r.liveUrl)).length;
+        const newRepos = pillarRepos.filter((r) => r.isNewFromGitHub || r.isSimulatedFuture);
+
+        const kickerEl = panel.querySelector('.step-kicker');
+        if (kickerEl) {
+          const liveNote = liveInPillar > 0 ? ` · ${liveInPillar} live` : '';
+          kickerEl.textContent = `${meta.title} · ${pillarRepos.length} repos${liveNote}`;
+        }
+
+        const linksWrap = panel.querySelector('.step-links');
+        if (linksWrap) {
+          linksWrap.querySelectorAll('[data-dynamic-step-link="true"]').forEach((el) => el.remove());
+
+          const existingHrefs = new Set(
+            Array.from(linksWrap.querySelectorAll('a')).map((a) => a.getAttribute('href') || '')
+          );
+
+          // Append up to 2 newly discovered/synced repos for this pillar cleanly
+          newRepos.slice(0, 2).forEach((repo) => {
+            const href = sanitizeUrl(repo.liveUrl || repo.github);
+            if (!href || existingHrefs.has(href)) return;
+            existingHrefs.add(href);
+            const a = document.createElement('a');
+            a.href = href;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'step-link-new';
+            a.dataset.dynamicStepLink = 'true';
+            a.textContent = `+ ${repo.short} ↗`;
+            linksWrap.appendChild(a);
+          });
+
+          if (newRepos.length > 2) {
+            const more = document.createElement('a');
+            more.href = '#atlas';
+            more.className = 'step-link-new';
+            more.dataset.dynamicStepLink = 'true';
+            more.textContent = `+${newRepos.length - 2} more in Atlas →`;
+            linksWrap.appendChild(more);
+          }
+        }
+      });
+    }
+
     function syncDynamicCounts(state) {
       const { total, live, pinned } = state.counts;
       const auditDate = state.registry.auditDate || '2026-11-30';
+      const topLangs = summarizeLanguages(state.registry.repos);
 
       document.querySelectorAll('[data-bind="repo-count"]').forEach((el) => {
         setSplitSafeText(el, total);
@@ -69,19 +131,23 @@ export const heroMotionModule = {
       document.querySelectorAll('[data-bind="audit-date"]').forEach((el) => {
         el.textContent = auditDate;
       });
+      document.querySelectorAll('[data-bind="top-languages"]').forEach((el) => {
+        el.textContent = topLangs;
+      });
 
       const statMap = { total, live, pinned };
       document.querySelectorAll('.card b[data-stat]').forEach((b) => {
         const key = b.dataset.stat;
         if (statMap[key] !== undefined) {
           b.dataset.to = String(statMap[key]);
-          if (statsProgress > 0) {
-            const dec = parseInt(b.dataset.dec, 10) || 0;
-            const suf = b.dataset.suf || '';
-            b.textContent = (statMap[key] * statsProgress).toFixed(dec) + suf;
-          }
+          const dec = parseInt(b.dataset.dec, 10) || 0;
+          const suf = b.dataset.suf || '';
+          const factor = statsProgress > 0 ? statsProgress : 1;
+          b.textContent = (statMap[key] * factor).toFixed(dec) + suf;
         }
       });
+
+      syncPathwayPanels(state);
     }
 
     syncDynamicCounts(store.getState());

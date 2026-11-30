@@ -1,10 +1,10 @@
 // ============================================================================
 // MODULE: INTERACTIVE ECOSYSTEM CONSTELLATION MAP & INSPECTOR
-// Subscribes to ecosystemStore so newly discovered GitHub repos & live URL
-// promotions render directly in the interactive node graph.
+// Powered by layoutConstellationNodes() so newly discovered GitHub repos (20,
+// 35, 50+) automatically expand pillar zones with zero node overlaps.
 // ============================================================================
 
-import { escapeHtml, sanitizeUrl } from '../github-sync.js';
+import { escapeHtml, sanitizeUrl, layoutConstellationNodes } from '../github-sync.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -22,19 +22,22 @@ function compactLang(lang) {
   return lang || 'Code';
 }
 
-function computeEdgePath(from, to) {
+function computeEdgePath(from, to, lowerOffsetY = 0) {
   const key = `${from.id}->${to.id}`;
   if (key === 'swift-cut->kindness-city') {
-    return `M ${from.x} ${from.y + 22} C ${from.x + 56} 454, ${to.x - 90} 454, ${to.x - 36} ${to.y + 22}`;
+    const midY = 454 + lowerOffsetY;
+    return `M ${from.x} ${from.y + 22} C ${from.x + 56} ${midY}, ${to.x - 90} ${midY}, ${to.x - 36} ${to.y + 22}`;
   }
   if (key === 'swift-cut->kai-adventures') {
-    return `M ${from.x} ${from.y - 22} C ${from.x - 52} 206, ${from.x - 168} 206, ${to.x} ${to.y + 22}`;
+    const midY = 206 + lowerOffsetY;
+    return `M ${from.x} ${from.y - 22} C ${from.x - 52} ${midY}, ${from.x - 168} ${midY}, ${to.x} ${to.y + 22}`;
   }
   if (key === 'agent-steward->kai-dashboard') {
-    return `M ${from.x + 74} ${from.y} C 640 278, 638 176, ${to.x} ${to.y + 22}`;
+    return `M ${from.x + 74} ${from.y} C 640 ${278 + lowerOffsetY}, 638 ${176 + lowerOffsetY * 0.5}, ${to.x} ${to.y + 22}`;
   }
   if (key === 'kai-dashboard->spin-wheel') {
-    return `M ${from.x + 28} ${from.y + 22} C 668 202, 720 202, ${to.x} ${to.y - 22}`;
+    const midY = 202 + lowerOffsetY * 0.65;
+    return `M ${from.x + 28} ${from.y + 22} C 668 ${midY}, 720 ${midY}, ${to.x} ${to.y - 22}`;
   }
   const dx = to.x - from.x;
   const dy = to.y - from.y;
@@ -68,22 +71,16 @@ export const constellationModule = {
     }
 
     function renderConstellation(state) {
-      const { allNodes, nodeById, selectedNodeId, activePathway, counts } = state;
+      const { registry, selectedNodeId, activePathway, counts } = state;
       svgEl.innerHTML = '';
 
-      // Automatically expand viewBox & pillar zone heights when live GitHub repos grow
-      const maxY = allNodes.reduce((acc, n) => Math.max(acc, Number(n.y || 0)), 384);
-      const lowerH = Math.max(208, (maxY - 214) + 38);
-      const vbHeight = Math.max(472, 214 + lowerH + 22);
-      svgEl.setAttribute('viewBox', `0 0 880 ${vbHeight}`);
+      const layout = layoutConstellationNodes(registry.repos, registry.anchorNode);
+      const { nodes: positionedNodes, zones, viewBoxHeight, lowerOffsetY } = layout;
+      const posById = Object.fromEntries(positionedNodes.map((n) => [n.id, n]));
+
+      svgEl.setAttribute('viewBox', `0 0 880 ${viewBoxHeight}`);
       svgEl.setAttribute('aria-label', `Interactive node graph connecting ${counts.total} repositories across 4 pillars`);
 
-      const zones = [
-        { x: 14, y: 10, w: 852, h: 192, tx: 28, ty: 28, text: `Pillar 1 · Hero Kai Pythonia (${counts.pillars[1]} repos)` },
-        { x: 14, y: 214, w: 388, h: lowerH, tx: 28, ty: 234, text: `Pillar 2 · AvEsLution Media Suite (${counts.pillars[2]})` },
-        { x: 416, y: 214, w: 220, h: lowerH, tx: 430, ty: 234, text: `Pillar 3 · AI Continuity OS (${counts.pillars[3]})` },
-        { x: 650, y: 214, w: 216, h: lowerH, tx: 664, ty: 234, text: `Pillar 4 · Community (${counts.pillars[4]} + Anchor)` }
-      ];
       zones.forEach((z) => {
         svgEl.appendChild(makeSvg('rect', {
           x: z.x, y: z.y, width: z.w, height: z.h, rx: 16, class: 'map-zone'
@@ -98,11 +95,11 @@ export const constellationModule = {
       svgEl.appendChild(edgesGroup);
       svgEl.appendChild(nodesGroup);
 
-      allNodes.forEach((from) => {
+      positionedNodes.forEach((from) => {
         (from.linksTo || []).forEach((targetId) => {
-          const to = nodeById[targetId];
+          const to = posById[targetId];
           if (!to) return;
-          const d = computeEdgePath(from, to);
+          const d = computeEdgePath(from, to, lowerOffsetY);
 
           const edgeInPathway = activePathway === 'all'
             ? (from.id === selectedNodeId || to.id === selectedNodeId)
@@ -118,7 +115,7 @@ export const constellationModule = {
         });
       });
 
-      allNodes.forEach((node) => {
+      positionedNodes.forEach((node) => {
         const inPathway = activePathway === 'all' || (node.pathway || []).includes(activePathway);
         const isSelected = node.id === selectedNodeId;
         const isAnchor = node.id === 'tgl-orcid';
@@ -131,7 +128,7 @@ export const constellationModule = {
               : 'is-next';
 
         const g = makeSvg('g', {
-          class: `map-node ${statusClass}${isSelected ? ' is-selected' : ''}${!inPathway ? ' is-dim' : ''}`,
+          class: `map-node ${statusClass}${isSelected ? ' is-selected' : ''}${!inPathway ? ' is-dim' : ''}${node.isNewFromGitHub ? ' is-new' : ''}`,
           tabindex: '0',
           role: 'button',
           'aria-label': `${node.name} — ${node.status}`
@@ -169,7 +166,7 @@ export const constellationModule = {
           y: node.y + 11.5,
           class: 'map-node-sub'
         });
-        sub.textContent = `${compactLang(node.language)} · ${node.status}`;
+        sub.textContent = `${compactLang(node.language)} · ${node.isSimulatedFuture ? 'Simulated' : node.status}`;
 
         g.appendChild(rect);
         g.appendChild(dot);
@@ -208,6 +205,7 @@ export const constellationModule = {
       const isAnchor = node.id === 'tgl-orcid';
       const safeLiveUrl = sanitizeUrl(node.liveUrl);
       const safeGithubUrl = sanitizeUrl(node.github);
+      const topics = Array.isArray(node.topics) ? node.topics.slice(0, 4) : [];
 
       inspectorEl.innerHTML = `
         <div class="inspector-top">
@@ -218,11 +216,17 @@ export const constellationModule = {
             <span aria-hidden="true">·</span>
             <span style="color:${node.status === 'Live' ? 'var(--olive)' : 'inherit'};font-weight:${node.status === 'Live' ? '600' : '500'}">${escapeHtml(node.status)}</span>
             ${node.pinned ? '<span aria-hidden="true">·</span><span>Pinned</span>' : ''}
-            ${node.isNewFromGitHub ? '<span aria-hidden="true">·</span><span class="repo-meta-new">Auto-Synced</span>' : ''}
+            ${node.isSimulatedFuture ? '<span aria-hidden="true">·</span><span class="repo-meta-new">Expansion Preview</span>' : (node.isNewFromGitHub ? '<span aria-hidden="true">·</span><span class="repo-meta-new">Auto-Synced</span>' : '')}
             ${node.pushedAt ? `<span aria-hidden="true">·</span><span class="repo-meta-updated">Updated ${escapeHtml(node.pushedAt)}</span>` : ''}
           </div>
           <h3 class="inspector-title">${escapeHtml(node.name)}</h3>
           <p class="inspector-role">${escapeHtml(node.role)}</p>
+
+          ${topics.length ? `
+            <div class="inspector-topics" aria-label="GitHub repository topics">
+              ${topics.map((t) => `<span class="inspector-topic">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          ` : ''}
 
           <div class="inspector-pathway">
             <span class="inspector-pathway-label">${escapeHtml(pathObj.name)}</span>

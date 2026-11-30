@@ -125,28 +125,28 @@
             <div class="card">
               <small>Public Repositories</small>
               <div class="card-stat-row">
-                <b data-stat="total" data-to="17" data-dec="0" data-suf="">0</b>
-                <span>HTML, JS, TypeScript &amp; Python</span>
+                <b data-stat="total" data-to="17" data-dec="0" data-suf="">17</b>
+                <span data-bind="top-languages">HTML, JS, TypeScript &amp; Python</span>
               </div>
             </div>
             <div class="card">
-              <small>Live Netlify Apps</small>
+              <small>Live Web Apps</small>
               <div class="card-stat-row">
-                <b data-stat="live" data-to="4" data-dec="0" data-suf="">0</b>
+                <b data-stat="live" data-to="4" data-dec="0" data-suf="">4</b>
                 <span>Ready to launch in browser</span>
               </div>
             </div>
             <div class="card">
               <small>Pinned Flagships</small>
               <div class="card-stat-row">
-                <b data-stat="pinned" data-to="6" data-dec="0" data-suf="">0</b>
+                <b data-stat="pinned" data-to="6" data-dec="0" data-suf="">6</b>
                 <span>Hero Kai &amp; AI Continuity OS</span>
               </div>
             </div>
             <div class="card">
               <small>Cross-Pillar Pathways</small>
               <div class="card-stat-row">
-                <b data-to="4" data-dec="0" data-suf="">0</b>
+                <b data-to="4" data-dec="0" data-suf="">4</b>
                 <span>Student, Media, AI &amp; Community</span>
               </div>
             </div>
@@ -162,6 +162,7 @@
                 <span>github/avescheong</span>
               </a>
               <a class="logo-item" href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">Hero Kai Live</a>
+              <a class="logo-item" href="https://sanjie01.netlify.app/" target="_blank" rel="noopener noreferrer">San Jie Guardians</a>
               <a class="logo-item" href="https://kindnesscity.netlify.app/" target="_blank" rel="noopener noreferrer">Kindness City</a>
               <a class="logo-item" href="https://tglenvironment.com/" target="_blank" rel="noopener noreferrer">TGL Environmental</a>
               <a class="logo-item" href="https://orcid.org/0000-0002-2785-7384" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2785-7384</a>
@@ -235,6 +236,7 @@
                   <a href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">kaipy.netlify.app ↗</a>
                   <a href="https://kaipystudio.netlify.app/" target="_blank" rel="noopener noreferrer">PYGameStudio ↗</a>
                   <a href="https://kaidash1.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard ↗</a>
+                  <a href="https://sanjie01.netlify.app/" target="_blank" rel="noopener noreferrer">San Jie Guardians ↗</a>
                 </div>
               </div>
             </div>
@@ -319,6 +321,8 @@
               </label>
               <button id="filterLiveBtn" class="toggle-btn" type="button" aria-pressed="false">Live Now</button>
               <button id="filterPinnedBtn" class="toggle-btn" type="button" aria-pressed="false">Pinned</button>
+              <button id="filterNewBtn" class="toggle-btn toggle-btn-new is-hidden" type="button" aria-pressed="false">New (0)</button>
+              <button id="sortLatestBtn" class="toggle-btn" type="button" aria-pressed="false">Latest</button>
             </div>
           </div>
 
@@ -403,7 +407,7 @@
                       <span class="layer-metric" id="layer3Metric">4 / 17 live</span>
                     </div>
                     <h3>ecosystem-registry.json synced with GitHub API</h3>
-                    <p>Pushing a new public repo or live URL to github.com/avescheong automatically updates the Master Hub, Constellation, and Switcher.</p>
+                    <p>Pushing a new public repo or live URL to github.com/avescheong automatically updates the Hub, Constellation, Atlas, Switcher, and 3D Cosmos together.</p>
                   </button>
                 </div>
 
@@ -458,7 +462,7 @@
             <article class="phase-card">
               <span class="phase-meta">Phase 3 · Cross-App Integration</span>
               <h4>Connect every live deployment</h4>
-              <p>Embed hub-switcher.js across kaipy, kaipystudio, kaidash1, kindnesscity, and newly deployed apps, and pin the Master Hub URL directly to the GitHub profile bio.</p>
+              <p>Embed hub-switcher.js across kaipy, kaipystudio, kaidash1, sanjie01, kindnesscity, and newly deployed apps, and pin the Master Hub URL directly to the GitHub profile bio.</p>
             </article>
           </div>
         </div>
@@ -479,7 +483,8 @@
           <h2 class="h2 split">Start exploring the ecosystem<br>in a single click.</h2>
           <p class="reveal">Jump into Hero Kai Pythonia, browse all <span data-bind="repo-count">17</span> repositories live-synced from GitHub, or inspect the Google Drive workspace and ORCID research record.</p>
           <div class="cta-actions reveal">
-            <a class="btn" href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer">Browse All <span data-bind="repo-count">17</span> Repos ↗</a>
+            <a class="btn" href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer">Browse All <span data-bind="repo-count">18</span> Repos ↗</a>
+            <a class="btn-link" href="mailto:avescheong@gmail.com">Contact · avescheong@gmail.com</a>
           </div>
         </div>
       </section>
@@ -541,6 +546,14 @@
             <span class="f-tip-meta">kaidash1.netlify.app</span>
           </span>
         </a>
+        <a class="f-link-item" href="https://sanjie01.netlify.app/" target="_blank" rel="noopener noreferrer" data-repo-id="sanjie-website" data-link-name="San Jie Guardians" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="sanjie01.netlify.app">
+          San Jie Guardians
+          <span class="f-link-tooltip" role="tooltip">
+            <span class="f-tip-dot" aria-hidden="true"></span>
+            <strong class="f-tip-state">Live</strong>
+            <span class="f-tip-meta">sanjie01.netlify.app</span>
+          </span>
+        </a>
         <a class="f-link-item" href="https://kindnesscity.netlify.app/" target="_blank" rel="noopener noreferrer" data-repo-id="kindness-city" data-link-name="Kindness City" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="kindnesscity.netlify.app">
           Kindness City
           <span class="f-link-tooltip" role="tooltip">
@@ -568,6 +581,10 @@
       </nav>
 
       <div class="f-social">
+        <a href="mailto:avescheong@gmail.com" aria-label="Email Cheong Hon Loong at avescheong@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>avescheong@gmail.com</span>
+        </a>
         <a href="https://github.com/avescheong" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
           <span>GitHub</span>
@@ -578,7 +595,7 @@
         </button>
       </div>
 
-      <p class="f-copy">&copy; 2026 Cheong Hon Loong (avescheong) · Penang, Malaysia · Unified <span data-bind="repo-count">17</span>-Repository Ecosystem Hub · Synced <span data-bind="audit-date">2026-11-30</span></p>
+      <p class="f-copy">&copy; 2026 Cheong Hon Loong (avescheong) · Penang, Malaysia · <a href="mailto:avescheong@gmail.com">avescheong@gmail.com</a> · Unified <span data-bind="repo-count">18</span>-Repository Ecosystem Hub · Synced <span data-bind="audit-date">2026-11-30</span></p>
     </footer>
   </div>
 

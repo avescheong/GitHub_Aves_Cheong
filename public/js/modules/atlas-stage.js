@@ -111,6 +111,7 @@ function getRepoMotionArtwork(repo) {
         <g class="rm-float"><circle cx="272" cy="42" r="14" fill="rgba(253,230,138,.4)"/></g>
       </svg>`;
     case 'sanjie':
+    case 'sanjie-website':
       return `<svg viewBox="0 0 360 140" aria-hidden="true">
         <g class="rm-float" style="animation-delay:0s"><rect x="46" y="28" width="84" height="84" rx="10" fill="rgba(110,231,183,.18)" stroke="#a7f3d0" stroke-width="1.5"/></g>
         <g class="rm-float" style="animation-delay:.4s"><rect x="142" y="20" width="84" height="96" rx="10" fill="rgba(253,230,138,.2)" stroke="#fde68a" stroke-width="1.6"/></g>
@@ -155,7 +156,33 @@ function getRepoMotionArtwork(repo) {
         <g class="rm-lantern" style="animation-delay:.7s"><rect x="170" y="28" width="24" height="34" rx="10" fill="#fde68a"/></g>
         <g class="rm-lantern" style="animation-delay:1.4s"><rect x="254" y="46" width="20" height="28" rx="8" fill="#fbbf24" opacity=".88"/></g>
       </svg>`;
-    default:
+    default: {
+      if (repo.pillar === 2) {
+        return `<svg viewBox="0 0 360 140" aria-hidden="true">
+          <g class="rm-spin" opacity=".68"><circle cx="180" cy="70" r="46" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="9 7"/></g>
+          <g class="rm-float" style="animation-delay:0s"><rect x="132" y="42" width="96" height="56" rx="12" fill="rgba(96,165,250,.22)" stroke="#dbeafe" stroke-width="1.6"/></g>
+          <path class="rm-dash" d="M36 70 H126 M234 70 H324" stroke="rgba(191,219,254,.55)" stroke-width="2" fill="none"/>
+        </svg>`;
+      }
+      if (repo.pillar === 3) {
+        return `<svg viewBox="0 0 360 140" aria-hidden="true">
+          <g class="rm-spin">
+            <circle cx="180" cy="70" r="44" fill="none" stroke="rgba(167,139,250,.48)" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <circle cx="180" cy="26" r="5.5" fill="#c4b5fd"/>
+            <circle cx="218" cy="92" r="5.5" fill="#6ee7b7"/>
+            <circle cx="142" cy="92" r="5.5" fill="#93c5fd"/>
+          </g>
+          <g class="rm-pulse"><circle cx="180" cy="70" r="15" fill="rgba(167,139,250,.28)" stroke="#c4b5fd" stroke-width="1.8"/></g>
+        </svg>`;
+      }
+      if (repo.pillar === 4) {
+        return `<svg viewBox="0 0 360 140" aria-hidden="true">
+          <path d="M0 108 Q90 88 180 106 T360 98 L360 140 L0 140 Z" fill="rgba(251,191,36,.2)"/>
+          <g class="rm-lantern" style="animation-delay:0s"><circle cx="110" cy="64" r="14" fill="rgba(253,230,138,.45)" stroke="#fde68a" stroke-width="1.4"/></g>
+          <g class="rm-lantern" style="animation-delay:.6s"><circle cx="180" cy="52" r="18" fill="rgba(56,189,248,.35)" stroke="#bae6fd" stroke-width="1.6"/></g>
+          <g class="rm-lantern" style="animation-delay:1.2s"><circle cx="250" cy="68" r="13" fill="rgba(110,231,183,.4)" stroke="#a7f3d0" stroke-width="1.4"/></g>
+        </svg>`;
+      }
       return `<svg viewBox="0 0 360 140" aria-hidden="true">
         <path d="M0 112 Q90 74 180 102 T360 88 L360 140 L0 140 Z" fill="rgba(52,211,153,.28)"/>
         <path class="rm-dash" d="M36 96 C106 42, 232 108, 324 38" fill="none" stroke="#a7f3d0" stroke-width="2.4"/>
@@ -163,6 +190,7 @@ function getRepoMotionArtwork(repo) {
         <g class="rm-float" style="animation-delay:.6s"><circle cx="196" cy="78" r="10" fill="#6ee7b7"/></g>
         <g class="rm-float" style="animation-delay:1.2s"><circle cx="288" cy="48" r="9" fill="#93c5fd"/></g>
       </svg>`;
+    }
   }
 }
 
@@ -170,6 +198,7 @@ function getRepoInteractivePrompt(repo) {
   switch (repo.id) {
     case 'kai-adventures': return { label: 'Ch. 1 · Print() Valley', hint: 'Click next chapter' };
     case 'sanjie': return { label: 'Comic Panel · 1 / 4', hint: 'Click next panel' };
+    case 'sanjie-website': return { label: 'San Jie Live · Chapter 1', hint: 'Click next lesson' };
     case 'spin-wheel': return { label: 'Classroom wheel ready', hint: 'Click to spin' };
     case 'traffic-light': return { label: 'if state == "AUTO":', hint: 'Click to cycle' };
     case 'ice-cream': return { label: 'for i in range(3):', hint: 'Click +scoop' };
@@ -341,9 +370,13 @@ function handleMotionCanvasInteract(canvas, repo) {
     return;
   }
 
-  if (repo.id === 'sanjie') {
+  if (repo.id === 'sanjie' || repo.id === 'sanjie-website') {
     const panel = (count % 4) + 1;
-    if (readout) readout.textContent = `Comic Panel · ${panel} / 4`;
+    if (readout) {
+      readout.textContent = repo.id === 'sanjie-website'
+        ? `San Jie Live · Lesson ${panel} / 4`
+        : `Comic Panel · ${panel} / 4`;
+    }
     return;
   }
 
@@ -392,12 +425,17 @@ export const atlasStageModule = {
     const githubSyncBtn = document.getElementById('githubSyncBtn');
     const githubSyncStatus = document.getElementById('githubSyncStatus');
 
+    const filterNewBtn = document.getElementById('filterNewBtn');
+    const sortLatestBtn = document.getElementById('sortLatestBtn');
+
     if (!repoGrid || !repoCountText) return;
 
     let atlasPillar = 'all';
     let atlasQuery = '';
     let atlasLiveOnly = false;
     let atlasPinnedOnly = false;
+    let atlasNewOnly = false;
+    let atlasSortMode = 'curated'; // 'curated' | 'latest'
     let atlasViewMode = 'motion';
     let activeDeckIdx = 0;
     let currentAtlasMatches = [];
@@ -410,6 +448,16 @@ export const atlasStageModule = {
 
     function syncFilterLabels(state) {
       const { total, pillars } = state.counts;
+      const newCount = state.registry.repos.filter((r) => r.isNewFromGitHub || r.isSimulatedFuture).length;
+      if (filterNewBtn) {
+        filterNewBtn.classList.toggle('is-hidden', newCount === 0);
+        filterNewBtn.textContent = `New (${newCount})`;
+        if (newCount === 0 && atlasNewOnly) {
+          atlasNewOnly = false;
+          filterNewBtn.classList.remove('is-active');
+          filterNewBtn.setAttribute('aria-pressed', 'false');
+        }
+      }
       const tabLabels = {
         all: `All (${total})`,
         '1': `Hero Kai (${pillars[1]})`,
@@ -522,11 +570,18 @@ export const atlasStageModule = {
       });
 
       deckCounter.textContent = `${String(activeDeckIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-      deckScrubber.querySelectorAll('.deck-tick').forEach((tick, i) => {
-        const active = i === activeDeckIdx;
-        tick.classList.toggle('is-active', active);
-        tick.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
+      const rangeInput = deckScrubber.querySelector('.deck-range');
+      if (rangeInput) {
+        rangeInput.value = String(activeDeckIdx);
+        const pct = total > 1 ? (activeDeckIdx / (total - 1)) * 100 : 100;
+        rangeInput.style.setProperty('--deck-pct', `${pct.toFixed(1)}%`);
+      } else {
+        deckScrubber.querySelectorAll('.deck-tick').forEach((tick, i) => {
+          const active = i === activeDeckIdx;
+          tick.classList.toggle('is-active', active);
+          tick.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
     }
 
     function stepDeck(delta) {
@@ -614,10 +669,11 @@ export const atlasStageModule = {
       syncFilterLabels(state);
 
       const q = atlasQuery.trim().toLowerCase();
-      const matches = registry.repos.filter((repo) => {
+      let matches = registry.repos.filter((repo) => {
         if (atlasPillar !== 'all' && String(repo.pillar) !== atlasPillar) return false;
         if (atlasLiveOnly && !repo.liveUrl) return false;
         if (atlasPinnedOnly && !repo.pinned) return false;
+        if (atlasNewOnly && !repo.isNewFromGitHub && !repo.isSimulatedFuture) return false;
         if (q) {
           const pillarName = registry.pillars[repo.pillar]?.name || '';
           const topics = (repo.topics || []).join(' ');
@@ -626,6 +682,18 @@ export const atlasStageModule = {
         }
         return true;
       });
+
+      if (atlasSortMode === 'latest') {
+        matches = [...matches].sort((a, b) => {
+          if (Boolean(b.isSimulatedFuture) !== Boolean(a.isSimulatedFuture)) {
+            return b.isSimulatedFuture ? 1 : -1;
+          }
+          if (Boolean(b.isNewFromGitHub) !== Boolean(a.isNewFromGitHub)) {
+            return b.isNewFromGitHub ? 1 : -1;
+          }
+          return String(b.pushedAt || '').localeCompare(String(a.pushedAt || ''));
+        });
+      }
 
       currentAtlasMatches = matches;
       const restoredIdx = prevActiveId ? matches.findIndex((r) => r.id === prevActiveId) : -1;
@@ -750,18 +818,35 @@ export const atlasStageModule = {
       if (edgePrev) edgePrev.addEventListener('click', (e) => { e.stopPropagation(); stepDeck(-1); startDeckTimer(); });
       if (edgeNext) edgeNext.addEventListener('click', (e) => { e.stopPropagation(); stepDeck(1); startDeckTimer(); });
 
-      deckScrubber.innerHTML = matches.map((repo, idx) =>
-        `<button class="deck-tick${idx === activeDeckIdx ? ' is-active' : ''}" type="button" role="tab" aria-selected="${idx === activeDeckIdx ? 'true' : 'false'}" aria-label="Show ${escapeHtml(repo.name)}" data-jump-idx="${idx}"></button>`
-      ).join('');
-
-      deckScrubber.querySelectorAll('[data-jump-idx]').forEach((tick) => {
-        tick.addEventListener('click', () => {
+      if (matches.length > 18) {
+        // Auto-scaling scrubber slider for 19..100+ repos so nav bar never overflows
+        const pct = matches.length > 1 ? (activeDeckIdx / (matches.length - 1)) * 100 : 100;
+        deckScrubber.classList.add('is-range-mode');
+        deckScrubber.innerHTML = `
+          <input class="deck-range" type="range" min="0" max="${matches.length - 1}" value="${activeDeckIdx}" step="1" aria-label="Scrub across ${matches.length} repositories" style="--deck-pct:${pct.toFixed(1)}%">
+        `;
+        const rangeEl = deckScrubber.querySelector('.deck-range');
+        rangeEl?.addEventListener('input', (e) => {
           clearAllFlips();
-          activeDeckIdx = Number(tick.dataset.jumpIdx);
+          activeDeckIdx = Number(e.target.value);
           layoutMotionDeck(true);
           startDeckTimer();
         });
-      });
+      } else {
+        deckScrubber.classList.remove('is-range-mode');
+        deckScrubber.innerHTML = matches.map((repo, idx) =>
+          `<button class="deck-tick${idx === activeDeckIdx ? ' is-active' : ''}" type="button" role="tab" aria-selected="${idx === activeDeckIdx ? 'true' : 'false'}" aria-label="Show ${escapeHtml(repo.name)}" data-jump-idx="${idx}"></button>`
+        ).join('');
+
+        deckScrubber.querySelectorAll('[data-jump-idx]').forEach((tick) => {
+          tick.addEventListener('click', () => {
+            clearAllFlips();
+            activeDeckIdx = Number(tick.dataset.jumpIdx);
+            layoutMotionDeck(true);
+            startDeckTimer();
+          });
+        });
+      }
 
       repoGrid.querySelectorAll('.repo-card').forEach((card) => {
         const idx = Number(card.dataset.deckIdx);
@@ -952,6 +1037,26 @@ export const atlasStageModule = {
       filterPinnedBtn.setAttribute('aria-pressed', atlasPinnedOnly ? 'true' : 'false');
       renderAtlas();
     });
+
+    if (filterNewBtn) {
+      filterNewBtn.addEventListener('click', () => {
+        atlasNewOnly = !atlasNewOnly;
+        filterNewBtn.classList.toggle('is-active', atlasNewOnly);
+        filterNewBtn.setAttribute('aria-pressed', atlasNewOnly ? 'true' : 'false');
+        renderAtlas();
+      });
+    }
+
+    if (sortLatestBtn) {
+      sortLatestBtn.addEventListener('click', () => {
+        atlasSortMode = atlasSortMode === 'curated' ? 'latest' : 'curated';
+        const isLatest = atlasSortMode === 'latest';
+        sortLatestBtn.classList.toggle('is-active', isLatest);
+        sortLatestBtn.setAttribute('aria-pressed', isLatest ? 'true' : 'false');
+        sortLatestBtn.textContent = isLatest ? 'Sorted: Latest' : 'Latest';
+        renderAtlas();
+      });
+    }
 
     if (githubSyncBtn && typeof syncGitHub === 'function') {
       githubSyncBtn.addEventListener('click', () => {

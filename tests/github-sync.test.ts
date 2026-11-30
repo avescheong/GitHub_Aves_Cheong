@@ -1,13 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { BASELINE_REGISTRY, PHASE2_APPS } from '../public/js/registry.js';
+import { BASELINE_REGISTRY, BASE_ROUTES, CONTACT_EMAIL, PHASE2_APPS } from '../public/js/registry.js';
 import {
   escapeHtml,
   sanitizeUrl,
   classifyPillar,
   mergeGitHubRepos,
-  deriveDeploymentStatus
+  deriveDeploymentStatus,
+  layoutConstellationNodes,
+  buildCosmosPayload,
+  summarizeLanguages
 } from '../public/js/github-sync.js';
 import { createEcosystemStore } from '../public/js/store.js';
 
@@ -108,9 +111,101 @@ test('mergeGitHubRepos automatically discovers new non-fork repos and classifies
   assert.equal(registry.repos.find((r: { name: string }) => r.name === 'Some_Forked_Lib'), undefined);
 });
 
-test('classifyPillar routes AI Continuity and Community repos correctly', () => {
+test('classifyPillar honors explicit GitHub topic overrides and keyword routing', () => {
+  assert.equal(classifyPillar({ name: 'Mystery_Repo', topics: ['pillar-1'] }).pillar, 1);
+  assert.equal(classifyPillar({ name: 'Mystery_Repo', topics: ['pillar-2'] }).pillar, 2);
+  assert.equal(classifyPillar({ name: 'Mystery_Repo', topics: ['pillar-3'] }).pillar, 3);
+  assert.equal(classifyPillar({ name: 'Mystery_Repo', topics: ['pillar-4'] }).pillar, 4);
   assert.equal(classifyPillar({ name: 'Multi_Agent_Governance_CLI', language: 'Python' }).pillar, 3);
   assert.equal(classifyPillar({ name: 'Penang_Mangrove_Monitor', description: 'TGL environmental sensors' }).pillar, 4);
+});
+
+test('buildCosmosPayload keeps 100% repo count, pillar count, and Kinoframe parity between Hub and 3D Cosmos', () => {
+  const { registry } = mergeGitHubRepos(BASELINE_REGISTRY, [
+    {
+      name: 'Image_Effects_Animator',
+      html_url: 'https://github.com/avescheong/Image_Effects_Animator',
+      language: 'TypeScript',
+      fork: false,
+      archived: false
+    },
+    {
+      name: 'San_Jie_Guardians_Website',
+      html_url: 'https://github.com/avescheong/San_Jie_Guardians_Website',
+      language: 'HTML',
+      fork: false,
+      archived: false
+    },
+    {
+      name: 'GitHub_Aves_Cheong',
+      html_url: 'https://github.com/avescheong/GitHub_Aves_Cheong',
+      language: 'HTML',
+      fork: false,
+      archived: false
+    }
+  ]);
+
+  const payload = buildCosmosPayload(registry);
+  assert.equal(payload.total, registry.repos.length);
+  assert.equal(payload.repositories.length, 19);
+  assert.equal(
+    payload.repositories.some((r: { name: string }) => r.name === 'Image_Effects_Animator'),
+    false,
+    'Legacy alias must not duplicate inside 3D Cosmos payload'
+  );
+  assert.equal(
+    payload.repositories.some((r: { name: string }) => r.name === 'AvEsLuTioN_Kinoframe'),
+    true
+  );
+  const sumPillars =
+    payload.pillarCounts['hero-kai'] +
+    payload.pillarCounts.aveslution +
+    payload.pillarCounts['ai-os'] +
+    payload.pillarCounts.community;
+  assert.equal(sumPillars, payload.total);
+});
+
+test('layoutConstellationNodes scales cleanly to 37+ future repos with ZERO overlapping bounding boxes', () => {
+  const extraGhRepos = Array.from({ length: 20 }, (_, i) => ({
+    name: `Future_Repo_${i + 1}`,
+    html_url: `https://github.com/avescheong/Future_Repo_${i + 1}`,
+    language: ['Python', 'TypeScript', 'HTML', 'JavaScript'][i % 4],
+    topics: [`pillar-${(i % 4) + 1}`],
+    fork: false,
+    archived: false
+  }));
+
+  const { registry } = mergeGitHubRepos(BASELINE_REGISTRY, extraGhRepos);
+  assert.equal(registry.repos.length, BASELINE_REGISTRY.repos.length + 20);
+
+  const layout = layoutConstellationNodes(registry.repos, registry.anchorNode);
+  assert.equal(layout.nodes.length, registry.repos.length + 1);
+  assert.ok(layout.viewBoxHeight > 472, 'SVG viewBox should auto-expand vertically');
+  assert.ok(layout.lowerOffsetY > 0, 'Lower pillars must shift downward when Pillar 1 expands');
+
+  // Verify zero node-to-node bounding box collisions (each box is 148 x 44)
+  const boxW = 148;
+  const boxH = 44;
+  for (let i = 0; i < layout.nodes.length; i++) {
+    for (let j = i + 1; j < layout.nodes.length; j++) {
+      const a = layout.nodes[i];
+      const b = layout.nodes[j];
+      const overlapX = Math.abs(a.x - b.x) < boxW;
+      const overlapY = Math.abs(a.y - b.y) < boxH;
+      assert.equal(
+        overlapX && overlapY,
+        false,
+        `Nodes "${a.name}" (${a.x},${a.y}) and "${b.name}" (${b.x},${b.y}) must not overlap`
+      );
+    }
+  }
+});
+
+test('summarizeLanguages returns accurate top language mix', () => {
+  const summary = summarizeLanguages(BASELINE_REGISTRY.repos);
+  assert.ok(summary.includes('TypeScript'));
+  assert.ok(summary.includes('HTML'));
+  assert.ok(summary.includes('Python'));
 });
 
 test('sanitizeUrl and escapeHtml block XSS payloads from external GitHub metadata', () => {
@@ -181,4 +276,23 @@ test('deriveDeploymentStatus classifies Live, Beta, Maintenance, and fallback an
   });
   assert.equal(anchor.state, 'live');
   assert.equal(anchor.detail, 'Verified Research Record');
+});
+
+test('San Jie Guardians Website and San Jie Comics both point to sanjie01.netlify.app and contact email is registered', () => {
+  assert.equal(CONTACT_EMAIL, 'avescheong@gmail.com');
+  assert.equal(BASELINE_REGISTRY.contactEmail, 'avescheong@gmail.com');
+
+  const website = BASELINE_REGISTRY.repos.find((r) => r.id === 'sanjie-website');
+  const comics = BASELINE_REGISTRY.repos.find((r) => r.id === 'sanjie');
+  assert.ok(website, 'sanjie-website should exist in baseline registry');
+  assert.ok(comics, 'sanjie comics should exist in baseline registry');
+  assert.equal(website.status, 'Live');
+  assert.equal(website.liveUrl, 'https://sanjie01.netlify.app/');
+  assert.equal(comics.status, 'Live');
+  assert.equal(comics.liveUrl, 'https://sanjie01.netlify.app/');
+
+  const route = BASE_ROUTES.find((r) => r.id === 'sanjie-website');
+  assert.ok(route, '/sanjie route should exist in BASE_ROUTES');
+  assert.equal(route.path, '/sanjie');
+  assert.equal(route.url, 'https://sanjie01.netlify.app/');
 });

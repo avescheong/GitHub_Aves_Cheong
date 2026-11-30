@@ -4,7 +4,7 @@
 // appear immediately in instant search.
 // ============================================================================
 
-import { GITHUB_REPOS_URL } from '../registry.js';
+import { CONTACT_EMAIL, GITHUB_REPOS_URL } from '../registry.js';
 import { escapeHtml, sanitizeUrl } from '../github-sync.js';
 
 export const switcherModule = {
@@ -25,8 +25,10 @@ export const switcherModule = {
       const { registry, counts } = state;
       const q = query.trim().toLowerCase();
       const liveApps = registry.repos.filter((r) => Boolean(r.liveUrl));
+      const contactEmail = registry.contactEmail || CONTACT_EMAIL;
       const anchors = [
         { name: `GitHub Profile (All ${counts.total} Repos)`, sub: 'github.com/avescheong', url: GITHUB_REPOS_URL, dest: 'GitHub ↗' },
+        { name: `Email · ${contactEmail}`, sub: 'Direct contact with Cheong Hon Loong', mailto: `mailto:${contactEmail}`, dest: 'Email ✉' },
         { name: 'TGL Environmental Sdn. Bhd.', sub: 'Environmental practice anchor', url: 'https://tglenvironment.com/', dest: 'Visit ↗' },
         { name: 'ORCID 0000-0002-2785-7384', sub: 'Research & publication record', url: 'https://orcid.org/0000-0002-2785-7384', dest: 'ORCID ↗' },
         { name: 'Google Drive Workspace', sub: 'GitHub_Landing_Page folder', url: registry.driveWorkspace, dest: 'Drive ↗' }
@@ -51,16 +53,20 @@ export const switcherModule = {
         `).join('');
       }
       if (fAnchors.length) {
-        html += `<div class="switcher-group-label">Profile &amp; Real-World Anchors</div>`;
-        html += fAnchors.map((a) => `
-          <a class="switcher-row" href="${escapeHtml(sanitizeUrl(a.url))}" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="switcher-row-name">${escapeHtml(a.name)}</div>
-              <div class="switcher-row-sub">${escapeHtml(a.sub)}</div>
-            </div>
-            <span class="switcher-row-dest">${escapeHtml(a.dest)}</span>
-          </a>
-        `).join('');
+        html += `<div class="switcher-group-label">Profile, Contact &amp; Real-World Anchors</div>`;
+        html += fAnchors.map((a) => {
+          const href = a.mailto ? a.mailto : sanitizeUrl(a.url);
+          const targetAttrs = a.mailto ? '' : ' target="_blank" rel="noopener noreferrer"';
+          return `
+            <a class="switcher-row" href="${escapeHtml(href)}"${targetAttrs}>
+              <div>
+                <div class="switcher-row-name">${escapeHtml(a.name)}</div>
+                <div class="switcher-row-sub">${escapeHtml(a.sub)}</div>
+              </div>
+              <span class="switcher-row-dest">${escapeHtml(a.dest)}</span>
+            </a>
+          `;
+        }).join('');
       }
       if (fOther.length) {
         html += `<div class="switcher-group-label">GitHub Repositories (${fOther.length})</div>`;

@@ -2915,3 +2915,316 @@
   text-transform: uppercase;
   pointer-events: none;
 }
+
+/* ==========================================================================
+   UNIFIED SYNC TELEMETRY TOAST, FUTURE EXPANSION SANDBOX & AUTO-SCALING UI
+   ========================================================================== */
+.is-hidden {
+  display: none !important;
+}
+
+/* Atlas New / Latest controls & auto-scaling range scrubber (>18 repos) */
+.toggle-btn-new {
+  border-color: rgba(37, 99, 235, .28);
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, .06);
+}
+
+.toggle-btn-new.is-active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.deck-scrubber.is-range-mode {
+  flex: 1 1 240px;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.deck-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--olive) 0%, var(--olive) var(--deck-pct, 0%), rgba(15, 61, 51, .16) var(--deck-pct, 0%), rgba(15, 61, 51, .16) 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.deck-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--olive);
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 8px rgba(10, 42, 34, .32);
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+
+.deck-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.deck-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--olive);
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 8px rgba(10, 42, 34, .32);
+  cursor: pointer;
+}
+
+/* Constellation Inspector GitHub Topic Tags */
+.inspector-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+
+.inspector-topic {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--olive);
+  background: rgba(15, 107, 91, .09);
+  border: 1px solid rgba(15, 107, 91, .18);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* Dynamic Newly-Synced Links inside Section 4 Pathways Accordion */
+.step-links a.step-link-new {
+  border-color: rgba(37, 99, 235, .3);
+  background: rgba(37, 99, 235, .07);
+  color: #1d4ed8;
+}
+
+.step-links a.step-link-new:hover {
+  background: rgba(37, 99, 235, .14);
+  border-color: #2563eb;
+}
+
+/* 3D Cosmos Topbar Sync All Button */
+.stage-sync-btn .stage-sync-icon {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.stage-sync-btn.is-syncing .stage-sync-icon {
+  animation: syncSpin .85s linear infinite;
+}
+
+.stage-sync-btn:disabled {
+  opacity: .68;
+  cursor: wait;
+}
+
+/* Future Expansion Sandbox inside .sim-deck */
+.sim-expansion-row {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(15, 107, 91, .2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sim-expansion-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sim-expansion-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sim-expansion-hint {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.sim-expansion-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sim-future-btn {
+  border: 1px solid rgba(37, 99, 235, .32);
+  background: rgba(37, 99, 235, .08);
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.sim-future-btn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.sim-reset-future-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color .16s ease, color .16s ease;
+}
+
+.sim-reset-future-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Unified Floating Sync Telemetry Toast */
+.sync-toast {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 95;
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(125, 223, 200, .26);
+  background: rgba(11, 24, 22, .94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ecfaf5;
+  box-shadow: 0 22px 46px -18px rgba(5, 16, 14, .58);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity .24s ease, transform .28s cubic-bezier(.16, 1, .3, 1);
+}
+
+.sync-toast.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sync-toast.is-preview {
+  border-color: rgba(96, 165, 250, .42);
+  background: rgba(10, 20, 38, .95);
+}
+
+.sync-toast-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, .75);
+  flex-shrink: 0;
+}
+
+.sync-toast.is-preview .sync-toast-dot {
+  background: #60a5fa;
+  box-shadow: 0 0 12px rgba(96, 165, 250, .8);
+}
+
+.sync-toast-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sync-toast-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.sync-toast-detail {
+  font-size: 11.5px;
+  color: rgba(214, 236, 228, .82);
+  line-height: 1.35;
+}
+
+.sync-toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sync-toast-jump {
+  border: 1px solid rgba(125, 223, 200, .35);
+  background: rgba(125, 223, 200, .14);
+  color: #a7f3d0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+
+.sync-toast.is-preview .sync-toast-jump {
+  border-color: rgba(147, 197, 253, .4);
+  background: rgba(96, 165, 250, .18);
+  color: #dbeafe;
+}
+
+.sync-toast-jump:hover {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+
+.sync-toast-close {
+  border: 0;
+  background: transparent;
+  color: rgba(214, 236, 228, .65);
+  font-size: 13px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sync-toast-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+}
+
+@media (max-width: 760px) {
+  .sync-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    flex-wrap: wrap;
+  }
+}

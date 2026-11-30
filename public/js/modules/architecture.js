@@ -1,14 +1,19 @@
 // ============================================================================
-// MODULE: 3-LAYER UNIFICATION WORKBENCH + FULL-WIDTH 3D ELEMENTAL COSMOS STAGE
-// Tier 1 (#archStage): Full-width widescreen 3D Elemental Cosmos with direct
-//   Pillar Quick-Warp chips, zero-reload fullscreen theater modal, and toggle
-//   to widescreen Layer Spec Preview.
-// Tier 2 (.arch-lower-grid): 4 control cards (Layer 1-3 + Phase-2 Simulator)
-//   aligned level beside the Live Spec Ribbon + Line-Numbered Code Console.
+// MODULE: 3-LAYER UNIFICATION WORKBENCH + UNIFIED 3D ELEMENTAL COSMOS BRIDGE
+// Tier 1 (#archStage): Full-width widescreen 3D Elemental Cosmos driven
+//   directly by the Hub's central store (zero split-brain, zero duplicate repos,
+//   dual-ring 3D orbital auto-scaling, Pillar Quick-Warp, Sync All, Fullscreen).
+// Tier 2 (.arch-lower-grid): 4 control cards (Layer 1-3 + Phase-2 & Future
+//   Expansion Simulator) aligned beside the Live Spec Ribbon + Code Console.
 // ============================================================================
 
 import { BASE_ROUTES, PHASE2_APPS } from '../registry.js';
-import { escapeHtml, extractHostLabel, sanitizeUrl } from '../github-sync.js';
+import {
+  escapeHtml,
+  extractHostLabel,
+  sanitizeUrl,
+  buildCosmosPayload
+} from '../github-sync.js';
 
 const COSMOS_SRC = '/assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html';
 
@@ -35,7 +40,7 @@ function highlightLine(rawLine) {
 export const architectureModule = {
   id: 'architecture',
   mount(ctx) {
-    const { store, lenis } = ctx;
+    const { store, lenis, syncGitHub, simulateFutureRepo, clearSimulatedRepos } = ctx;
 
     const artifactCode = document.getElementById('artifactCode');
     const archStage = document.getElementById('archStage');
@@ -50,6 +55,8 @@ export const architectureModule = {
     const layer3Metric = document.getElementById('layer3Metric');
     const phase2Card = document.getElementById('phase2Card');
     const phase2Meta = document.getElementById('phase2Meta');
+    const phase2Title = phase2Card?.querySelector('h4');
+    const phase2Desc = phase2Card?.querySelector('p');
 
     const cosmosModal = document.getElementById('cosmosModal');
     const cosmosModalStage = document.getElementById('cosmosModalStage');
@@ -65,6 +72,8 @@ export const architectureModule = {
     let activeMiniSiteId = 'kai-adventures';
     let cosmosLoaded = false;
     let cosmosExpanded = false;
+    let cosmosReady = false;
+    let isPushingToCosmos = false;
 
     // Build persistent full-width two-pane stage inside #archStage
     archStage.innerHTML = `
@@ -89,6 +98,10 @@ export const architectureModule = {
         </div>
 
         <div class="stage-topbar-actions" id="cosmosActions">
+          <button class="stage-action-btn stage-sync-btn" id="cosmosSyncAllBtn" type="button" aria-label="Sync GitHub across Hub and 3D Cosmos">
+            <span class="stage-sync-icon" aria-hidden="true">↻</span>
+            <span>Sync All</span>
+          </button>
           <button class="stage-action-btn" id="cosmosExpandBtn" type="button" aria-label="Expand 3D Elemental Cosmos to fullscreen">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
             <span>Fullscreen</span>
@@ -104,23 +117,43 @@ export const architectureModule = {
           <div class="cosmos-placeholder" id="cosmosPlaceholder">
             <div class="cosmos-placeholder-orb" aria-hidden="true"></div>
             <div class="cosmos-placeholder-title">avescheong · Unified 3D Elemental Cosmos</div>
-            <p class="cosmos-placeholder-sub">Full-widescreen 4-pillar WebGL nebula with live GitHub repository sync, orbital cores, and mission compass.</p>
+            <p class="cosmos-placeholder-sub">Full-widescreen 4-pillar WebGL nebula synchronized directly with the Hub&rsquo;s live GitHub store.</p>
             <button class="cosmos-launch-btn" id="cosmosLaunchBtn" type="button">Launch Interactive 3D Cosmos</button>
           </div>
         </div>
         <div class="cosmos-caption">
           <span>Drag 360° to orbit · Scroll to zoom · Click any elemental core or floating 3D repo card</span>
-          <span class="cosmos-caption-badge" id="cosmosRepoBadge">4 Pillars · Live GitHub Sync</span>
+          <span class="cosmos-caption-badge" id="cosmosRepoBadge">4 Pillars · Unified Hub Sync</span>
         </div>
       </div>
 
       <div class="layer-pane is-hidden" id="layerPane"></div>
     `;
 
+    // Append Future Expansion Sandbox control bar inside .sim-deck
+    const simDeck = document.querySelector('.sim-deck');
+    if (simDeck && !document.getElementById('futureExpansionRow')) {
+      const expansionRow = document.createElement('div');
+      expansionRow.className = 'sim-expansion-row';
+      expansionRow.id = 'futureExpansionRow';
+      expansionRow.innerHTML = `
+        <div class="sim-expansion-copy">
+          <span class="sim-expansion-label">Future Expansion Sandbox</span>
+          <span class="sim-expansion-hint" id="futureExpansionStatus">Auto-scales 2D Map, Atlas &amp; 3D Cosmos for new repos</span>
+        </div>
+        <div class="sim-expansion-actions">
+          <button class="sim-future-btn" id="simAddFutureRepoBtn" type="button">+ Test Future Repo</button>
+          <button class="sim-reset-future-btn is-hidden" id="simClearFutureBtn" type="button">Reset</button>
+        </div>
+      `;
+      simDeck.appendChild(expansionRow);
+    }
+
     const stageModeCosmosBtn = document.getElementById('stageModeCosmos');
     const stageModeLayerBtn = document.getElementById('stageModeLayer');
     const cosmosWarpBar = document.getElementById('cosmosWarpBar');
     const cosmosActions = document.getElementById('cosmosActions');
+    const cosmosSyncAllBtn = document.getElementById('cosmosSyncAllBtn');
     const cosmosPane = document.getElementById('cosmosPane');
     const cosmosViewport = document.getElementById('cosmosViewport');
     const cosmosPlaceholder = document.getElementById('cosmosPlaceholder');
@@ -128,8 +161,12 @@ export const architectureModule = {
     const cosmosExpandBtn = document.getElementById('cosmosExpandBtn');
     const cosmosRepoBadge = document.getElementById('cosmosRepoBadge');
     const layerPane = document.getElementById('layerPane');
+    const simAddFutureRepoBtn = document.getElementById('simAddFutureRepoBtn');
+    const simClearFutureBtn = document.getElementById('simClearFutureBtn');
+    const futureExpansionStatus = document.getElementById('futureExpansionStatus');
 
     let cosmosIframe = null;
+    let cosmosEngineRef = null;
 
     function syncCosmosEmbedMode() {
       if (!cosmosIframe) return;
@@ -220,6 +257,176 @@ export const architectureModule = {
       }
     }
 
+    /**
+     * UNIFIED HUB -> 3D COSMOS SYNC BRIDGE
+     * Replaces the Cosmos's standalone repo snapshot with the Hub's authoritative
+     * live store so counts (`All N Repos (⌘K)`, `N REPOS COSMOS CORE`), pillar
+     * totals, `AvEsLuTioN_Kinoframe` naming, live URLs, and newly added/simulated
+     * repos are 100% identical across both 2D Hub and 3D Elemental Cosmos.
+     */
+    function syncHubStateToCosmos(state) {
+      if (!cosmosIframe || !cosmosReady) return;
+      try {
+        const win = cosmosIframe.contentWindow;
+        const doc = cosmosIframe.contentDocument;
+        const app = win?.CosmosApp;
+        if (!app || !app.DATA || !doc) return;
+
+        const payload = buildCosmosPayload(state.registry);
+        const validIds = new Set(payload.repositories.map((r) => r.id));
+
+        isPushingToCosmos = true;
+
+        // 1) Replace DATA.repositories atomically from Hub's authoritative list
+        app.DATA.repositories.length = 0;
+        payload.repositories.forEach((r) => app.DATA.repositories.push(r));
+
+        // 2) Update pillar repoCount metadata
+        if (Array.isArray(app.DATA.pillars)) {
+          app.DATA.pillars.forEach((p) => {
+            p.repoCount = payload.pillarCounts[p.id] ?? 0;
+          });
+        }
+
+        // 3) Remove any stale/duplicate 3D moons (e.g. legacy Image_Effects_Animator or cleared simulations)
+        const engine = cosmosEngineRef || app.engine;
+        if (engine && Array.isArray(engine.pillars) && engine.moonById) {
+          engine.pillars.forEach((entry) => {
+            if (!Array.isArray(entry.moons)) return;
+            for (let i = entry.moons.length - 1; i >= 0; i--) {
+              const m = entry.moons[i];
+              const mId = m?.repo?.id;
+              if (!mId || !validIds.has(mId) || m?.repo?.pillar !== entry.pillar.id) {
+                if (m.mesh) {
+                  m.mesh.visible = false;
+                  m.mesh.raycast = () => {};
+                  m.mesh.userData = {};
+                  if (m.mesh.parent) m.mesh.parent.remove(m.mesh);
+                  m.mesh.geometry?.dispose?.();
+                  m.mesh.material?.dispose?.();
+                }
+                if (m.tether) {
+                  if (m.tether.parent) m.tether.parent.remove(m.tether);
+                  m.tether.geometry?.dispose?.();
+                  m.tether.material?.dispose?.();
+                }
+                m.cardTexObj?.texture?.dispose?.();
+                if (mId && engine.moonById[mId] === m) {
+                  delete engine.moonById[mId];
+                }
+                entry.moons.splice(i, 1);
+              }
+            }
+          });
+
+          // 4) Run engine.syncRepositories() to refresh textures, spawn new 3D repo cards, & update planet/core labels
+          if (typeof engine.syncRepositories === 'function') {
+            engine.syncRepositories();
+          }
+
+          // 5) Future-proof 3D spacing: if any pillar grows past 6 moons, stagger onto dual concentric rings
+          engine.pillars.forEach((entry) => {
+            if (!Array.isArray(entry.moons) || entry.moons.length === 0) return;
+            const totalMoons = entry.moons.length;
+            if (totalMoons <= 6) {
+              entry.moons.forEach((m, idx) => {
+                m.angleOffset = (idx / Math.max(1, totalMoons)) * Math.PI * 2;
+                m.orbitRadius = 3.35 + (idx % 2) * 0.85;
+                m.yAmp = 0.72 + (idx % 3) * 0.36;
+              });
+              return;
+            }
+            const innerCount = Math.ceil(totalMoons / 2);
+            const outerCount = totalMoons - innerCount;
+            entry.moons.forEach((m, idx) => {
+              const isOuter = idx >= innerCount;
+              const ringIdx = isOuter ? (idx - innerCount) : idx;
+              const ringLen = isOuter ? outerCount : innerCount;
+              m.angleOffset = (ringIdx / Math.max(1, ringLen)) * Math.PI * 2 + (isOuter ? 0.35 : 0);
+              m.orbitRadius = isOuter ? (4.85 + (ringIdx % 2) * 0.55) : (3.15 + (ringIdx % 2) * 0.45);
+              m.yAmp = isOuter ? (1.25 + (ringIdx % 3) * 0.32) : (0.68 + (ringIdx % 2) * 0.34);
+            });
+          });
+        }
+
+        // 6) Keep Cosmos HUD buttons & subtitles 100% locked to Hub counts
+        const dirBtn = doc.getElementById('btn-directory');
+        if (dirBtn) dirBtn.textContent = `All ${payload.total} Repos (⌘K)`;
+
+        const sub = doc.getElementById('brand-repo-sub');
+        if (sub) sub.textContent = `Cheong Hon Loong • Penang • ${payload.total} Public Repos`;
+
+        const ghSyncBtn = doc.getElementById('btn-gh-sync');
+        if (ghSyncBtn) {
+          ghSyncBtn.textContent = state.sync.status === 'syncing' ? 'Syncing Hub…' : 'Hub Synced ✓';
+          ghSyncBtn.classList.toggle('active', state.sync.status === 'live' || state.sync.status === 'cached');
+        }
+
+        // 7) Emit repos:synced so Cosmos's internal ⌘K Directory Modal & Pathway Constellations refresh too
+        if (app.events && typeof app.events.emit === 'function') {
+          app.events.emit('repos:synced', {
+            total: payload.total,
+            added: 0,
+            updated: payload.total,
+            fromHub: true
+          });
+        }
+      } catch {
+        // Ignore if iframe is cross-origin or still initializing
+      } finally {
+        isPushingToCosmos = false;
+      }
+    }
+
+    function wireCosmosBridgeListeners() {
+      if (!cosmosIframe) return;
+      try {
+        const win = cosmosIframe.contentWindow;
+        const doc = cosmosIframe.contentDocument;
+        const app = win?.CosmosApp;
+        if (!app || win.__hubBridgeWired) return;
+        win.__hubBridgeWired = true;
+
+        // Register a tiny official Cosmos plugin module to capture the live Three.js engine reference
+        if (typeof app.registerModule === 'function') {
+          app.registerModule({
+            id: 'hub-master-sync-bridge',
+            name: 'Master Hub Live Sync Bridge',
+            init(cosmosCtx) {
+              if (cosmosCtx && cosmosCtx.engine) {
+                cosmosEngineRef = cosmosCtx.engine;
+                app.engine = cosmosCtx.engine;
+              }
+              syncHubStateToCosmos(store.getState());
+            }
+          });
+        }
+
+        // If the Cosmos's internal startup background fetch fires 650ms later,
+        // immediately reconcile back to the Hub's authoritative registry so counts
+        // and canonical names (e.g. AvEsLuTioN_Kinoframe) NEVER drift out of sync!
+        if (app.events && typeof app.events.on === 'function') {
+          app.events.on('repos:synced', (summary) => {
+            if (isPushingToCosmos || summary?.fromHub) return;
+            syncHubStateToCosmos(store.getState());
+          });
+        }
+
+        // In fullscreen mode, route the Cosmos's own "Sync GitHub" button straight to the Hub's unified syncGitHub()
+        const internalSyncBtn = doc?.getElementById('btn-gh-sync');
+        if (internalSyncBtn && !internalSyncBtn.dataset.hubBound) {
+          internalSyncBtn.dataset.hubBound = 'true';
+          internalSyncBtn.addEventListener('click', (ev) => {
+            ev.stopImmediatePropagation();
+            ev.preventDefault();
+            syncGitHub({ force: true });
+          }, true);
+        }
+      } catch {
+        // Ignore cross-origin
+      }
+    }
+
     function warpCosmosToPillar(warpKey) {
       activeWarpKey = warpKey;
       cosmosWarpBar?.querySelectorAll('[data-warp-key]').forEach((btn) => {
@@ -253,6 +460,10 @@ export const architectureModule = {
       btn.addEventListener('click', () => warpCosmosToPillar(btn.dataset.warpKey));
     });
 
+    cosmosSyncAllBtn?.addEventListener('click', () => {
+      syncGitHub({ force: true });
+    });
+
     function mountCosmosIframe() {
       if (cosmosLoaded || !cosmosViewport) return;
       cosmosLoaded = true;
@@ -264,7 +475,15 @@ export const architectureModule = {
       iframe.setAttribute('allow', 'accelerometer; autoplay; fullscreen');
       iframe.setAttribute('referrerpolicy', 'no-referrer');
       iframe.addEventListener('load', () => {
+        cosmosReady = true;
         syncCosmosEmbedMode();
+        wireCosmosBridgeListeners();
+        syncHubStateToCosmos(store.getState());
+        // Re-assert Hub truth after the Cosmos's internal 650ms startup fetch settles
+        setTimeout(() => {
+          wireCosmosBridgeListeners();
+          syncHubStateToCosmos(store.getState());
+        }, 900);
         iframe.classList.add('is-ready');
         if (cosmosPlaceholder) cosmosPlaceholder.classList.add('is-hidden');
       });
@@ -299,6 +518,7 @@ export const architectureModule = {
       }
       cosmosModal.classList.add('is-open');
       syncCosmosEmbedMode();
+      syncHubStateToCosmos(store.getState());
       if (lenis) lenis.stop();
       cosmosModalClose?.focus();
     }
@@ -356,21 +576,37 @@ export const architectureModule = {
 
     function getLiveBaseSites(state) {
       const baseIds = new Set(BASE_ROUTES.map((r) => r.id));
-      const baseLive = BASE_ROUTES.slice(0, 4);
-      const extraLive = state.registry.repos
-        .filter((r) => Boolean(r.liveUrl) && !baseIds.has(r.id))
-        .map((r) => ({
+      const baseLive = BASE_ROUTES.filter((r) => !r.isAnchor).map((route) => {
+        const liveRepo = state.nodeById?.[route.id];
+        if (!liveRepo) return route;
+        const url = sanitizeUrl(liveRepo.liveUrl) || route.url;
+        return {
+          ...route,
+          repo: liveRepo.name || route.repo,
+          url,
+          host: extractHostLabel(url) || route.host,
+          role: liveRepo.role || route.role
+        };
+      });
+      const seenUrls = new Set(baseLive.map((s) => sanitizeUrl(s.url)));
+      const extraLive = [];
+      state.registry.repos.forEach((r) => {
+        const cleanUrl = sanitizeUrl(r.liveUrl);
+        if (!cleanUrl || baseIds.has(r.id) || seenUrls.has(cleanUrl)) return;
+        seenUrls.add(cleanUrl);
+        extraLive.push({
           id: r.id,
           path: `/${r.id}`,
           label: r.short,
           repo: r.name,
-          url: r.liveUrl,
-          host: extractHostLabel(r.liveUrl) || r.liveLabel,
+          url: cleanUrl,
+          host: extractHostLabel(cleanUrl) || r.liveLabel,
           github: r.github,
           role: r.role,
           status: 301,
           live: true
-        }));
+        });
+      });
       return [...baseLive, ...extraLive];
     }
 
@@ -391,8 +627,9 @@ export const architectureModule = {
         live: false,
         simulated: true
       }));
+      const anchorBase = BASE_ROUTES.find((r) => r.isAnchor) || BASE_ROUTES[BASE_ROUTES.length - 1];
       const githubAnchor = {
-        ...BASE_ROUTES[4],
+        ...anchorBase,
         label: `All ${state.counts.total} Repos`
       };
       return [...liveSites, ...simRoutes, githubAnchor];
@@ -420,14 +657,18 @@ export const architectureModule = {
       if (key === 'switcher') {
         const sites = getActiveSwitcherSites(state);
         const lines = sites.map((s) => `   - ${s.label} (${s.host})${s.simulated ? ' [Phase 2]' : ''}`).join('\n');
-        return `<!-- Layer 2 — Embed in any live Netlify app -->\n<script src="https://avescheong.github.io/hub-switcher.js" defer></script>\n\n/* hub-switcher.js reads ecosystem-registry.json and mounts\n   a 1-click AvEsLution bar connecting ${sites.length} live web apps:\n${lines}\n   - All ${counts.total} GitHub Repositories (github.com/avescheong) */`;
+        return `<!-- Layer 2 — Embed in any live web app -->\n<script src="https://avescheong.github.io/hub-switcher.js" defer></script>\n\n/* hub-switcher.js reads ecosystem-registry.json and mounts\n   a 1-click AvEsLution bar connecting ${sites.length} live web apps:\n${lines}\n   - All ${counts.total} GitHub Repositories (github.com/avescheong) */`;
       }
 
       const liveApps = [
         ...registry.repos.filter((r) => Boolean(r.liveUrl)).map((r) => ({
           repo: r.name,
           url: r.liveUrl,
-          phase: r.isNewFromGitHub ? 'Live · GitHub Auto-Synced' : 'Phase 1 · Live'
+          phase: r.isSimulatedFuture
+            ? 'Future · Expansion Preview'
+            : r.isNewFromGitHub
+              ? 'Live · GitHub Auto-Synced'
+              : 'Phase 1 · Live'
         })),
         ...simApps.map((a) => ({
           repo: a.repo,
@@ -441,8 +682,10 @@ export const architectureModule = {
         githubSource: `https://api.github.com/users/${registry.githubUsername || 'avescheong'}/repos`,
         auditDate: registry.auditDate,
         totalRepositories: counts.total,
+        pillarCounts: counts.pillars,
         liveAppCount: liveApps.length,
         liveApps,
+        topicRoutingOverrides: ['pillar-1', 'pillar-2', 'pillar-3', 'pillar-4'],
         governedBy: 'Agent_Continuity_Steward'
       }, null, 2);
     }
@@ -450,10 +693,13 @@ export const architectureModule = {
     function renderArtifactCode(state) {
       const raw = buildArtifactContent(currentArtifact, state);
       const activeSims = getActiveSimApps(state);
-      const simMarkers = activeSims.map((a) => a.path).concat(activeSims.map((a) => a.host), ['Phase 2']);
+      const simFutureNames = state.registry.repos.filter((r) => r.isSimulatedFuture).map((r) => r.name);
+      const simMarkers = activeSims
+        .map((a) => a.path)
+        .concat(activeSims.map((a) => a.host), simFutureNames, ['Phase 2', 'Expansion Preview']);
       const lines = raw.split('\n');
       artifactCode.innerHTML = lines.map((line, i) => {
-        const isAdded = activeSims.length > 0 && simMarkers.some((m) => line.includes(m));
+        const isAdded = (activeSims.length > 0 || simFutureNames.length > 0) && simMarkers.some((m) => line.includes(m));
         return `<span class="code-line${isAdded ? ' is-added' : ''}"><span class="code-ln">${i + 1}</span>${highlightLine(line)}</span>`;
       }).join('');
     }
@@ -525,11 +771,11 @@ export const architectureModule = {
       } else {
         archLiveRibbon.innerHTML = `
           <div class="ribbon-row">
-            <span class="ribbon-tag">Layer 3 · Steward Single-Source Broadcast</span>
+            <span class="ribbon-tag">Layer 3 · Unified Hub + 3D Cosmos Broadcast</span>
             <button class="ribbon-stage-btn" type="button" data-open-stage="true">Preview in Stage ↑</button>
           </div>
           <div class="ribbon-metrics">
-            <div class="ribbon-metric-card"><span>Master Hub</span><strong>${liveTotal} / ${state.counts.total} live</strong></div>
+            <div class="ribbon-metric-card"><span>Hub &amp; 3D Cosmos</span><strong>${liveTotal} / ${state.counts.total} live</strong></div>
             <div class="ribbon-metric-card"><span>Switcher Bar</span><strong>${sites.length} live sites</strong></div>
             <div class="ribbon-metric-card"><span>Redirects</span><strong>${routes.length} routes</strong></div>
           </div>
@@ -549,9 +795,11 @@ export const architectureModule = {
       const sites = getActiveSwitcherSites(state);
       const simCount = getActiveSimApps(state).length;
       const liveTotal = state.counts.live + simCount;
+      const futureSimCount = state.registry.repos.filter((r) => r.isSimulatedFuture).length;
 
       if (cosmosRepoBadge) {
-        cosmosRepoBadge.textContent = `4 Pillars · ${state.counts.total} Repos Synced`;
+        const previewSuffix = futureSimCount > 0 ? ` (+${futureSimCount} preview)` : '';
+        cosmosRepoBadge.textContent = `4 Pillars · ${state.counts.total} Repos Synced${previewSuffix}`;
       }
 
       if (!routes.some((r) => r.path === activeRoutePath)) {
@@ -642,17 +890,17 @@ export const architectureModule = {
 
       layerPane.innerHTML = `
         <div class="stage-header">
-          <span class="stage-label">Layer 3 · Steward Single-Source Sync</span>
+          <span class="stage-label">Layer 3 · Unified Hub + 3D Cosmos Broadcast</span>
           <span class="stage-count">${liveTotal} / ${state.counts.total} live · ${simCount} simulated</span>
         </div>
         <div class="steward-flow">
           <div class="steward-source">
             <code>ecosystem-registry.json</code>
-            <span>Governed by Agent_Continuity_Steward + live GitHub API tracking. Updating 1 repo broadcasts to all three surfaces.</span>
+            <span>One live GitHub sync feeds every 2D surface AND the 3D Elemental Cosmos. Tag any future GitHub repo with <code>pillar-1</code>..<code>pillar-4</code> to pin its cluster.</span>
           </div>
           <div class="steward-arrow" aria-hidden="true">→</div>
           <div class="steward-targets">
-            <div class="steward-target"><span>Master Hub (index.html)</span><strong>${liveTotal} live cards</strong></div>
+            <div class="steward-target"><span>Hub + 3D Cosmos</span><strong>${state.counts.total} synced repos</strong></div>
             <div class="steward-target"><span>Switcher (hub-switcher.js)</span><strong>${sites.length} live sites</strong></div>
             <div class="steward-target"><span>Pretty Redirects (netlify.toml)</span><strong>${routes.length} routes</strong></div>
           </div>
@@ -666,12 +914,14 @@ export const architectureModule = {
       const count = activeSims.length;
       const routes = getActiveRoutes(state);
       const sites = getActiveSwitcherSites(state);
+      const futureSimCount = state.registry.repos.filter((r) => r.isSimulatedFuture).length;
 
       if (simCountLabel) simCountLabel.textContent = `${count} / ${available.length} added`;
       if (simToggleAllBtn) {
         simToggleAllBtn.textContent = count === available.length && available.length > 0
           ? `Reset to live ${state.counts.live}`
           : `Simulate all ${available.length}`;
+        simToggleAllBtn.disabled = available.length === 0;
       }
 
       if (layer1Metric) layer1Metric.textContent = `${routes.length} routes`;
@@ -679,10 +929,36 @@ export const architectureModule = {
       if (layer3Metric) layer3Metric.textContent = `${state.counts.live + count} / ${state.counts.total} live`;
 
       if (phase2Card && phase2Meta) {
-        phase2Card.classList.toggle('is-synced', count > 0);
-        phase2Meta.textContent = count > 0
-          ? `Phase 2 · ${count} of ${available.length} tools simulated in workbench`
-          : 'Phase 2 · AvEsLution & Classroom Deploys';
+        phase2Card.classList.toggle('is-synced', count > 0 || available.length === 0);
+        if (available.length === 0) {
+          phase2Meta.textContent = 'Phase 2 · Complete ✓';
+          if (phase2Title) phase2Title.textContent = 'All Phase-2 web tools live';
+          if (phase2Desc) phase2Desc.textContent = 'Every AvEsLution & classroom web tool has a verified live URL registered on GitHub and is connected to the Master Hub.';
+        } else {
+          phase2Meta.textContent = count > 0
+            ? `Phase 2 · ${count} of ${available.length} tools simulated in workbench`
+            : 'Phase 2 · AvEsLution & Classroom Deploys';
+          if (phase2Title) phase2Title.textContent = `Ship the next ${available.length} live web tool${available.length === 1 ? '' : 's'}`;
+          if (phase2Desc) {
+            const names = available.map((a) => a.repo).join(', ');
+            phase2Desc.textContent = `Deploy ${names} and register their live homepage URLs on GitHub to auto-promote them across all views.`;
+          }
+        }
+      }
+
+      if (futureExpansionStatus) {
+        futureExpansionStatus.textContent = futureSimCount > 0
+          ? `+${futureSimCount} future repo${futureSimCount === 1 ? '' : 's'} live across Map, Atlas & 3D Cosmos (${state.counts.total} total)`
+          : 'Auto-scales 2D Map, Atlas & 3D Cosmos for new repos';
+      }
+      if (simClearFutureBtn) {
+        simClearFutureBtn.classList.toggle('is-hidden', futureSimCount === 0);
+      }
+
+      if (cosmosSyncAllBtn) {
+        const busy = state.sync.status === 'syncing';
+        cosmosSyncAllBtn.disabled = busy;
+        cosmosSyncAllBtn.classList.toggle('is-syncing', busy);
       }
 
       if (simChips) {
@@ -721,6 +997,7 @@ export const architectureModule = {
       renderLiveRibbon(state);
       renderLayerPane(state);
       renderArtifactCode(state);
+      syncHubStateToCosmos(state);
     }
 
     function setArtifact(key) {
@@ -741,6 +1018,18 @@ export const architectureModule = {
     document.querySelectorAll('[data-artifact]').forEach((el) => {
       el.addEventListener('click', () => setArtifact(el.dataset.artifact));
     });
+
+    if (simAddFutureRepoBtn && typeof simulateFutureRepo === 'function') {
+      simAddFutureRepoBtn.addEventListener('click', () => {
+        simulateFutureRepo();
+      });
+    }
+
+    if (simClearFutureBtn && typeof clearSimulatedRepos === 'function') {
+      simClearFutureBtn.addEventListener('click', () => {
+        clearSimulatedRepos();
+      });
+    }
 
     if (simToggleAllBtn) {
       simToggleAllBtn.addEventListener('click', () => {
@@ -799,7 +1088,12 @@ export const architectureModule = {
     }
 
     store.subscribe((state, eventType) => {
-      if (eventType === 'registry') renderWorkbench();
+      if (eventType === 'registry') {
+        renderWorkbench();
+      } else if (eventType === 'sync') {
+        renderSimControls(state);
+        syncHubStateToCosmos(state);
+      }
     });
 
     renderSimControls(store.getState());

@@ -7,10 +7,12 @@
 
 export const GITHUB_USERNAME = 'avescheong';
 export const GITHUB_REPOS_URL = `https://github.com/${GITHUB_USERNAME}?tab=repositories`;
+export const CONTACT_EMAIL = 'avescheong@gmail.com';
 
 export const BASELINE_REGISTRY = {
   owner: 'Cheong Hon Loong (avescheong)',
   githubUsername: GITHUB_USERNAME,
+  contactEmail: CONTACT_EMAIL,
   location: 'Penang, Malaysia',
   auditDate: '2026-11-30',
   githubProfile: `https://github.com/${GITHUB_USERNAME}`,
@@ -164,14 +166,31 @@ export const BASELINE_REGISTRY = {
       pillar: 1,
       pathway: ['A'],
       language: 'HTML',
-      status: 'Next deploy',
-      liveUrl: '',
-      liveLabel: 'Next deploy',
+      status: 'Live',
+      liveUrl: 'https://sanjie01.netlify.app/',
+      liveLabel: 'sanjie01.netlify.app',
       github: 'https://github.com/avescheong/San_Jie_Guardians_Core_Assets_With_Comics',
       pinned: false,
-      role: 'San Jie Guardians core visual assets and comics showcase.',
+      role: 'San Jie Guardians core visual assets and comics showcase — hosted live on sanjie01.netlify.app.',
       x: 780, y: 122,
-      linksTo: []
+      linksTo: ['sanjie-website']
+    },
+    {
+      id: 'sanjie-website',
+      name: 'San_Jie_Guardians_Website',
+      short: 'San Jie Guardians',
+      pillar: 1,
+      pathway: ['A'],
+      language: 'HTML',
+      status: 'Live',
+      liveUrl: 'https://sanjie01.netlify.app/',
+      liveLabel: 'sanjie01.netlify.app',
+      github: 'https://github.com/avescheong/San_Jie_Guardians_Website',
+      pinned: false,
+      role: 'Live website for San Jie Class students — lessons applied in action together with San Jie Comics at sanjie01.netlify.app.',
+      x: 106, y: 222,
+      autoPlaced: true,
+      linksTo: ['sanjie']
     },
 
     // Pillar 2 (4 Repos)
@@ -347,6 +366,7 @@ export const BASE_ROUTES = [
   { id: 'kai-adventures', path: '/kai', label: 'Hero Kai', repo: 'Hero-Kai-Pythonia-Adventures', url: 'https://kaipy.netlify.app/', host: 'kaipy.netlify.app', role: 'Interactive calming storybook & Python learning entry point', status: 301, live: true },
   { id: 'pygame-studio', path: '/studio', label: 'PYGameStudio', repo: 'Hero_Kai_Mini_Project_PYGameStudio', url: 'https://kaipystudio.netlify.app/', host: 'kaipystudio.netlify.app', role: 'Browser game-building studio where kids learn Python by making games', status: 301, live: true },
   { id: 'kai-dashboard', path: '/dashboard', label: 'Dashboard', repo: 'Hero_Kai_Mini_Project_Dashboard', url: 'https://kaidash1.netlify.app/', host: 'kaidash1.netlify.app', role: 'Student mission hub and mini-project progress launcher', status: 301, live: true },
+  { id: 'sanjie-website', path: '/sanjie', label: 'San Jie Guardians', repo: 'San_Jie_Guardians_Website', url: 'https://sanjie01.netlify.app/', host: 'sanjie01.netlify.app', role: 'San Jie Guardians class website & comics showcase', status: 301, live: true },
   { id: 'kindness-city', path: '/kindness', label: 'Kindness City', repo: 'Kindness_City_Website', url: 'https://kindnesscity.netlify.app/', host: 'kindnesscity.netlify.app', role: 'Tzu Chi interactive community landing page', status: 301, live: true },
   { id: 'github-all', path: '/github', label: 'All Repos', repo: 'avescheong', url: GITHUB_REPOS_URL, host: 'github.com/avescheong', role: 'Complete verified GitHub repository index', status: 302, live: true, isAnchor: true }
 ];
