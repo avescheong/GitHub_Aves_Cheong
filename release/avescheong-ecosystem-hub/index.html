@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>avescheong — Unified Ecosystem Hub</title>
+  <meta name="description" content="Unified Ecosystem Master Hub for Cheong Hon Loong (avescheong) in Penang, Malaysia — live-synced GitHub repositories spanning Hero Kai Pythonia, AvEsLution Media Suite, AI Continuity OS, and Community Practice.">
+  <meta property="og:title" content="avescheong — Unified Ecosystem Hub">
+  <meta property="og:description" content="Interconnected GitHub repositories across Youth Python Education, TypeScript Creative Tools, AI Governance OS, and Community Impact — synced live with github.com/avescheong.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body class="intro">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div id="app">
+    <header>
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#hero" aria-label="avescheong ecosystem home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <defs>
+                <clipPath id="navLogoClip"><rect width="28" height="28" rx="7"/></clipPath>
+                <linearGradient id="navLogoSheen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g clip-path="url(#navLogoClip)">
+                <rect class="logo-tile" width="28" height="28" rx="7" fill="#0f172a"/>
+                <path class="logo-a" d="M7 19.5L13.4 7.5C13.7 6.95 14.48 6.98 14.74 7.55L18.1 14.9C16.2 14.15 13.7 14.35 11.4 15.8L9.5 19.5H7Z" fill="#ffffff"/>
+                <path class="logo-wave" d="M12.9 18.6C14.7 16.9 17.5 16.4 21 17.6L19.4 20.5C17.1 19.6 15.0 19.6 12.9 20.5V18.6Z" fill="#60a5fa"/>
+                <rect class="logo-sheen" x="-8" y="-4" width="9" height="36" fill="url(#navLogoSheen)"/>
+              </g>
+            </svg>
+          </span>
+          <span>avescheong</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#constellation">Map</a>
+          <a href="#loop">Pathways</a>
+          <a href="#atlas">All <span data-bind="repo-count">17</span> Repos</a>
+          <a href="#architecture">Architecture</a>
+        </div>
+
+        <a class="btn nav-cta" href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer">Open GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. HERO -->
+      <section class="hero" id="hero">
+        <div class="cloud cloud-l" data-par="-60" aria-hidden="true">
+          <img class="drift-a" src="./src/assets/images/cloud_left_tropical_1795995864608.jpg" alt="" referrerpolicy="no-referrer">
+        </div>
+        <div class="cloud cloud-r" data-par="-90" aria-hidden="true">
+          <img class="drift-b" src="./src/assets/images/cloud_right_tropical_1795995865190.jpg" alt="" referrerpolicy="no-referrer">
+        </div>
+
+        <div class="hero-head">
+          <button class="hero-crest" id="heroCrest" type="button" aria-label="Replay AvEsLution brand logo animation" title="Replay brand motion">
+            <svg class="hero-crest-orbit" viewBox="0 0 66 66" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="crestOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.95"/>
+                  <stop offset="55%" stop-color="#0f6b5b" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="62" height="62" rx="20" stroke="url(#crestOrbitGrad)" stroke-width="1.5" stroke-dasharray="68 170" stroke-linecap="round"/>
+            </svg>
+            <svg class="hero-crest-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <defs>
+                <clipPath id="heroLogoClip"><rect width="28" height="28" rx="7"/></clipPath>
+                <linearGradient id="heroLogoSheen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#bfdbfe" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g clip-path="url(#heroLogoClip)">
+                <rect id="heroLogoTile" width="28" height="28" rx="7" fill="#0f172a"/>
+                <path id="heroLogoA" class="logo-a" d="M7 19.5L13.4 7.5C13.7 6.95 14.48 6.98 14.74 7.55L18.1 14.9C16.2 14.15 13.7 14.35 11.4 15.8L9.5 19.5H7Z" fill="#ffffff"/>
+                <path id="heroLogoWave" class="logo-wave" d="M12.9 18.6C14.7 16.9 17.5 16.4 21 17.6L19.4 20.5C17.1 19.6 15.0 19.6 12.9 20.5V18.6Z" fill="#60a5fa"/>
+                <rect id="heroLogoSheenBar" class="logo-sheen" x="-8" y="-4" width="9" height="36" fill="url(#heroLogoSheen)"/>
+              </g>
+            </svg>
+          </button>
+          <p class="hero-byline">Cheong Hon Loong · Penang, Malaysia · Live GitHub Sync (<span data-bind="audit-date">2026-11-30</span>)</p>
+          <h1 id="heroTitle" class="split">One unified garden for<br>all <em><span data-bind="repo-count">17</span> open worlds.</em></h1>
+          <div class="hero-actions">
+            <a class="btn" href="#constellation">Explore Interactive Map</a>
+            <a class="btn-link" href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">or launch Hero Kai live ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img id="heroScenery" class="hero-scenery" src="./src/assets/images/hero_penang_sanctuary_1795995863442.jpg" alt="Penang tropical highland valley sanctuary with wooden footbridge, emerald hills, golden frangipani blossoms, and heritage pavilions" referrerpolicy="no-referrer">
+        </div>
+
+        <canvas id="heroAtmosphere" class="hero-atmosphere" aria-hidden="true"></canvas>
+        <div class="hero-glass" id="heroGlass" aria-hidden="true"></div>
+      </section>
+
+      <!-- 2. PINNED STATS & VERIFIED ECOSYSTEM ANCHORS -->
+      <section class="stats" id="stats">
+        <div class="sq-field" data-count="22" aria-hidden="true"></div>
+
+        <div class="tree-wrap" aria-hidden="true">
+          <img id="tree" class="tree" src="./src/assets/images/tree_rainforest_canopy_1795995867194.jpg" alt="" referrerpolicy="no-referrer">
+        </div>
+
+        <div class="stats-inner">
+          <span class="kicker reveal">Live GitHub Inventory · <span data-bind="audit-date">2026-11-30</span></span>
+          <h2 class="h2 split">Four pillars, <span data-bind="repo-count">17</span> open repos,<br>one modular front door.</h2>
+
+          <div class="cards">
+            <div class="card">
+              <small>Public Repositories</small>
+              <div class="card-stat-row">
+                <b data-stat="total" data-to="17" data-dec="0" data-suf="">17</b>
+                <span data-bind="top-languages">HTML, JS, TypeScript &amp; Python</span>
+              </div>
+            </div>
+            <div class="card">
+              <small>Live Web Apps</small>
+              <div class="card-stat-row">
+                <b data-stat="live" data-to="4" data-dec="0" data-suf="">4</b>
+                <span>Ready to launch in browser</span>
+              </div>
+            </div>
+            <div class="card">
+              <small>Pinned Flagships</small>
+              <div class="card-stat-row">
+                <b data-stat="pinned" data-to="6" data-dec="0" data-suf="">6</b>
+                <span>Hero Kai &amp; AI Continuity OS</span>
+              </div>
+            </div>
+            <div class="card">
+              <small>Cross-Pillar Pathways</small>
+              <div class="card-stat-row">
+                <b data-to="4" data-dec="0" data-suf="">4</b>
+                <span>Student, Media, AI &amp; Community</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards-shadow" aria-hidden="true"></div>
+
+          <div class="logos-wrap">
+            <div class="band" id="band" aria-hidden="true"></div>
+            <div class="logos" aria-label="Verified ecosystem anchors">
+              <a class="logo-item" href="https://github.com/avescheong" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                <span>github/avescheong</span>
+              </a>
+              <a class="logo-item" href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">Hero Kai Live</a>
+              <a class="logo-item" href="https://sanjie01.netlify.app/" target="_blank" rel="noopener noreferrer">San Jie Guardians</a>
+              <a class="logo-item" href="https://kindnesscity.netlify.app/" target="_blank" rel="noopener noreferrer">Kindness City</a>
+              <a class="logo-item" href="https://tglenvironment.com/" target="_blank" rel="noopener noreferrer">TGL Environmental</a>
+              <a class="logo-item" href="https://orcid.org/0000-0002-2785-7384" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2785-7384</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE ECOSYSTEM CONSTELLATION MAP -->
+      <section class="constellation" id="constellation">
+        <div class="section-shell">
+          <div class="section-head">
+            <span class="kicker reveal">Interactive Ecosystem Constellation</span>
+            <h2 class="h2 split">See how all <span data-bind="repo-count">17</span> repositories<br>feed each other.</h2>
+            <p class="section-sub reveal">Select a cross-pillar pathway to trace live data and student flows, or click any node to inspect its role and launch directly.</p>
+          </div>
+
+          <div class="pathway-bar" role="tablist" aria-label="Filter constellation by pathway">
+            <button class="pathway-btn is-active" role="tab" aria-selected="true" data-pathway="all" type="button">All Pathways</button>
+            <button class="pathway-btn" role="tab" aria-selected="false" data-pathway="A" type="button">A · Student Learning Loop</button>
+            <button class="pathway-btn" role="tab" aria-selected="false" data-pathway="B" type="button">B · Creator Media Pipeline</button>
+            <button class="pathway-btn" role="tab" aria-selected="false" data-pathway="C" type="button">C · AI Governance &amp; Research</button>
+            <button class="pathway-btn" role="tab" aria-selected="false" data-pathway="D" type="button">D · Community &amp; Environment</button>
+          </div>
+
+          <div class="constellation-grid">
+            <div class="map-stage">
+              <svg id="constellationSvg" class="map-svg" viewBox="0 0 880 472" role="img" aria-label="Interactive node graph connecting repositories across 4 pillars"></svg>
+
+              <div class="map-legend">
+                <div class="legend-items">
+                  <span class="legend-key"><span class="legend-swatch" style="background:var(--olive)"></span>Live Netlify / Colab</span>
+                  <span class="legend-key"><span class="legend-swatch" style="background:#2b5c8a"></span>Local / CLI Python OS</span>
+                  <span class="legend-key"><span class="legend-swatch" style="background:#c97b2b"></span>Next Deploy Queue</span>
+                </div>
+                <span id="constellationHint">Click any node to inspect or launch</span>
+              </div>
+            </div>
+
+            <aside class="inspector" id="nodeInspector" aria-live="polite">
+              <!-- Populated dynamically by js/modules/constellation.js -->
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FOUR CROSS-PILLAR PATHWAYS HOVER ACCORDION -->
+      <section class="loop" id="loop">
+        <div class="loop-cloud" data-par="-50" aria-hidden="true">
+          <img class="drift-a" src="./src/assets/images/cloud_left_tropical_1795995864608.jpg" alt="" referrerpolicy="no-referrer">
+          <span class="glass" style="left:6%;top:30%;width:15%"></span>
+          <span class="glass" style="left:23%;top:58%;width:13%"></span>
+          <span class="glass" style="left:38%;top:24%;width:13%"></span>
+        </div>
+
+        <div class="loop-head">
+          <span class="kicker reveal">Four Cross-Pillar Pathways</span>
+          <h2 class="h2 split">How every project connects<br>into one living loop.</h2>
+        </div>
+
+        <div class="track" id="track">
+          <div class="panel is-active" tabindex="0" role="button" aria-expanded="true" aria-label="Pathway A: Student Learning Loop">
+            <div class="panel-in">
+              <span class="num" aria-hidden="true">1</span>
+              <div class="step">
+                <img class="mini-cloud" src="./src/assets/images/cloud_right_tropical_1795995865190.jpg" alt="" referrerpolicy="no-referrer">
+                <span class="step-kicker">Pathway A · Pillar 1 (Hero Kai)</span>
+                <h3>Student Learning Loop</h3>
+                <p>Students enter via Hero-Kai-Pythonia-Adventures, practice loops and logic in Ice-Cream-Machine, Traffic-Light, and Google Colab, build playable games in PYGameStudio, track missions on Dashboard, and celebrate with Spin_Wheel, Capybara_GO, and San Jie Guardians.</p>
+                <div class="step-links">
+                  <a href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">kaipy.netlify.app ↗</a>
+                  <a href="https://kaipystudio.netlify.app/" target="_blank" rel="noopener noreferrer">PYGameStudio ↗</a>
+                  <a href="https://kaidash1.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard ↗</a>
+                  <a href="https://sanjie01.netlify.app/" target="_blank" rel="noopener noreferrer">San Jie Guardians ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" tabindex="0" role="button" aria-expanded="false" aria-label="Pathway B: Creator Media Pipeline">
+            <div class="panel-in">
+              <span class="num" aria-hidden="true">2</span>
+              <div class="step">
+                <img class="mini-cloud" src="./src/assets/images/cloud_left_tropical_1795995864608.jpg" alt="" referrerpolicy="no-referrer">
+                <span class="step-kicker">Pathway B · Pillar 2 (AvEsLution Suite)</span>
+                <h3>Creator Media Pipeline</h3>
+                <p>Generate voiceovers in AvEsLution_Voice, animate artwork in AvEsLuTioN_Kinoframe, author interactive scroll scenes in AvESLuTion_Hyperframe, cut final video in Swift_Cut_Pro, and publish media directly into Hero Kai and Kindness City.</p>
+                <div class="step-links">
+                  <a href="https://github.com/avescheong/AvEsLution_Voice" target="_blank" rel="noopener noreferrer">Voice ↗</a>
+                  <a href="https://github.com/avescheong/AvEsLuTioN_Kinoframe" target="_blank" rel="noopener noreferrer">Kinoframe ↗</a>
+                  <a href="https://github.com/avescheong/AvESLuTion_Hyperframe" target="_blank" rel="noopener noreferrer">Hyperframe ↗</a>
+                  <a href="https://github.com/avescheong/Swift_Cut_Pro" target="_blank" rel="noopener noreferrer">Swift Cut Pro ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" tabindex="0" role="button" aria-expanded="false" aria-label="Pathway C: AI Governance & Research Backbone">
+            <div class="panel-in">
+              <span class="num" aria-hidden="true">3</span>
+              <div class="step">
+                <img class="mini-cloud" src="./src/assets/images/cloud_right_tropical_1795995865190.jpg" alt="" referrerpolicy="no-referrer">
+                <span class="step-kicker">Pathway C · Pillar 3 (AI Continuity OS)</span>
+                <h3>AI Governance &amp; Research Backbone</h3>
+                <p>Session_Continuity_Steward evolves into Agent_Continuity_Steward to keep handovers, repo registries, and multi-agent context synced across the entire ecosystem, while Research-Intelligence-Engine builds local privacy-first knowledge graphs for technical and environmental work.</p>
+                <div class="step-links">
+                  <a href="https://github.com/avescheong/Session_Continuity_Steward" target="_blank" rel="noopener noreferrer">Session Steward ↗</a>
+                  <a href="https://github.com/avescheong/Agent_Continuity_Steward" target="_blank" rel="noopener noreferrer">Agent Steward ↗</a>
+                  <a href="https://github.com/avescheong/Research-Intelligence-Engine" target="_blank" rel="noopener noreferrer">Research OS ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" tabindex="0" role="button" aria-expanded="false" aria-label="Pathway D: Community & Environmental Anchor">
+            <div class="panel-in">
+              <span class="num" aria-hidden="true">4</span>
+              <div class="step">
+                <img class="mini-cloud" src="./src/assets/images/cloud_left_tropical_1795995864608.jpg" alt="" referrerpolicy="no-referrer">
+                <span class="step-kicker">Pathway D · Pillar 4 (Community + Real-World Anchor)</span>
+                <h3>Community &amp; Environmental Anchor</h3>
+                <p>Kindness_City_Website and Spin_Wheel connect Penang youth coding workshops and Tzu Chi community outreach directly with real-world environmental practice at TGL Environmental Sdn. Bhd. and published ORCID scholarship.</p>
+                <div class="step-links">
+                  <a href="https://kindnesscity.netlify.app/" target="_blank" rel="noopener noreferrer">Kindness City ↗</a>
+                  <a href="https://tglenvironment.com/" target="_blank" rel="noopener noreferrer">TGL Environmental ↗</a>
+                  <a href="https://orcid.org/0000-0002-2785-7384" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. COMPLETE LIVE-SYNCED REPOSITORY ATLAS -->
+      <section class="atlas" id="atlas">
+        <div class="section-shell">
+          <div class="section-head">
+            <span class="kicker reveal">Live-Tracked GitHub Inventory</span>
+            <h2 class="h2 split">All <span data-bind="repo-count">17</span> public repositories,<br>indexed and ready.</h2>
+            <p class="section-sub reveal">Automatically tracks github.com/avescheong for new repos, descriptions, and live URLs. Filter by pillar, interact with each motion playground, or flip any card for its full dossier.</p>
+          </div>
+
+          <div class="atlas-controls">
+            <div class="filter-tabs" role="tablist" aria-label="Filter repositories by pillar">
+              <button class="filter-tab is-active" role="tab" aria-selected="true" data-pillar="all" type="button">All (17)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="1" type="button">Hero Kai (8)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="2" type="button">AvEsLution (4)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="3" type="button">AI Continuity (3)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="4" type="button">Community (2)</button>
+            </div>
+
+            <div class="atlas-search-group">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="repoSearch" class="search-input" type="search" placeholder="Search 17 repos..." aria-label="Search repositories">
+              </label>
+              <button id="filterLiveBtn" class="toggle-btn" type="button" aria-pressed="false">Live Now</button>
+              <button id="filterPinnedBtn" class="toggle-btn" type="button" aria-pressed="false">Pinned</button>
+              <button id="filterNewBtn" class="toggle-btn toggle-btn-new is-hidden" type="button" aria-pressed="false">New (0)</button>
+              <button id="sortLatestBtn" class="toggle-btn" type="button" aria-pressed="false">Latest</button>
+            </div>
+          </div>
+
+          <div class="atlas-summary">
+            <div class="atlas-summary-left">
+              <span id="repoCountText">Showing 17 of 17 repositories</span>
+              <span id="githubSyncStatus" class="sync-status" aria-live="polite">Checking github.com/avescheong…</span>
+              <button id="githubSyncBtn" class="sync-btn" type="button" aria-label="Sync repositories live from GitHub">
+                <span class="sync-btn-icon" aria-hidden="true">↻</span>
+                <span>Sync GitHub</span>
+              </button>
+            </div>
+            <div class="atlas-summary-right">
+              <div class="atlas-mode-switch" role="group" aria-label="Repository display mode">
+                <button id="atlasModeMotion" class="atlas-mode-btn is-active" type="button" aria-pressed="true">Motion Stage</button>
+                <button id="atlasModeGrid" class="atlas-mode-btn" type="button" aria-pressed="false">Grid View</button>
+              </div>
+              <a href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer" style="color:var(--olive);font-weight:600">View full list on GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="repo-grid is-motion" id="repoGrid" data-testid="repo-grid" data-active-pillar="1" tabindex="0" aria-label="Interactive 3D repository showcase. Use left and right arrow keys or drag to browse.">
+            <!-- Populated dynamically by js/modules/atlas-stage.js -->
+          </div>
+
+          <div class="atlas-deck-nav" id="atlasDeckNav" aria-label="Motion stage playback controls">
+            <div class="deck-arrows">
+              <button id="deckPrevBtn" class="deck-arrow-btn" type="button" aria-label="Previous repository">←</button>
+              <button id="deckNextBtn" class="deck-arrow-btn" type="button" aria-label="Next repository">→</button>
+            </div>
+            <div class="deck-scrubber" id="deckScrubber" role="tablist" aria-label="Jump to repository"></div>
+            <div class="deck-right">
+              <span class="deck-counter" id="deckCounter">01 / 17</span>
+              <button id="deckPlayBtn" class="deck-play-btn" type="button" aria-pressed="true">Pause Motion</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 3-LAYER LIVE UNIFICATION WORKBENCH & PHASED ROADMAP -->
+      <section class="architecture" id="architecture">
+        <div class="section-shell">
+          <div class="section-head">
+            <span class="kicker reveal">3-Layer Unification Architecture</span>
+            <h2 class="h2 split">Modular repos, unified with<br>zero build overhead.</h2>
+            <p class="section-sub reveal">Test the live redirect router, interact with the embedded cross-app switcher, or simulate shipping Phase-2 apps to watch all three layers regenerate in sync.</p>
+          </div>
+
+          <div class="arch-layout">
+            <!-- Full-Width Widescreen Interactive Stage (3D Elemental Cosmos / Layer Spec) -->
+            <div class="arch-stage-shell">
+              <div class="stage-panel" id="archStage" aria-live="polite">
+                <!-- Populated dynamically by js/modules/architecture.js -->
+              </div>
+            </div>
+
+            <!-- Balanced Lower Workbench: 4 Control Cards aligned beside Live Code Console -->
+            <div class="arch-lower-grid">
+              <div class="arch-left">
+                <div class="arch-layers" id="archLayers">
+                  <button class="layer-item is-active" type="button" data-artifact="netlify">
+                    <div class="layer-top-row">
+                      <span class="layer-num">Layer 1 · Master Front-Door Hub</span>
+                      <span class="layer-metric" id="layer1Metric">5 routes</span>
+                    </div>
+                    <h3>Modular standalone HTML, CSS &amp; JS + netlify.toml</h3>
+                    <p>Hosted at avescheong.github.io or Netlify root with standalone stylesheets, extensible ES modules, and clean 301 redirects.</p>
+                  </button>
+
+                  <button class="layer-item" type="button" data-artifact="switcher">
+                    <div class="layer-top-row">
+                      <span class="layer-num">Layer 2 · Shared Cross-App Switcher</span>
+                      <span class="layer-metric" id="layer2Metric">4 live sites</span>
+                    </div>
+                    <h3>Drop-in hub-switcher.js across live sites</h3>
+                    <p>One lightweight script tag embedded across Netlify deployments so students and creators hop between apps in 1 click.</p>
+                  </button>
+
+                  <button class="layer-item" type="button" data-artifact="registry">
+                    <div class="layer-top-row">
+                      <span class="layer-num">Layer 3 · Live GitHub + Steward Registry</span>
+                      <span class="layer-metric" id="layer3Metric">4 / 17 live</span>
+                    </div>
+                    <h3>ecosystem-registry.json synced with GitHub API</h3>
+                    <p>Pushing a new public repo or live URL to github.com/avescheong automatically updates the Hub, Constellation, Atlas, Switcher, and 3D Cosmos together.</p>
+                  </button>
+                </div>
+
+                <div class="sim-deck" aria-label="Simulate Phase 2 Netlify deployments">
+                  <div class="sim-head">
+                    <div class="sim-title">Simulate Phase-2 Deploy <span id="simCountLabel">0 / 5 added</span></div>
+                    <button class="sim-all-btn" id="simToggleAllBtn" type="button">Simulate all 5</button>
+                  </div>
+                  <p class="sim-sub">Toggle upcoming web tools to preview how Layer 1 routes, Layer 2 switcher, and Layer 3 JSON update automatically.</p>
+                  <div class="sim-chips" id="simChips"></div>
+                </div>
+              </div>
+
+              <div class="arch-workbench arch-code-panel">
+                <div class="code-bar">
+                  <div class="code-tabs" role="tablist" aria-label="Architecture configuration artifacts">
+                    <button class="code-tab is-active" role="tab" aria-selected="true" data-artifact="netlify" type="button">netlify.toml</button>
+                    <button class="code-tab" role="tab" aria-selected="false" data-artifact="switcher" type="button">hub-switcher.js</button>
+                    <button class="code-tab" role="tab" aria-selected="false" data-artifact="registry" type="button">ecosystem-registry.json</button>
+                  </div>
+                  <div class="code-actions">
+                    <button class="copy-btn" id="copyArtifactBtn" type="button">Copy</button>
+                    <button class="copy-btn" id="downloadArtifactBtn" type="button">Download</button>
+                  </div>
+                </div>
+                <div class="code-live-ribbon" id="archLiveRibbon" aria-live="polite">
+                  <!-- Populated dynamically by js/modules/architecture.js -->
+                </div>
+                <pre class="code-pre" id="artifactCode"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-head">
+            <h3>Phased Rollout Roadmap</h3>
+            <span>Synced: <span data-bind="audit-date">2026-11-30</span> (Asia/Kuala_Lumpur)</span>
+          </div>
+
+          <div class="roadmap-grid">
+            <article class="phase-card">
+              <span class="phase-meta">Phase 1 · Modular Foundation</span>
+              <h4>Standalone CSS, JS &amp; Live GitHub Sync</h4>
+              <p>Modular stylesheets and plug-in ES modules track github.com/avescheong automatically so new repositories and future modules snap right in with zero build lock-in.</p>
+            </article>
+
+            <article class="phase-card" id="phase2Card">
+              <span class="phase-meta" id="phase2Meta">Phase 2 · AvEsLution &amp; Classroom Deploys</span>
+              <h4>Ship the next 5 live web tools</h4>
+              <p>Deploy AvEsLution_Voice, AvEsLuTioN_Kinoframe, AvESLuTion_Hyperframe, Swift_Cut_Pro, and Spin_Wheel to Netlify and register their live URLs in GitHub.</p>
+            </article>
+
+            <article class="phase-card">
+              <span class="phase-meta">Phase 3 · Cross-App Integration</span>
+              <h4>Connect every live deployment</h4>
+              <p>Embed hub-switcher.js across kaipy, kaipystudio, kaidash1, sanjie01, kindnesscity, and newly deployed apps, and pin the Master Hub URL directly to the GitHub profile bio.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MOONLIT STRAITS LAGOON CTA -->
+      <section class="cta" id="cta">
+        <div class="sq-field" data-count="16" aria-hidden="true"></div>
+
+        <div class="cta-img">
+          <img id="ctaImg" src="./src/assets/images/night_straits_lagoon_1795995867675.jpg" alt="Moonlit Penang tropical rainforest lagoon with glowing lanterns, boats, and fireflies" referrerpolicy="no-referrer">
+        </div>
+
+        <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+
+        <div class="cta-card" id="ctaCard">
+          <span class="kicker">Open Source · Penang, Malaysia</span>
+          <h2 class="h2 split">Start exploring the ecosystem<br>in a single click.</h2>
+          <p class="reveal">Jump into Hero Kai Pythonia, browse all <span data-bind="repo-count">17</span> repositories live-synced from GitHub, or inspect the Google Drive workspace and ORCID research record.</p>
+          <div class="cta-actions reveal">
+            <a class="btn" href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer">Browse All <span data-bind="repo-count">18</span> Repos ↗</a>
+            <a class="btn-link" href="mailto:avescheong@gmail.com">Contact · avescheong@gmail.com</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer id="footer">
+      <a class="f-logo" id="footerLogo" href="#hero" aria-label="Back to top — avescheong">
+        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="fRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="55%" stop-color="#0f6b5b"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+            <clipPath id="footerLogoClip"><rect width="28" height="28" rx="7"/></clipPath>
+            <linearGradient id="footerSheenGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <circle id="fRing" cx="40" cy="40" r="37" fill="none" stroke="url(#fRingGrad)" stroke-width="2.2" stroke-dasharray="233" stroke-dashoffset="233" transform="rotate(-90 40 40)"/>
+          <g id="fTileGroup">
+            <g transform="translate(16 16) scale(1.7143)">
+              <g clip-path="url(#footerLogoClip)">
+                <rect id="fTile" width="28" height="28" rx="7" fill="#0f172a"/>
+                <path id="fLogoA" class="logo-a" d="M7 19.5L13.4 7.5C13.7 6.95 14.48 6.98 14.74 7.55L18.1 14.9C16.2 14.15 13.7 14.35 11.4 15.8L9.5 19.5H7Z" fill="#ffffff"/>
+                <path id="fLogoWave" class="logo-wave" d="M12.9 18.6C14.7 16.9 17.5 16.4 21 17.6L19.4 20.5C17.1 19.6 15.0 19.6 12.9 20.5V18.6Z" fill="#60a5fa"/>
+                <rect id="fLogoSheen" class="logo-sheen" x="-8" y="-4" width="9" height="36" fill="url(#footerSheenGrad)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </a>
+
+      <nav class="f-links" aria-label="Footer ecosystem links">
+        <a class="f-link-item" href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer" data-repo-id="kai-adventures" data-link-name="Hero Kai" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="kaipy.netlify.app">
+          Hero Kai
+          <span class="f-link-tooltip" role="tooltip">
+            <span class="f-tip-dot" aria-hidden="true"></span>
+            <strong class="f-tip-state">Live</strong>
+            <span class="f-tip-meta">kaipy.netlify.app</span>
+          </span>
+        </a>
+        <a class="f-link-item" href="https://kaipystudio.netlify.app/" target="_blank" rel="noopener noreferrer" data-repo-id="pygame-studio" data-link-name="PYGameStudio" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="kaipystudio.netlify.app">
+          PYGameStudio
+          <span class="f-link-tooltip" role="tooltip">
+            <span class="f-tip-dot" aria-hidden="true"></span>
+            <strong class="f-tip-state">Live</strong>
+            <span class="f-tip-meta">kaipystudio.netlify.app</span>
+          </span>
+        </a>
+        <a class="f-link-item" href="https://kaidash1.netlify.app/" target="_blank" rel="noopener noreferrer" data-repo-id="kai-dashboard" data-link-name="Dashboard" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="kaidash1.netlify.app">
+          Dashboard
+          <span class="f-link-tooltip" role="tooltip">
+            <span class="f-tip-dot" aria-hidden="true"></span>
+            <strong class="f-tip-state">Live</strong>
+            <span class="f-tip-meta">kaidash1.netlify.app</span>
+          </span>
+        </a>
+        <a class="f-link-item" href="https://sanjie01.netlify.app/" target="_blank" rel="noopener noreferrer" data-repo-id="sanjie-website" data-link-name="San Jie Guardians" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="sanjie01.netlify.app">
+          San Jie Guardians
+          <span class="f-link-tooltip" role="tooltip">
+            <span class="f-tip-dot" aria-hidden="true"></span>
+            <strong class="f-tip-state">Live</strong>
+            <span class="f-tip-meta">sanjie01.netlify.app</span>
+          </span>
+        </a>
+        <a class="f-link-item" href="https://kindnesscity.netlify.app/" target="_blank" rel="noopener noreferrer" data-repo-id="kindness-city" data-link-name="Kindness City" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="kindnesscity.netlify.app">
+          Kindness City
+          <span class="f-link-tooltip" role="tooltip">
+            <span class="f-tip-dot" aria-hidden="true"></span>
+            <strong class="f-tip-state">Live</strong>
+            <span class="f-tip-meta">kindnesscity.netlify.app</span>
+          </span>
+        </a>
+        <a class="f-link-item" href="https://tglenvironment.com/" target="_blank" rel="noopener noreferrer" data-link-name="TGL Environmental" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="tglenvironment.com · Penang">
+          TGL Environmental
+          <span class="f-link-tooltip" role="tooltip">
+            <span class="f-tip-dot" aria-hidden="true"></span>
+            <strong class="f-tip-state">Live</strong>
+            <span class="f-tip-meta">tglenvironment.com · Penang</span>
+          </span>
+        </a>
+        <a class="f-link-item" href="https://orcid.org/0000-0002-2785-7384" target="_blank" rel="noopener noreferrer" data-link-name="ORCID" data-deploy-state="live" data-default-state="live" data-default-label="Live" data-default-detail="Verified Research Record">
+          ORCID
+          <span class="f-link-tooltip" role="tooltip">
+            <span class="f-tip-dot" aria-hidden="true"></span>
+            <strong class="f-tip-state">Live</strong>
+            <span class="f-tip-meta">Verified Research Record</span>
+          </span>
+        </a>
+      </nav>
+
+      <div class="f-social">
+        <a href="mailto:avescheong@gmail.com" aria-label="Email Cheong Hon Loong at avescheong@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>avescheong@gmail.com</span>
+        </a>
+        <a href="https://github.com/avescheong" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button id="footerSyncBtn" class="f-sync-btn" type="button" aria-label="Sync with latest GitHub repositories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span id="footerSyncLabel">Sync</span>
+        </button>
+      </div>
+
+      <p class="f-copy">&copy; 2026 Cheong Hon Loong (avescheong) · Penang, Malaysia · <a href="mailto:avescheong@gmail.com">avescheong@gmail.com</a> · Unified <span data-bind="repo-count">18</span>-Repository Ecosystem Hub · Synced <span data-bind="audit-date">2026-11-30</span></p>
+    </footer>
+  </div>
+
+  <!-- Live Layer 2 Cross-App Switcher Trigger + Modal -->
+  <button id="switcherFab" class="switcher-fab" type="button" aria-haspopup="dialog" aria-controls="switcherModal" aria-label="Open quick app switcher">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Switch App</span>
+    <span class="switcher-kbd">Ctrl K</span>
+  </button>
+
+  <div id="switcherModal" class="switcher-modal" role="dialog" aria-modal="true" aria-label="Cross-app ecosystem switcher">
+    <div class="switcher-dialog">
+      <div class="switcher-head">
+        <img class="switcher-brand-img" src="./assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg" alt="AvEsLution brand logo" width="24" height="24" referrerpolicy="no-referrer">
+        <input id="switcherInput" class="switcher-input" type="search" placeholder="Jump to any live app, repo, or anchor..." aria-label="Filter quick switcher">
+        <button id="switcherClose" class="switcher-close" type="button">Esc</button>
+      </div>
+      <div id="switcherBody" class="switcher-body"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen 3D Elemental Cosmos Theater Modal -->
+  <div id="cosmosModal" class="cosmos-modal" role="dialog" aria-modal="true" aria-label="avescheong Unified 3D Elemental Cosmos fullscreen view">
+    <div class="cosmos-modal-dialog">
+      <div class="cosmos-modal-head">
+        <div class="cosmos-modal-title">
+          <span class="stage-mode-dot" aria-hidden="true"></span>
+          <span>avescheong · Unified 3D Elemental Cosmos</span>
+        </div>
+        <div class="cosmos-modal-actions">
+          <a class="stage-action-btn" href="./assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html" target="_blank" rel="noopener noreferrer">Open Standalone ↗</a>
+          <button id="cosmosModalClose" class="cosmos-modal-close" type="button">Esc · Close</button>
+        </div>
+      </div>
+      <div id="cosmosModalStage" class="cosmos-modal-stage"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

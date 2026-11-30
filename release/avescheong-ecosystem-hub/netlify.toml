@@ -1,0 +1,44 @@
+# Layer 1 — Pretty Ecosystem Redirects & Production Headers (Netlify)
+# Generated for avescheong Unified Ecosystem Hub (v1.0.0)
+
+[[redirects]]
+  from = "/kai"
+  to = "https://kaipy.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/studio"
+  to = "https://kaipystudio.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/dashboard"
+  to = "https://kaidash1.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/sanjie"
+  to = "https://sanjie01.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/kindness"
+  to = "https://kindnesscity.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/github"
+  to = "https://github.com/avescheong?tab=repositories"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer-when-downgrade"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/src/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

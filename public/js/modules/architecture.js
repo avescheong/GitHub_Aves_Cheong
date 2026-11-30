@@ -15,7 +15,7 @@ import {
   buildCosmosPayload
 } from '../github-sync.js';
 
-const COSMOS_SRC = '/assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html';
+const COSMOS_SRC = './assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html';
 
 const PILLAR_WARP_TARGETS = [
   { key: 'overview', label: 'All 4 Cores', color: '#67e8f9', match: null },
@@ -868,7 +868,7 @@ export const architectureModule = {
               </div>
               <div class="mini-switcher-bar" role="group" aria-label="Simulated cross-app switcher bar">
                 <span class="mini-switcher-brand">
-                  <img src="/assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg" alt="" width="16" height="16" referrerpolicy="no-referrer">
+                  <img src="./assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg" alt="" width="16" height="16" referrerpolicy="no-referrer">
                   avescheong
                 </span>
                 ${sites.map((s) => `
