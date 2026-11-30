@@ -1378,39 +1378,393 @@
       color: var(--ink-muted);
     }
 
+    .atlas-summary-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .atlas-mode-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      background: #e6f2ec;
+      border: 1px solid rgba(15, 118, 92, .12);
+    }
+
+    .atlas-mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+    }
+
+    .atlas-mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .atlas-mode-btn.is-active {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(13, 31, 26, .09);
+    }
+
+    /* Kinetic 3D Motion Stage + Kinetic Grid */
     .repo-grid {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
+    }
+
+    .repo-grid.is-motion {
+      display: block;
+      height: 496px;
+      border-radius: 26px;
+      border: 1px solid rgba(15, 118, 92, .14);
+      background:
+        radial-gradient(62% 76% at 50% 42%, rgba(15, 118, 92, .14), rgba(15, 118, 92, 0) 70%),
+        linear-gradient(180deg, #f1faf6 0%, #e7f4ee 100%);
+      perspective: 1500px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      transition: background .45s ease, border-color .35s ease;
+    }
+
+    .repo-grid.is-motion:active {
+      cursor: grabbing;
+    }
+
+    .repo-grid.is-motion[data-active-pillar="2"] {
+      border-color: rgba(37, 99, 235, .2);
+      background:
+        radial-gradient(62% 76% at 50% 42%, rgba(37, 99, 235, .14), rgba(37, 99, 235, 0) 70%),
+        linear-gradient(180deg, #f2f6fe 0%, #e7effc 100%);
+    }
+
+    .repo-grid.is-motion[data-active-pillar="3"] {
+      border-color: rgba(15, 61, 51, .2);
+      background:
+        radial-gradient(62% 76% at 50% 42%, rgba(16, 185, 129, .14), rgba(15, 61, 51, 0) 70%),
+        linear-gradient(180deg, #eff6f4 0%, #e2eeea 100%);
+    }
+
+    .repo-grid.is-motion[data-active-pillar="4"] {
+      border-color: rgba(180, 83, 9, .18);
+      background:
+        radial-gradient(62% 76% at 50% 42%, rgba(217, 119, 6, .13), rgba(217, 119, 6, 0) 70%),
+        linear-gradient(180deg, #faf6ee 0%, #f3ecdf 100%);
+    }
+
+    .repo-grid.is-motion::before {
+      content: "";
+      position: absolute;
+      inset: auto 8% 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(15, 61, 51, .16) 24%, rgba(15, 61, 51, .16) 76%, transparent);
+      pointer-events: none;
+    }
+
+    .repo-grid.is-motion::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(246, 250, 248, .72) 0%, transparent 11%, transparent 89%, rgba(246, 250, 248, .72) 100%);
+      pointer-events: none;
+      z-index: 40;
     }
 
     .repo-card {
-      border-radius: 18px;
+      --mx: 50%;
+      --my: 30%;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      position: relative;
+      border-radius: 20px;
       border: 1px solid var(--line);
       background: #fff;
-      padding: 20px 22px;
+      padding: 14px 14px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: border-color .18s ease, transform .18s cubic-bezier(.16, 1, .3, 1), background .18s ease;
+      gap: 14px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: border-color .2s ease, box-shadow .25s ease, background .2s ease;
+    }
+
+    .repo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 255, 255, .42), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease;
+    }
+
+    .repo-card:hover::after,
+    .repo-card.is-center:hover::after {
+      opacity: 1;
     }
 
     .repo-card.is-live-card {
-      background: #f2fbf7;
+      background: #f5fcf9;
       border-color: #b4ddce;
     }
 
-    .repo-card:hover {
+    .repo-grid:not(.is-motion) .repo-card {
+      transition: transform .22s cubic-bezier(.16, 1, .3, 1), border-color .2s ease, box-shadow .22s ease, background .2s ease;
+    }
+
+    .repo-grid:not(.is-motion) .repo-card:hover {
       border-color: var(--olive);
-      background: #eef8f4;
-      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -20px rgba(11, 56, 44, .28);
+      transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px);
+    }
+
+    .repo-grid.is-motion .repo-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(414px, calc(100% - 36px));
+      min-height: 416px;
+      box-shadow: 0 22px 48px -26px rgba(10, 34, 28, .28);
+      cursor: pointer;
+    }
+
+    .repo-grid.is-motion .repo-card.is-center {
+      cursor: default;
+      border-color: rgba(15, 118, 92, .42);
+      box-shadow:
+        0 32px 64px -26px rgba(10, 42, 34, .34),
+        0 2px 10px rgba(10, 42, 34, .08);
+    }
+
+    .repo-grid.is-motion .repo-card.is-center[data-pillar="2"] {
+      border-color: rgba(37, 99, 235, .44);
+      box-shadow:
+        0 32px 64px -26px rgba(23, 52, 130, .32),
+        0 2px 10px rgba(23, 52, 130, .08);
+    }
+
+    .repo-grid.is-motion .repo-card.is-center[data-pillar="3"] {
+      border-color: rgba(16, 185, 129, .4);
+      box-shadow:
+        0 32px 64px -26px rgba(8, 28, 24, .38),
+        0 2px 10px rgba(8, 28, 24, .1);
+    }
+
+    .repo-grid.is-motion .repo-card.is-center[data-pillar="4"] {
+      border-color: rgba(180, 83, 9, .38);
+      box-shadow:
+        0 32px 64px -26px rgba(92, 45, 12, .26),
+        0 2px 10px rgba(92, 45, 12, .08);
+    }
+
+    .repo-grid.is-motion .repo-card:not(.is-center) a,
+    .repo-grid.is-motion .repo-card:not(.is-center) button {
+      pointer-events: none;
+    }
+
+    /* Bespoke Live Animated SVG Motion Stage inside every Repo Card */
+    .repo-motion-canvas {
+      position: relative;
+      height: 146px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: linear-gradient(135deg, #0b2620 0%, #104538 58%, #156250 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .repo-motion-canvas[data-pillar="2"] {
+      background: linear-gradient(135deg, #0c1738 0%, #173486 58%, #1d4ed8 100%);
+    }
+
+    .repo-motion-canvas[data-pillar="3"] {
+      background: linear-gradient(135deg, #091314 0%, #102626 60%, #163b38 100%);
+    }
+
+    .repo-motion-canvas[data-pillar="4"] {
+      background: linear-gradient(135deg, #271a10 0%, #4d3018 55%, #0f5848 100%);
+    }
+
+    .repo-motion-canvas svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .repo-motion-index {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: rgba(236, 250, 245, .82);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .repo-motion-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .02em;
+      color: rgba(236, 250, 245, .86);
+      pointer-events: none;
+    }
+
+    /* Keyframes for bespoke per-project motion displays (compositor-only) */
+    @keyframes rWave {
+      0%, 100% { transform: scaleY(.26); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes rFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes rSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rSpinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes rSweepX {
+      0% { transform: translateX(0px); }
+      50% { transform: translateX(176px); }
+      100% { transform: translateX(0px); }
+    }
+
+    @keyframes rHop {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(24px, -16px); }
+      50% { transform: translate(52px, 0px); }
+      75% { transform: translate(26px, -14px); }
+    }
+
+    @keyframes rTraffic1 {
+      0%, 30% { opacity: 1; }
+      34%, 100% { opacity: .22; }
+    }
+
+    @keyframes rTraffic2 {
+      0%, 33% { opacity: .22; }
+      35%, 64% { opacity: 1; }
+      68%, 100% { opacity: .22; }
+    }
+
+    @keyframes rTraffic3 {
+      0%, 66% { opacity: .22; }
+      69%, 98% { opacity: 1; }
+      100% { opacity: .22; }
+    }
+
+    @keyframes rLantern {
+      0%, 100% { transform: translateY(5px); opacity: .78; }
+      50% { transform: translateY(-10px); opacity: 1; }
+    }
+
+    @keyframes rDash {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes rPulseScale {
+      0%, 100% { transform: scale(.92); opacity: .68; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .rm-wave {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: rWave 1.5s ease-in-out infinite;
+    }
+
+    .rm-float {
+      animation: rFloat 3.4s ease-in-out infinite;
+    }
+
+    .rm-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rSpinSlow 14s linear infinite;
+    }
+
+    .rm-spin-rev {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rSpinRev 18s linear infinite;
+    }
+
+    .rm-sweep {
+      animation: rSweepX 4.2s cubic-bezier(.45, 0, .55, 1) infinite;
+    }
+
+    .rm-hop {
+      animation: rHop 3.6s ease-in-out infinite;
+    }
+
+    .rm-tl-1 { animation: rTraffic1 4.2s linear infinite; }
+    .rm-tl-2 { animation: rTraffic2 4.2s linear infinite; }
+    .rm-tl-3 { animation: rTraffic3 4.2s linear infinite; }
+
+    .rm-lantern {
+      animation: rLantern 4.4s ease-in-out infinite;
+    }
+
+    .rm-dash {
+      stroke-dasharray: 6 6;
+      animation: rDash 2.2s linear infinite;
+    }
+
+    .rm-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rPulseScale 2.8s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rm-wave, .rm-float, .rm-spin, .rm-spin-rev, .rm-sweep, .rm-hop,
+      .rm-tl-1, .rm-tl-2, .rm-tl-3, .rm-lantern, .rm-dash, .rm-pulse {
+        animation: none !important;
+      }
     }
 
     .repo-card-top {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      padding: 0 6px;
     }
 
     .repo-meta-line {
@@ -1448,7 +1802,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 12px;
+      padding: 12px 6px 0;
       border-top: 1px solid var(--line);
       font-size: 13px;
       font-weight: 600;
@@ -1479,6 +1833,121 @@
       color: var(--ink);
     }
 
+    /* Kinetic Stage Transport Bar */
+    .atlas-deck-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    .atlas-deck-nav.is-hidden {
+      display: none;
+    }
+
+    .deck-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .deck-arrow-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    .deck-arrow-btn:hover {
+      border-color: var(--olive);
+      background: #eef8f4;
+      transform: translateY(-1px);
+    }
+
+    .deck-scrubber {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 4px 0;
+    }
+
+    .deck-tick {
+      border: 0;
+      padding: 0;
+      width: 14px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15, 61, 51, .16);
+      cursor: pointer;
+      transition: width .24s cubic-bezier(.16, 1, .3, 1), background .2s ease;
+    }
+
+    .deck-tick:hover {
+      background: rgba(15, 118, 92, .45);
+    }
+
+    .deck-tick.is-active {
+      width: 34px;
+      background: var(--olive);
+    }
+
+    .deck-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .deck-counter {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .deck-play-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f5fbf8;
+      color: var(--olive-deep);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, border-color .16s ease;
+    }
+
+    .deck-play-btn:hover {
+      border-color: var(--olive);
+      background: #e3f5ed;
+    }
+
+    .deck-play-btn[aria-pressed="false"] {
+      background: #fff;
+      color: var(--ink-soft);
+    }
+
     .repo-empty {
       grid-column: 1 / -1;
       text-align: center;
@@ -1489,94 +1958,589 @@
       font-size: 14.5px;
     }
 
-    /* 6. 3-LAYER TECHNICAL ARCHITECTURE & PHASED ROADMAP */
+    .repo-grid.is-motion .repo-empty {
+      position: absolute;
+      inset: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 6. 3-LAYER LIVE UNIFICATION WORKBENCH & PHASED ROADMAP */
     .architecture {
       position: relative;
       padding: 96px 24px 104px;
       scroll-margin-top: 76px;
-      background: #f5faf7;
+      background: linear-gradient(180deg, #f4faf7 0%, #eef7f3 100%);
       border-top: 1px solid var(--line);
     }
 
     .arch-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-      gap: 28px;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.18fr);
+      gap: 24px;
+      align-items: start;
       margin-bottom: 56px;
+    }
+
+    .arch-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .arch-layers {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .layer-item {
+      position: relative;
       border-radius: 18px;
       border: 1px solid var(--line);
       background: #fff;
-      padding: 20px 22px;
+      padding: 17px 20px 17px 22px;
       cursor: pointer;
       text-align: left;
-      transition: border-color .18s ease, background .18s ease;
+      transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+
+    .layer-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: transparent;
+      transition: background .2s ease;
     }
 
     .layer-item:hover {
       border-color: #9ed0be;
+      transform: translateY(-1px);
     }
 
     .layer-item.is-active {
       border-color: var(--olive);
-      background: #ecf8f3;
+      background: #ebf8f3;
+      box-shadow: 0 8px 22px rgba(15, 107, 91, .08);
+    }
+
+    .layer-item.is-active::before {
+      background: var(--olive);
+    }
+
+    .layer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
     }
 
     .layer-num {
       font-size: 12px;
       font-weight: 600;
       color: var(--olive);
-      margin-bottom: 4px;
-      display: block;
+    }
+
+    .layer-metric {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .layer-item.is-active .layer-metric {
+      color: var(--olive-deep);
+      font-weight: 600;
     }
 
     .layer-item h3 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       letter-spacing: -.02em;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      color: var(--ink);
     }
 
     .layer-item p {
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.48;
       color: var(--ink-soft);
     }
 
-    .code-console {
-      border-radius: 20px;
-      border: 1px solid #1b312c;
-      background: #0d1816;
+    /* Phase-2 Live Deploy Simulator Deck */
+    .sim-deck {
+      border-radius: 18px;
+      border: 1px solid #c6e2d7;
+      background: #ffffff;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 6px 18px rgba(14, 27, 24, .04);
+    }
+
+    .sim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sim-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sim-title span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--olive);
+      font-weight: 500;
+    }
+
+    .sim-all-btn {
+      border: 1px solid #b8dcd0;
+      background: #eff9f5;
+      color: var(--olive-deep);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
+    }
+
+    .sim-all-btn:hover {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+
+    .sim-sub {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .sim-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .sim-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, color .16s ease, transform .14s ease;
+    }
+
+    .sim-chip:hover {
+      border-color: var(--olive);
+      color: var(--ink);
+    }
+
+    .sim-chip.is-deployed {
+      border-color: var(--olive);
+      background: #0f6b5b;
+      color: #f0faf6;
+    }
+
+    .sim-chip-mark {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: .85;
+    }
+
+    /* Unified Right Studio Workbench */
+    .arch-workbench {
+      border-radius: 22px;
+      border: 1px solid #1a332d;
+      background: #0b1614;
       color: #e4f1ec;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 48px rgba(9, 32, 27, .16);
+    }
+
+    .stage-panel {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(125, 223, 200, .14);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(96, 165, 250, .14), transparent 46%),
+        radial-gradient(circle at 12% 90%, rgba(25, 138, 115, .16), transparent 50%),
+        #10201d;
+      min-height: 218px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7ddfc8;
+      letter-spacing: .01em;
+    }
+
+    .stage-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #9fbeb6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Layer 1: Interactive Redirect Router Stage */
+    .router-routes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .route-btn {
+      border: 1px solid rgba(125, 223, 200, .2);
+      background: rgba(255, 255, 255, .04);
+      color: #b7d6ce;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .16s ease, border-color .16s ease, color .16s ease;
+    }
+
+    .route-btn:hover {
+      border-color: #7ddfc8;
+      color: #fff;
+    }
+
+    .route-btn.is-active {
+      background: #175c4f;
+      border-color: #7ddfc8;
+      color: #fff;
+    }
+
+    .route-btn.is-sim {
+      border-color: rgba(96, 165, 250, .42);
+      color: #a8d1ff;
+    }
+
+    .route-btn.is-sim.is-active {
+      background: #1d4c7a;
+      border-color: #7cc0ff;
+      color: #fff;
+    }
+
+    .router-trace {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(7, 16, 14, .78);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .router-hop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .router-from {
+      color: #a4c7be;
+    }
+
+    .router-from strong {
+      color: #7ddfc8;
+      font-weight: 600;
+    }
+
+    .router-status {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(96, 165, 250, .16);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, .28);
+    }
+
+    .router-dest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .router-dest {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #f7ca7e;
+      word-break: break-all;
+    }
+
+    .router-launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #198a73;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background .16s ease;
+    }
+
+    .router-launch:hover {
+      background: #1fa388;
+    }
+
+    /* Layer 2: Mini Browser with Live hub-switcher.js Bar */
+    .mini-browser {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: #091311;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
-    .code-bar {
+    .mini-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, .05);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #9ec0b7;
+    }
+
+    .mini-url {
+      color: #e6f4ef;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mini-body {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .mini-app-info {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, .1);
-      background: #132320;
+      flex-wrap: wrap;
+    }
+
+    .mini-app-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f2faf7;
+    }
+
+    .mini-app-role {
+      font-size: 12px;
+      color: #9ab9b0;
+      margin-top: 2px;
+    }
+
+    .mini-switcher-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, .9);
+      border: 1px solid rgba(96, 165, 250, .28);
+    }
+
+    .mini-switcher-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding-right: 8px;
+      margin-right: 2px;
+      border-right: 1px solid rgba(255, 255, 255, .12);
+      font-size: 11px;
+      font-weight: 600;
+      color: #dbeafe;
+    }
+
+    .mini-switcher-brand img {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+    }
+
+    .mini-app-pill {
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, .07);
+      color: #cfe4de;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .mini-app-pill:hover {
+      background: rgba(125, 223, 200, .18);
+      color: #fff;
+    }
+
+    .mini-app-pill.is-current {
+      background: #198a73;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .mini-app-pill.is-sim {
+      border-color: rgba(96, 165, 250, .4);
+      color: #93c5fd;
+    }
+
+    .mini-app-pill.is-sim.is-current {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    /* Layer 3: Steward Live Broadcast Visualizer */
+    .steward-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .steward-source {
+      border-radius: 13px;
+      border: 1px solid rgba(125, 223, 200, .3);
+      background: rgba(7, 16, 14, .82);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .steward-source code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #7ddfc8;
+      font-weight: 600;
+    }
+
+    .steward-source span {
+      font-size: 12px;
+      color: #9dbdb4;
+      line-height: 1.4;
+    }
+
+    .steward-arrow {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: #60a5fa;
+      text-align: center;
+    }
+
+    .steward-targets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .steward-target {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(255, 255, 255, .04);
+      font-size: 12px;
+      color: #e4f1ec;
+    }
+
+    .steward-target strong {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #f7ca7e;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Single-row Code Bar + Line-numbered Console */
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
+      background: #12221f;
+      flex-wrap: nowrap;
+      overflow-x: auto;
     }
 
     .code-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 4px;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
 
     .code-tab {
@@ -1584,26 +2548,38 @@
       background: transparent;
       color: #8fb2a8;
       font-family: var(--mono);
-      font-size: 12px;
-      padding: 6px 10px;
+      font-size: 11.5px;
+      padding: 6px 9px;
       border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
       transition: background .16s ease, color .16s ease;
     }
 
+    .code-tab:hover {
+      color: #d4eee5;
+    }
+
     .code-tab.is-active {
-      background: rgba(125, 223, 200, .16);
+      background: rgba(125, 223, 200, .18);
       color: #9be8d5;
     }
 
+    .code-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .copy-btn {
-      border: 1px solid rgba(255, 255, 255, .18);
-      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .05);
       color: #e8f4f0;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 5px 10px;
+      border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
       transition: background .16s ease, border-color .16s ease;
@@ -1616,20 +2592,77 @@
 
     .code-pre {
       flex: 1;
-      padding: 16px 20px;
+      padding: 14px 16px 16px 0;
       font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.5;
+      font-size: 11.8px;
+      line-height: 1.56;
       overflow: auto;
-      max-height: 440px;
+      max-height: 310px;
       color: #d7ebe4;
       white-space: pre;
+      scrollbar-width: thin;
+      scrollbar-color: #294c44 #0b1614;
+    }
+
+    .code-pre::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .code-pre::-webkit-scrollbar-track {
+      background: #0b1614;
+    }
+
+    .code-pre::-webkit-scrollbar-thumb {
+      background: #274a42;
+      border-radius: 999px;
+    }
+
+    .code-line {
+      display: block;
+      padding: 0 16px 0 0;
+    }
+
+    .code-line.is-added {
+      background: rgba(96, 165, 250, .1);
+      box-shadow: inset 3px 0 0 #60a5fa;
+    }
+
+    .code-ln {
+      display: inline-block;
+      width: 40px;
+      padding-right: 12px;
+      text-align: right;
+      color: #466860;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
     }
 
     .tok-com { color: #6f8e86; }
     .tok-key { color: #7ddfc8; }
     .tok-str { color: #f7ca7e; }
     .tok-num { color: #8ec7f7; }
+
+    @media (max-width: 640px) {
+      .steward-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .steward-arrow {
+        transform: rotate(90deg);
+      }
+
+      .code-bar {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+
+      .code-tabs {
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+      }
+    }
 
     /* Roadmap strip */
     .roadmap-head {
@@ -1666,6 +2699,12 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .phase-card.is-synced {
+      border-color: var(--olive);
+      background: #edf9f4;
     }
 
     .phase-meta {
@@ -2029,7 +3068,7 @@
         grid-template-columns: 1fr;
       }
 
-      .repo-grid {
+      .repo-grid:not(.is-motion) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -2166,8 +3205,36 @@
         padding: 12px;
       }
 
-      .repo-grid {
+      .repo-grid:not(.is-motion) {
         grid-template-columns: 1fr;
+      }
+
+      .repo-grid.is-motion {
+        height: 468px;
+        border-radius: 20px;
+      }
+
+      .repo-grid.is-motion .repo-card {
+        width: min(334px, calc(100% - 28px));
+        min-height: 392px;
+      }
+
+      .repo-grid.is-motion::after {
+        display: none;
+      }
+
+      .atlas-deck-nav {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .deck-scrubber {
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        padding-top: 4px;
       }
 
       .search-input {
@@ -2615,53 +3682,98 @@
 
           <div class="atlas-summary">
             <span id="repoCountText">Showing 17 of 17 verified repositories</span>
-            <a href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer" style="color:var(--olive);font-weight:600">View full list on GitHub ↗</a>
+            <div class="atlas-summary-right">
+              <div class="atlas-mode-switch" role="group" aria-label="Repository display mode">
+                <button id="atlasModeMotion" class="atlas-mode-btn is-active" type="button" aria-pressed="true">Motion Stage</button>
+                <button id="atlasModeGrid" class="atlas-mode-btn" type="button" aria-pressed="false">Grid View</button>
+              </div>
+              <a href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer" style="color:var(--olive);font-weight:600">View full list on GitHub ↗</a>
+            </div>
           </div>
 
-          <div class="repo-grid" id="repoGrid" data-testid="repo-grid">
+          <div class="repo-grid is-motion" id="repoGrid" data-testid="repo-grid" data-active-pillar="1" tabindex="0" aria-label="Interactive 3D repository showcase. Use left and right arrow keys or drag to browse.">
             <!-- Populated by JS from ECOSYSTEM_REGISTRY -->
+          </div>
+
+          <div class="atlas-deck-nav" id="atlasDeckNav" aria-label="Motion stage playback controls">
+            <div class="deck-arrows">
+              <button id="deckPrevBtn" class="deck-arrow-btn" type="button" aria-label="Previous repository">←</button>
+              <button id="deckNextBtn" class="deck-arrow-btn" type="button" aria-label="Next repository">→</button>
+            </div>
+            <div class="deck-scrubber" id="deckScrubber" role="tablist" aria-label="Jump to repository"></div>
+            <div class="deck-right">
+              <span class="deck-counter" id="deckCounter">01 / 17</span>
+              <button id="deckPlayBtn" class="deck-play-btn" type="button" aria-pressed="true">Pause Motion</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 6. 3-LAYER TECHNICAL ARCHITECTURE & PHASED ROADMAP -->
+      <!-- 6. 3-LAYER LIVE UNIFICATION WORKBENCH & PHASED ROADMAP -->
       <section class="architecture" id="architecture">
         <div class="section-shell">
           <div class="section-head">
             <span class="kicker reveal">3-Layer Unification Architecture</span>
             <h2 class="h2 split">Modular repos, unified with<br>zero build overhead.</h2>
-            <p class="section-sub reveal">Every repository stays independent while sharing one front door, one drop-in switcher bar, and one Steward-governed JSON registry.</p>
+            <p class="section-sub reveal">Test the live redirect router, interact with the embedded cross-app switcher, or simulate shipping Phase-2 apps to watch all three layers regenerate in sync.</p>
           </div>
 
           <div class="arch-layout">
-            <div class="arch-layers" id="archLayers">
-              <button class="layer-item is-active" type="button" data-artifact="netlify">
-                <span class="layer-num">Layer 1 · Master Front-Door Hub</span>
-                <h3>Single zero-build index.html + netlify.toml</h3>
-                <p>Hosted at avescheong.github.io or Netlify root with clean redirects: /kai, /studio, /dashboard, /kindness, and /github.</p>
-              </button>
+            <div class="arch-left">
+              <div class="arch-layers" id="archLayers">
+                <button class="layer-item is-active" type="button" data-artifact="netlify">
+                  <div class="layer-top-row">
+                    <span class="layer-num">Layer 1 · Master Front-Door Hub</span>
+                    <span class="layer-metric" id="layer1Metric">5 routes</span>
+                  </div>
+                  <h3>Single zero-build index.html + netlify.toml</h3>
+                  <p>Hosted at avescheong.github.io or Netlify root with clean 301 redirects for every live web deployment.</p>
+                </button>
 
-              <button class="layer-item" type="button" data-artifact="switcher">
-                <span class="layer-num">Layer 2 · Shared Cross-App Switcher</span>
-                <h3>Drop-in hub-switcher.js across live sites</h3>
-                <p>One lightweight script tag embedded across all Netlify deployments so students and creators hop between apps in 1 click.</p>
-              </button>
+                <button class="layer-item" type="button" data-artifact="switcher">
+                  <div class="layer-top-row">
+                    <span class="layer-num">Layer 2 · Shared Cross-App Switcher</span>
+                    <span class="layer-metric" id="layer2Metric">4 live sites</span>
+                  </div>
+                  <h3>Drop-in hub-switcher.js across live sites</h3>
+                  <p>One lightweight script tag embedded across Netlify deployments so students and creators hop between apps in 1 click.</p>
+                </button>
 
-              <button class="layer-item" type="button" data-artifact="registry">
-                <span class="layer-num">Layer 3 · Single Source Registry + Steward</span>
-                <h3>ecosystem-registry.json governed by Agent Steward</h3>
-                <p>Deploying a new AvEsLution or Hero Kai app updates both the Master Hub and the Shared Switcher simultaneously.</p>
-              </button>
+                <button class="layer-item" type="button" data-artifact="registry">
+                  <div class="layer-top-row">
+                    <span class="layer-num">Layer 3 · Single Source Registry + Steward</span>
+                    <span class="layer-metric" id="layer3Metric">4 / 17 live</span>
+                  </div>
+                  <h3>ecosystem-registry.json governed by Agent Steward</h3>
+                  <p>Registering a new AvEsLution or Hero Kai URL updates the Master Hub, Redirects, and Shared Switcher simultaneously.</p>
+                </button>
+              </div>
+
+              <div class="sim-deck" aria-label="Simulate Phase 2 Netlify deployments">
+                <div class="sim-head">
+                  <div class="sim-title">Simulate Phase-2 Deploy <span id="simCountLabel">0 / 5 added</span></div>
+                  <button class="sim-all-btn" id="simToggleAllBtn" type="button">Simulate all 5</button>
+                </div>
+                <p class="sim-sub">Toggle upcoming web tools to preview how Layer 1 routes, Layer 2 switcher, and Layer 3 JSON update automatically.</p>
+                <div class="sim-chips" id="simChips"></div>
+              </div>
             </div>
 
-            <div class="code-console">
+            <div class="arch-workbench">
+              <div class="stage-panel" id="archStage" aria-live="polite">
+                <!-- Dynamically rendered interactive preview for Layer 1 / 2 / 3 -->
+              </div>
+
               <div class="code-bar">
                 <div class="code-tabs" role="tablist" aria-label="Architecture configuration artifacts">
                   <button class="code-tab is-active" role="tab" aria-selected="true" data-artifact="netlify" type="button">netlify.toml</button>
                   <button class="code-tab" role="tab" aria-selected="false" data-artifact="switcher" type="button">hub-switcher.js</button>
                   <button class="code-tab" role="tab" aria-selected="false" data-artifact="registry" type="button">ecosystem-registry.json</button>
                 </div>
-                <button class="copy-btn" id="copyArtifactBtn" type="button">Copy snippet</button>
+                <div class="code-actions">
+                  <button class="copy-btn" id="copyArtifactBtn" type="button">Copy</button>
+                  <button class="copy-btn" id="downloadArtifactBtn" type="button">Download</button>
+                </div>
               </div>
               <pre class="code-pre" id="artifactCode"></pre>
             </div>
@@ -2679,8 +3791,8 @@
               <p>Finalize the Unified Blueprint + Design Spec, then deploy standalone index.html, netlify.toml redirects, and ecosystem-registry.json to GitHub Pages or Netlify.</p>
             </article>
 
-            <article class="phase-card">
-              <span class="phase-meta">Phase 2 · AvEsLution &amp; Classroom Deploys</span>
+            <article class="phase-card" id="phase2Card">
+              <span class="phase-meta" id="phase2Meta">Phase 2 · AvEsLution &amp; Classroom Deploys</span>
               <h4>Ship the next 5 live web tools</h4>
               <p>Deploy AvEsLution_Voice, Image_Effects_Animator, AvESLuTion_Hyperframe, Swift_Cut_Pro, and Spin_Wheel to Netlify and register their live URLs in the JSON registry.</p>
             </article>
@@ -3633,11 +4745,294 @@
       const repoSearch = document.getElementById('repoSearch');
       const filterLiveBtn = document.getElementById('filterLiveBtn');
       const filterPinnedBtn = document.getElementById('filterPinnedBtn');
+      const atlasModeMotionBtn = document.getElementById('atlasModeMotion');
+      const atlasModeGridBtn = document.getElementById('atlasModeGrid');
+      const atlasDeckNav = document.getElementById('atlasDeckNav');
+      const deckPrevBtn = document.getElementById('deckPrevBtn');
+      const deckNextBtn = document.getElementById('deckNextBtn');
+      const deckScrubber = document.getElementById('deckScrubber');
+      const deckCounter = document.getElementById('deckCounter');
+      const deckPlayBtn = document.getElementById('deckPlayBtn');
 
       let atlasPillar = 'all';
       let atlasQuery = '';
       let atlasLiveOnly = false;
       let atlasPinnedOnly = false;
+      let atlasViewMode = 'motion';
+      let activeDeckIdx = 0;
+      let currentAtlasMatches = [];
+      let deckAutoPlay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let deckHoverPaused = false;
+      let deckInView = false;
+      let deckTimer = null;
+
+      function getRepoMotionArtwork(repo) {
+        switch (repo.id) {
+          case 'voice':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <defs><linearGradient id="gv-${repo.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+              <g fill="url(#gv-${repo.id})">
+                ${[28,54,80,106,132,158,184,210,236,262,288,314].map((x, i) => {
+                  const h = [36,64,46,84,96,68,92,74,52,80,44,34][i];
+                  const d = (i * 0.13).toFixed(2);
+                  return `<rect class="rm-wave" x="${x}" y="${112 - h}" width="12" height="${h}" rx="6" style="animation-delay:${d}s"/>`;
+                }).join('')}
+              </g>
+              <line x1="20" y1="116" x2="340" y2="116" stroke="rgba(191,219,254,.28)" stroke-width="1.5"/>
+            </svg>`;
+          case 'fx-animator':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <g class="rm-spin" opacity=".7">
+                <circle cx="180" cy="70" r="48" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="10 8"/>
+              </g>
+              <g class="rm-spin-rev" opacity=".85">
+                <rect x="148" y="38" width="64" height="64" rx="14" fill="rgba(96,165,250,.14)" stroke="#bfdbfe" stroke-width="1.6"/>
+              </g>
+              <g class="rm-pulse">
+                <polygon points="180,36 212,70 180,104 148,70" fill="rgba(147,197,253,.28)" stroke="#eff6ff" stroke-width="1.8"/>
+              </g>
+            </svg>`;
+          case 'hyperframe':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <g class="rm-float" style="animation-delay:0s">
+                <rect x="78" y="24" width="152" height="72" rx="10" fill="rgba(147,197,253,.12)" stroke="rgba(191,219,254,.5)" stroke-width="1.4"/>
+              </g>
+              <g class="rm-float" style="animation-delay:.5s">
+                <rect x="108" y="38" width="152" height="72" rx="10" fill="rgba(96,165,250,.22)" stroke="rgba(219,234,254,.72)" stroke-width="1.5"/>
+              </g>
+              <g class="rm-float" style="animation-delay:1s">
+                <rect x="138" y="52" width="144" height="66" rx="10" fill="rgba(37,99,235,.48)" stroke="#eff6ff" stroke-width="1.8"/>
+                <line x1="154" y1="74" x2="236" y2="74" stroke="#dbeafe" stroke-width="3" stroke-linecap="round"/>
+                <line x1="154" y1="90" x2="210" y2="90" stroke="rgba(219,234,254,.55)" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </svg>`;
+          case 'swift-cut':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <rect x="34" y="42" width="102" height="22" rx="6" fill="rgba(147,197,253,.32)" stroke="#93c5fd" stroke-width="1.2"/>
+              <rect x="144" y="42" width="76" height="22" rx="6" fill="rgba(96,165,250,.5)" stroke="#dbeafe" stroke-width="1.2"/>
+              <rect x="228" y="42" width="96" height="22" rx="6" fill="rgba(147,197,253,.32)" stroke="#93c5fd" stroke-width="1.2"/>
+              <rect x="52" y="74" width="136" height="20" rx="6" fill="rgba(59,130,246,.38)" stroke="#93c5fd" stroke-width="1.2"/>
+              <rect x="198" y="74" width="114" height="20" rx="6" fill="rgba(191,219,254,.24)" stroke="#bfdbfe" stroke-width="1.2"/>
+              <g class="rm-sweep">
+                <line x1="88" y1="22" x2="88" y2="116" stroke="#fbbf24" stroke-width="2.2"/>
+                <polygon points="82,22 94,22 88,31" fill="#fbbf24"/>
+              </g>
+            </svg>`;
+          case 'traffic-light':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <rect x="144" y="16" width="72" height="108" rx="18" fill="rgba(6,24,20,.65)" stroke="rgba(167,243,208,.4)" stroke-width="1.6"/>
+              <circle class="rm-tl-1" cx="180" cy="40" r="12" fill="#fb7185"/>
+              <circle class="rm-tl-2" cx="180" cy="70" r="12" fill="#fbbf24"/>
+              <circle class="rm-tl-3" cx="180" cy="100" r="12" fill="#34d399"/>
+              <path class="rm-dash" d="M40 70 H134 M226 70 H320" stroke="rgba(167,243,208,.45)" stroke-width="2" fill="none"/>
+            </svg>`;
+          case 'ice-cream':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <path d="M162 88 L198 88 L180 124 Z" fill="#f59e0b" opacity=".88"/>
+              <g class="rm-float" style="animation-delay:0s"><circle cx="180" cy="74" r="19" fill="#6ee7b7"/></g>
+              <g class="rm-float" style="animation-delay:.35s"><circle cx="180" cy="52" r="17" fill="#fde68a"/></g>
+              <g class="rm-float" style="animation-delay:.7s"><circle cx="180" cy="33" r="14" fill="#fca5a5"/></g>
+              <path class="rm-dash" d="M62 72 Q110 34 150 62" stroke="rgba(167,243,208,.55)" stroke-width="2" fill="none"/>
+              <path class="rm-dash" d="M210 62 Q250 34 298 72" stroke="rgba(167,243,208,.55)" stroke-width="2" fill="none"/>
+            </svg>`;
+          case 'pygame-studio':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <rect x="44" y="24" width="272" height="92" rx="12" fill="rgba(4,24,20,.46)" stroke="rgba(110,231,183,.34)" stroke-width="1.4"/>
+              <line x1="60" y1="98" x2="300" y2="98" stroke="rgba(110,231,183,.45)" stroke-width="2"/>
+              <rect x="210" y="76" width="38" height="22" rx="4" fill="rgba(52,211,153,.35)" stroke="#6ee7b7"/>
+              <g class="rm-hop">
+                <rect x="86" y="74" width="24" height="24" rx="6" fill="#6ee7b7"/>
+                <circle cx="94" cy="83" r="2.2" fill="#062921"/>
+                <circle cx="103" cy="83" r="2.2" fill="#062921"/>
+              </g>
+              <g class="rm-pulse"><circle cx="268" cy="54" r="9" fill="#fbbf24"/></g>
+            </svg>`;
+          case 'kai-dashboard':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              ${[56,96,136,176,216,256,296].map((x, i) => {
+                const h = [34,54,44,72,62,84,96][i];
+                return `<rect class="rm-wave" x="${x}" y="${114 - h}" width="22" height="${h}" rx="5" fill="rgba(110,231,183,${0.32 + i * 0.09})" style="animation-delay:${(i * 0.16).toFixed(2)}s"/>`;
+              }).join('')}
+              <path class="rm-dash" d="M58 84 L106 64 L148 70 L188 44 L228 52 L268 32 L308 24" fill="none" stroke="#fde68a" stroke-width="2.2"/>
+            </svg>`;
+          case 'capybara':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <path d="M0 112 Q90 88 180 108 T360 100 L360 140 L0 140 Z" fill="rgba(52,211,153,.24)"/>
+              <g class="rm-hop">
+                <ellipse cx="146" cy="84" rx="26" ry="17" fill="#d99a6c"/>
+                <circle cx="168" cy="74" r="12" fill="#d99a6c"/>
+                <circle cx="172" cy="72" r="2" fill="#1b140f"/>
+                <circle cx="164" cy="64" r="3.5" fill="#b47448"/>
+              </g>
+              <g class="rm-float"><circle cx="272" cy="42" r="14" fill="rgba(253,230,138,.4)"/></g>
+            </svg>`;
+          case 'sanjie':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <g class="rm-float" style="animation-delay:0s"><rect x="46" y="28" width="84" height="84" rx="10" fill="rgba(110,231,183,.18)" stroke="#a7f3d0" stroke-width="1.5"/></g>
+              <g class="rm-float" style="animation-delay:.4s"><rect x="142" y="20" width="84" height="96" rx="10" fill="rgba(253,230,138,.2)" stroke="#fde68a" stroke-width="1.6"/></g>
+              <g class="rm-float" style="animation-delay:.8s"><rect x="238" y="32" width="76" height="80" rx="10" fill="rgba(110,231,183,.22)" stroke="#6ee7b7" stroke-width="1.5"/></g>
+            </svg>`;
+          case 'colab':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <rect x="48" y="26" width="264" height="24" rx="7" fill="rgba(167,243,208,.16)" stroke="rgba(167,243,208,.36)"/>
+              <rect x="48" y="58" width="264" height="24" rx="7" fill="rgba(167,243,208,.24)" stroke="rgba(167,243,208,.55)"/>
+              <rect x="48" y="90" width="264" height="24" rx="7" fill="rgba(167,243,208,.14)" stroke="rgba(167,243,208,.32)"/>
+              <g class="rm-sweep"><rect x="64" y="64" width="64" height="12" rx="6" fill="#fde68a"/></g>
+            </svg>`;
+          case 'session-steward':
+          case 'agent-steward':
+          case 'research-engine':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <g class="rm-spin">
+                <circle cx="180" cy="70" r="46" fill="none" stroke="rgba(110,231,183,.34)" stroke-width="1.4" stroke-dasharray="7 6"/>
+                <circle cx="180" cy="24" r="6" fill="#6ee7b7"/>
+                <circle cx="220" cy="94" r="6" fill="#93c5fd"/>
+                <circle cx="140" cy="94" r="6" fill="#fde68a"/>
+              </g>
+              <path class="rm-dash" d="M62 70 H134 M226 70 H298" stroke="rgba(125,223,200,.5)" stroke-width="1.8" fill="none"/>
+              <g class="rm-pulse"><circle cx="180" cy="70" r="16" fill="rgba(52,211,153,.28)" stroke="#7ddfc8" stroke-width="1.8"/></g>
+            </svg>`;
+          case 'spin-wheel':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <g class="rm-spin">
+                <circle cx="180" cy="74" r="46" fill="rgba(255,255,255,.08)" stroke="#fde68a" stroke-width="2"/>
+                <path d="M180 74 L180 28 A46 46 0 0 1 226 74 Z" fill="rgba(52,211,153,.55)"/>
+                <path d="M180 74 L226 74 A46 46 0 0 1 180 120 Z" fill="rgba(251,191,36,.52)"/>
+                <path d="M180 74 L180 120 A46 46 0 0 1 134 74 Z" fill="rgba(96,165,250,.52)"/>
+                <path d="M180 74 L134 74 A46 46 0 0 1 180 28 Z" fill="rgba(244,114,182,.45)"/>
+                <circle cx="180" cy="74" r="11" fill="#fff"/>
+              </g>
+              <polygon points="173,16 187,16 180,30" fill="#fde68a"/>
+            </svg>`;
+          case 'kindness-city':
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <path d="M0 108 Q90 92 180 108 T360 104 L360 140 L0 140 Z" fill="rgba(52,211,153,.26)"/>
+              <g class="rm-lantern" style="animation-delay:0s"><rect x="86" y="42" width="20" height="28" rx="8" fill="#fbbf24" opacity=".9"/></g>
+              <g class="rm-lantern" style="animation-delay:.7s"><rect x="170" y="28" width="24" height="34" rx="10" fill="#fde68a"/></g>
+              <g class="rm-lantern" style="animation-delay:1.4s"><rect x="254" y="46" width="20" height="28" rx="8" fill="#fbbf24" opacity=".88"/></g>
+            </svg>`;
+          default:
+            return `<svg viewBox="0 0 360 140" aria-hidden="true">
+              <path d="M0 112 Q90 74 180 102 T360 88 L360 140 L0 140 Z" fill="rgba(52,211,153,.28)"/>
+              <path class="rm-dash" d="M36 96 C106 42, 232 108, 324 38" fill="none" stroke="#a7f3d0" stroke-width="2.4"/>
+              <g class="rm-float" style="animation-delay:0s"><circle cx="104" cy="64" r="8" fill="#fde68a"/></g>
+              <g class="rm-float" style="animation-delay:.6s"><circle cx="196" cy="78" r="10" fill="#6ee7b7"/></g>
+              <g class="rm-float" style="animation-delay:1.2s"><circle cx="288" cy="48" r="9" fill="#93c5fd"/></g>
+            </svg>`;
+        }
+      }
+
+      function stopDeckTimer() {
+        if (deckTimer) {
+          clearInterval(deckTimer);
+          deckTimer = null;
+        }
+      }
+
+      function startDeckTimer() {
+        stopDeckTimer();
+        if (atlasViewMode !== 'motion' || !deckAutoPlay || deckHoverPaused || !deckInView || currentAtlasMatches.length <= 1) return;
+        deckTimer = setInterval(() => {
+          stepDeck(1);
+        }, 4200);
+      }
+
+      function getCircularDelta(index, active, total) {
+        let d = index - active;
+        if (total >= 5) {
+          if (d > total / 2) d -= total;
+          if (d < -total / 2) d += total;
+        }
+        return d;
+      }
+
+      function layoutMotionDeck(animate = true) {
+        if (atlasViewMode !== 'motion') return;
+        const cards = Array.from(repoGrid.querySelectorAll('.repo-card'));
+        const total = cards.length;
+        if (!total) {
+          atlasDeckNav.classList.add('is-hidden');
+          return;
+        }
+        atlasDeckNav.classList.remove('is-hidden');
+        activeDeckIdx = ((activeDeckIdx % total) + total) % total;
+
+        const isMobile = window.innerWidth <= 760;
+        const step1 = isMobile ? 256 : 368;
+        const step2 = isMobile ? 420 : 636;
+        const activeRepo = currentAtlasMatches[activeDeckIdx];
+        if (activeRepo) {
+          repoGrid.dataset.activePillar = String(activeRepo.pillar);
+        }
+
+        cards.forEach((card, idx) => {
+          const d = getCircularDelta(idx, activeDeckIdx, total);
+          const absD = Math.abs(d);
+          const sign = d < 0 ? -1 : 1;
+          const isCenter = d === 0;
+          card.classList.toggle('is-center', isCenter);
+          card.setAttribute('aria-current', isCenter ? 'true' : 'false');
+
+          let props;
+          if (isCenter) {
+            props = { xPercent: -50, yPercent: -50, x: 0, z: 36, rotationY: 0, rotationX: 0, scale: 1, opacity: 1, zIndex: 30 };
+          } else if (absD === 1) {
+            props = { xPercent: -50, yPercent: -50, x: sign * step1, z: -90, rotationY: -sign * 22, rotationX: 0, scale: isMobile ? 0.85 : 0.87, opacity: isMobile ? 0.56 : 0.84, zIndex: 20 };
+          } else if (absD === 2) {
+            props = { xPercent: -50, yPercent: -50, x: sign * step2, z: -210, rotationY: -sign * 34, rotationX: 0, scale: 0.74, opacity: isMobile ? 0 : 0.44, zIndex: 10 };
+          } else {
+            props = { xPercent: -50, yPercent: -50, x: sign * (step2 + 160), z: -320, rotationY: -sign * 40, rotationX: 0, scale: 0.62, opacity: 0, zIndex: 1 };
+          }
+
+          card.style.pointerEvents = (isCenter || (!isMobile && absD <= 2) || (isMobile && absD === 1)) ? 'auto' : 'none';
+
+          if (animate && typeof gsap !== 'undefined') {
+            gsap.to(card, { ...props, duration: 0.62, ease: 'power3.out', overwrite: 'auto' });
+          } else if (typeof gsap !== 'undefined') {
+            gsap.set(card, props);
+          }
+        });
+
+        deckCounter.textContent = `${String(activeDeckIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        deckScrubber.querySelectorAll('.deck-tick').forEach((tick, i) => {
+          const active = i === activeDeckIdx;
+          tick.classList.toggle('is-active', active);
+          tick.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      function stepDeck(delta) {
+        if (!currentAtlasMatches.length) return;
+        activeDeckIdx = (activeDeckIdx + delta + currentAtlasMatches.length) % currentAtlasMatches.length;
+        layoutMotionDeck(true);
+      }
+
+      function setAtlasViewMode(mode) {
+        atlasViewMode = mode;
+        const isMotion = mode === 'motion';
+        repoGrid.classList.toggle('is-motion', isMotion);
+        atlasModeMotionBtn.classList.toggle('is-active', isMotion);
+        atlasModeMotionBtn.setAttribute('aria-pressed', isMotion ? 'true' : 'false');
+        atlasModeGridBtn.classList.toggle('is-active', !isMotion);
+        atlasModeGridBtn.setAttribute('aria-pressed', !isMotion ? 'true' : 'false');
+        atlasDeckNav.classList.toggle('is-hidden', !isMotion || !currentAtlasMatches.length);
+
+        const cards = repoGrid.querySelectorAll('.repo-card');
+        if (isMotion) {
+          layoutMotionDeck(false);
+          startDeckTimer();
+        } else {
+          stopDeckTimer();
+          if (typeof gsap !== 'undefined' && cards.length) {
+            gsap.killTweensOf(cards);
+            gsap.set(cards, { clearProps: 'transform,opacity,zIndex,pointerEvents' });
+            gsap.fromTo(cards,
+              { y: 18, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.42, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' }
+            );
+          }
+        }
+      }
 
       function renderAtlas() {
         const q = atlasQuery.trim().toLowerCase();
@@ -3652,17 +5047,28 @@
           return true;
         });
 
+        currentAtlasMatches = matches;
+        activeDeckIdx = 0;
         repoCountText.textContent = `Showing ${matches.length} of ${ECOSYSTEM_REGISTRY.repos.length} verified repositories`;
 
         if (!matches.length) {
+          stopDeckTimer();
+          atlasDeckNav.classList.add('is-hidden');
           repoGrid.innerHTML = `<div class="repo-empty">No repositories match "${atlasQuery.replace(/</g, '&lt;')}" with the active filters. Reset a filter to view all 17 repositories.</div>`;
           return;
         }
 
-        repoGrid.innerHTML = matches.map((repo) => {
+        repoGrid.innerHTML = matches.map((repo, idx) => {
           const pillar = ECOSYSTEM_REGISTRY.pillars[repo.pillar];
+          const num = String(idx + 1).padStart(2, '0');
           return `
-            <article class="repo-card${repo.liveUrl ? ' is-live-card' : ''}">
+            <article class="repo-card${repo.liveUrl ? ' is-live-card' : ''}" data-deck-idx="${idx}" data-pillar="${repo.pillar}">
+              <div class="repo-motion-canvas" data-pillar="${repo.pillar}">
+                <span class="repo-motion-index">${num} / ${String(matches.length).padStart(2, '0')}</span>
+                <span class="repo-motion-tag">${pillar.short}</span>
+                ${getRepoMotionArtwork(repo)}
+              </div>
+
               <div class="repo-card-top">
                 <div class="repo-meta-line">
                   <span>${pillar.short}</span>
@@ -3688,6 +5094,56 @@
           `;
         }).join('');
 
+        deckScrubber.innerHTML = matches.map((repo, idx) =>
+          `<button class="deck-tick${idx === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-label="Show ${repo.name}" data-jump-idx="${idx}"></button>`
+        ).join('');
+
+        deckScrubber.querySelectorAll('[data-jump-idx]').forEach((tick) => {
+          tick.addEventListener('click', () => {
+            activeDeckIdx = Number(tick.dataset.jumpIdx);
+            layoutMotionDeck(true);
+            startDeckTimer();
+          });
+        });
+
+        repoGrid.querySelectorAll('.repo-card').forEach((card) => {
+          const idx = Number(card.dataset.deckIdx);
+          card.addEventListener('click', (e) => {
+            if (atlasViewMode === 'motion' && idx !== activeDeckIdx) {
+              e.preventDefault();
+              activeDeckIdx = idx;
+              layoutMotionDeck(true);
+              startDeckTimer();
+            }
+          });
+
+          card.addEventListener('pointermove', (e) => {
+            if (atlasViewMode === 'motion' && idx !== activeDeckIdx) return;
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+            const tiltX = (0.5 - py) * 7;
+            const tiltY = (px - 0.5) * 9;
+            if (atlasViewMode === 'motion' && typeof gsap !== 'undefined') {
+              gsap.to(card, { rotationX: tiltX, rotationY: tiltY, duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
+            } else {
+              card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+              card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+            }
+          });
+
+          card.addEventListener('pointerleave', () => {
+            if (atlasViewMode === 'motion' && idx === activeDeckIdx && typeof gsap !== 'undefined') {
+              gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+            } else {
+              card.style.setProperty('--tilt-x', '0deg');
+              card.style.setProperty('--tilt-y', '0deg');
+            }
+          });
+        });
+
         repoGrid.querySelectorAll('[data-map-focus]').forEach((btn) => {
           btn.addEventListener('click', () => {
             selectedNodeId = btn.dataset.mapFocus;
@@ -3702,6 +5158,71 @@
             lenis.scrollTo('#constellation', { duration: 1.2 });
           });
         });
+
+        if (atlasViewMode === 'motion') {
+          layoutMotionDeck(false);
+          startDeckTimer();
+        } else {
+          atlasDeckNav.classList.add('is-hidden');
+        }
+      }
+
+      // Drag & touch swipe interaction for 3D Motion Stage
+      let dragStartX = null;
+      repoGrid.addEventListener('pointerdown', (e) => {
+        if (atlasViewMode !== 'motion') return;
+        if (e.target.closest('a, button')) return;
+        dragStartX = e.clientX;
+      });
+      repoGrid.addEventListener('pointerup', (e) => {
+        if (dragStartX === null) return;
+        const dx = e.clientX - dragStartX;
+        dragStartX = null;
+        if (Math.abs(dx) > 42) {
+          stepDeck(dx < 0 ? 1 : -1);
+          startDeckTimer();
+        }
+      });
+      repoGrid.addEventListener('pointercancel', () => { dragStartX = null; });
+      repoGrid.addEventListener('mouseenter', () => { deckHoverPaused = true; stopDeckTimer(); });
+      repoGrid.addEventListener('mouseleave', () => { deckHoverPaused = false; startDeckTimer(); });
+      repoGrid.addEventListener('keydown', (e) => {
+        if (atlasViewMode !== 'motion') return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepDeck(1); startDeckTimer(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stepDeck(-1); startDeckTimer(); }
+      });
+
+      deckPrevBtn.addEventListener('click', () => { stepDeck(-1); startDeckTimer(); });
+      deckNextBtn.addEventListener('click', () => { stepDeck(1); startDeckTimer(); });
+      deckPlayBtn.addEventListener('click', () => {
+        deckAutoPlay = !deckAutoPlay;
+        deckPlayBtn.setAttribute('aria-pressed', deckAutoPlay ? 'true' : 'false');
+        deckPlayBtn.textContent = deckAutoPlay ? 'Pause Motion' : 'Auto-Drift';
+        if (deckAutoPlay) startDeckTimer();
+        else stopDeckTimer();
+      });
+
+      atlasModeMotionBtn.addEventListener('click', () => setAtlasViewMode('motion'));
+      atlasModeGridBtn.addEventListener('click', () => setAtlasViewMode('grid'));
+      window.addEventListener('resize', () => {
+        if (atlasViewMode === 'motion') layoutMotionDeck(false);
+      });
+
+      if (!deckAutoPlay) {
+        deckPlayBtn.setAttribute('aria-pressed', 'false');
+        deckPlayBtn.textContent = 'Auto-Drift';
+      }
+
+      if ('IntersectionObserver' in window) {
+        const atlasSectionEl = document.getElementById('atlas');
+        const deckObs = new IntersectionObserver((entries) => {
+          deckInView = entries.some((entry) => entry.isIntersecting);
+          if (deckInView) startDeckTimer();
+          else stopDeckTimer();
+        }, { threshold: 0.2 });
+        if (atlasSectionEl) deckObs.observe(atlasSectionEl);
+      } else {
+        deckInView = true;
       }
 
       document.querySelectorAll('.filter-tab').forEach((tab) => {
@@ -3738,66 +5259,107 @@
       renderAtlas();
 
       // ================================================================
-      // 5) 3-LAYER ARCHITECTURE ARTIFACT CONSOLE + COPY TO CLIPBOARD
+      // 5) LIVE 3-LAYER UNIFICATION WORKBENCH + PHASE-2 DEPLOY SIMULATOR
       // ================================================================
-      const ARTIFACTS = {
-        netlify: `# Layer 1 — Pretty Ecosystem Redirects (netlify.toml)
-[[redirects]]
-  from = "/kai"
-  to = "https://kaipy.netlify.app/"
-  status = 301
+      const BASE_ROUTES = [
+        { id: 'kai-adventures', path: '/kai', label: 'Hero Kai', repo: 'Hero-Kai-Pythonia-Adventures', url: 'https://kaipy.netlify.app/', host: 'kaipy.netlify.app', role: 'Interactive calming storybook & Python learning entry point', status: 301, live: true },
+        { id: 'kai-studio', path: '/studio', label: 'PYGameStudio', repo: 'Hero_Kai_Mini_Project_PYGameStudio', url: 'https://kaipystudio.netlify.app/', host: 'kaipystudio.netlify.app', role: 'Browser game-building studio where kids learn Python by making games', status: 301, live: true },
+        { id: 'kai-dashboard', path: '/dashboard', label: 'Dashboard', repo: 'Hero_Kai_Mini_Project_Dashboard', url: 'https://kaidash1.netlify.app/', host: 'kaidash1.netlify.app', role: 'Student mission hub and mini-project progress launcher', status: 301, live: true },
+        { id: 'kindness-city', path: '/kindness', label: 'Kindness City', repo: 'Kindness_City_Website', url: 'https://kindnesscity.netlify.app/', host: 'kindnesscity.netlify.app', role: 'Tzu Chi interactive community landing page', status: 301, live: true },
+        { id: 'github-all', path: '/github', label: 'All 17 Repos', repo: 'avescheong', url: 'https://github.com/avescheong?tab=repositories', host: 'github.com/avescheong', role: 'Complete verified GitHub repository index', status: 302, live: true, isAnchor: true }
+      ];
 
-[[redirects]]
-  from = "/studio"
-  to = "https://kaipystudio.netlify.app/"
-  status = 301
+      const PHASE2_APPS = [
+        { id: 'aves-voice', path: '/voice', label: 'Voice', repo: 'AvEsLution_Voice', url: 'https://aves-voice.netlify.app/', host: 'aves-voice.netlify.app', github: 'https://github.com/avescheong/AvEsLution_Voice', role: 'Stage 1 (Audio): Text-to-voice narration studio' },
+        { id: 'img-fx', path: '/fx', label: 'Visual FX', repo: 'Image_Effects_Animator', url: 'https://aves-fx.netlify.app/', host: 'aves-fx.netlify.app', github: 'https://github.com/avescheong/Image_Effects_Animator', role: 'Stage 2 (Visual FX): Animated artwork effects creator' },
+        { id: 'hyperframe', path: '/hyperframe', label: 'Hyperframe', repo: 'AvESLuTion_Hyperframe', url: 'https://aves-hyperframe.netlify.app/', host: 'aves-hyperframe.netlify.app', github: 'https://github.com/avescheong/AvESLuTion_Hyperframe', role: 'Stage 3 (Interactive Scenes): Scroll-scene authoring tool' },
+        { id: 'swift-cut', path: '/swiftcut', label: 'Swift Cut', repo: 'Swift_Cut_Pro', url: 'https://aves-swiftcut.netlify.app/', host: 'aves-swiftcut.netlify.app', github: 'https://github.com/avescheong/Swift_Cut_Pro', role: 'Stage 4 (Video Assembly): Browser video editor for final cuts' },
+        { id: 'spin-wheel', path: '/wheel', label: 'Spin Wheel', repo: 'Spin_Wheel', url: 'https://aves-wheel.netlify.app/', host: 'aves-wheel.netlify.app', github: 'https://github.com/avescheong/Spin_Wheel', role: 'Interactive classroom wheel for live Penang youth workshops' }
+      ];
 
-[[redirects]]
-  from = "/dashboard"
-  to = "https://kaidash1.netlify.app/"
-  status = 301
+      const simulatedPhase2 = new Set();
+      let currentArtifact = 'netlify';
+      let activeRoutePath = '/kai';
+      let activeMiniSiteId = 'kai-adventures';
 
-[[redirects]]
-  from = "/kindness"
-  to = "https://kindnesscity.netlify.app/"
-  status = 301
+      const artifactCode = document.getElementById('artifactCode');
+      const archStage = document.getElementById('archStage');
+      const simChips = document.getElementById('simChips');
+      const simCountLabel = document.getElementById('simCountLabel');
+      const simToggleAllBtn = document.getElementById('simToggleAllBtn');
+      const copyArtifactBtn = document.getElementById('copyArtifactBtn');
+      const downloadArtifactBtn = document.getElementById('downloadArtifactBtn');
+      const layer1Metric = document.getElementById('layer1Metric');
+      const layer2Metric = document.getElementById('layer2Metric');
+      const layer3Metric = document.getElementById('layer3Metric');
+      const phase2Card = document.getElementById('phase2Card');
+      const phase2Meta = document.getElementById('phase2Meta');
 
-[[redirects]]
-  from = "/github"
-  to = "https://github.com/avescheong?tab=repositories"
-  status = 302`,
-        switcher: `<!-- Layer 2 — Embed in any live Netlify app -->
-<script src="https://avescheong.github.io/hub-switcher.js" defer><\/script>
+      function getActiveSimApps() {
+        return PHASE2_APPS.filter((a) => simulatedPhase2.has(a.id));
+      }
 
-/* hub-switcher.js fetches ecosystem-registry.json and mounts
-   a lightweight 1-click switcher bar connecting:
-   - Hero Kai Pythonia (kaipy.netlify.app)
-   - PYGameStudio (kaipystudio.netlify.app)
-   - Mission Dashboard (kaidash1.netlify.app)
-   - Kindness City (kindnesscity.netlify.app)
-   - All 17 GitHub Repositories (github.com/avescheong) */`,
-        registry: JSON.stringify({
+      function getActiveRoutes() {
+        const simRoutes = getActiveSimApps().map((a) => ({
+          ...a,
+          status: 301,
+          live: false,
+          simulated: true
+        }));
+        return [...BASE_ROUTES.slice(0, 4), ...simRoutes, BASE_ROUTES[4]];
+      }
+
+      function getActiveSwitcherSites() {
+        const simSites = getActiveSimApps().map((a) => ({ ...a, simulated: true }));
+        return [...BASE_ROUTES.slice(0, 4), ...simSites];
+      }
+
+      function buildArtifactContent(key) {
+        const simApps = getActiveSimApps();
+        const routes = getActiveRoutes();
+
+        if (key === 'netlify') {
+          const blocks = routes.map((r) => {
+            const simTag = r.simulated ? '  # Phase-2 simulated deploy' : '';
+            return `[[redirects]]${simTag}\n  from = "${r.path}"\n  to = "${r.url}"\n  status = ${r.status}`;
+          });
+          return `# Layer 1 — Pretty Ecosystem Redirects (netlify.toml)\n# Active routes: ${routes.length} (${simApps.length} Phase-2 simulated)\n\n${blocks.join('\n\n')}`;
+        }
+
+        if (key === 'switcher') {
+          const sites = getActiveSwitcherSites();
+          const lines = sites.map((s) => `   - ${s.label} (${s.host})${s.simulated ? ' [Phase 2]' : ''}`).join('\n');
+          return `<!-- Layer 2 — Embed in any live Netlify app -->\n<script src="https://avescheong.github.io/hub-switcher.js" defer><\/script>\n\n/* hub-switcher.js reads ecosystem-registry.json and mounts\n   a 1-click AvEsLution bar connecting ${sites.length} live web apps:\n${lines}\n   - All 17 GitHub Repositories (github.com/avescheong) */`;
+        }
+
+        const liveApps = [
+          ...ECOSYSTEM_REGISTRY.repos.filter((r) => r.liveUrl).map((r) => ({
+            repo: r.name,
+            url: r.liveUrl,
+            phase: 'Phase 1 · Live'
+          })),
+          ...simApps.map((a) => ({
+            repo: a.repo,
+            url: a.url,
+            phase: 'Phase 2 · Simulated'
+          }))
+        ];
+        return JSON.stringify({
           owner: ECOSYSTEM_REGISTRY.owner,
           auditDate: ECOSYSTEM_REGISTRY.auditDate,
           totalRepositories: ECOSYSTEM_REGISTRY.repos.length,
-          liveApps: ECOSYSTEM_REGISTRY.repos.filter((r) => r.liveUrl).map((r) => ({
-            repo: r.name,
-            url: r.liveUrl
-          })),
+          liveAppCount: liveApps.length,
+          liveApps,
           governedBy: 'Agent_Continuity_Steward'
-        }, null, 2)
-      };
+        }, null, 2);
+      }
 
-      const artifactCode = document.getElementById('artifactCode');
-      const copyArtifactBtn = document.getElementById('copyArtifactBtn');
-      let currentArtifact = 'netlify';
-
-      function highlightCode(raw) {
-        const esc = raw
+      function highlightLine(rawLine) {
+        const esc = rawLine
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
-        const tokenRe = /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|^\s*#[^\n]*)|("[^"\n]*")(\s*:)|("[^"\n]*")|\b(301|302|17)\b/gm;
+        const tokenRe = /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|^\s*#[^\n]*|#[^\n]*$)|("[^"\n]*")(\s*:)|("[^"\n]*")|\b(301|302|17|[4-9])\b/g;
         return esc.replace(tokenRe, (m, com, key, colon, str, num) => {
           if (com) return `<span class="tok-com">${com}</span>`;
           if (key) return `<span class="tok-key">${key}</span>${colon}`;
@@ -3807,9 +5369,178 @@
         });
       }
 
+      function renderArtifactCode() {
+        const raw = buildArtifactContent(currentArtifact);
+        const simMarkers = getActiveSimApps().map((a) => a.path).concat(getActiveSimApps().map((a) => a.host), ['Phase 2']);
+        const lines = raw.split('\n');
+        artifactCode.innerHTML = lines.map((line, i) => {
+          const isAdded = simulatedPhase2.size > 0 && simMarkers.some((m) => line.includes(m));
+          return `<span class="code-line${isAdded ? ' is-added' : ''}"><span class="code-ln">${i + 1}</span>${highlightLine(line)}</span>`;
+        }).join('');
+      }
+
+      function renderArchStage() {
+        const routes = getActiveRoutes();
+        const sites = getActiveSwitcherSites();
+        const simCount = simulatedPhase2.size;
+
+        if (!routes.some((r) => r.path === activeRoutePath)) {
+          activeRoutePath = '/kai';
+        }
+        if (!sites.some((s) => s.id === activeMiniSiteId)) {
+          activeMiniSiteId = 'kai-adventures';
+        }
+
+        if (currentArtifact === 'netlify') {
+          const currentRoute = routes.find((r) => r.path === activeRoutePath) || routes[0];
+          const launchUrl = currentRoute.simulated ? currentRoute.github : currentRoute.url;
+          const launchLabel = currentRoute.simulated ? 'Inspect Repo on GitHub ↗' : 'Test Live Redirect ↗';
+          archStage.innerHTML = `
+            <div class="stage-header">
+              <span class="stage-label">Layer 1 · Interactive Redirect Router</span>
+              <span class="stage-count">${routes.length} active routes</span>
+            </div>
+            <div class="router-routes">
+              ${routes.map((r) => `
+                <button class="route-btn${r.path === currentRoute.path ? ' is-active' : ''}${r.simulated ? ' is-sim' : ''}" type="button" data-route="${r.path}">${r.path}</button>
+              `).join('')}
+            </div>
+            <div class="router-trace">
+              <div class="router-hop">
+                <span class="router-from">https://avescheong.github.io<strong>${currentRoute.path}</strong></span>
+                <span class="router-status">HTTP ${currentRoute.status}${currentRoute.simulated ? ' · Phase 2 Preview' : ''}</span>
+              </div>
+              <div class="router-dest-row">
+                <span class="router-dest">→ ${currentRoute.url}</span>
+                <a class="router-launch" href="${launchUrl}" target="_blank" rel="noopener noreferrer">${launchLabel}</a>
+              </div>
+            </div>
+          `;
+          archStage.querySelectorAll('[data-route]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeRoutePath = btn.dataset.route;
+              renderArchStage();
+            });
+          });
+          return;
+        }
+
+        if (currentArtifact === 'switcher') {
+          const currentSite = sites.find((s) => s.id === activeMiniSiteId) || sites[0];
+          const openHref = currentSite.simulated ? currentSite.github : currentSite.url;
+          const openLabel = currentSite.simulated ? 'View Repo ↗' : 'Launch Live ↗';
+          archStage.innerHTML = `
+            <div class="stage-header">
+              <span class="stage-label">Layer 2 · Live Embedded Switcher Preview</span>
+              <span class="stage-count">${sites.length} connected apps</span>
+            </div>
+            <div class="mini-browser">
+              <div class="mini-chrome">
+                <span class="mini-url">https://${currentSite.host}/</span>
+                <span>hub-switcher.js mounted</span>
+              </div>
+              <div class="mini-body">
+                <div class="mini-app-info">
+                  <div>
+                    <div class="mini-app-title">${currentSite.repo}</div>
+                    <div class="mini-app-role">${currentSite.role}</div>
+                  </div>
+                  <a class="router-launch" href="${openHref}" target="_blank" rel="noopener noreferrer">${openLabel}</a>
+                </div>
+                <div class="mini-switcher-bar" role="group" aria-label="Simulated cross-app switcher bar">
+                  <span class="mini-switcher-brand">
+                    <img src="/assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg" alt="" width="16" height="16" referrerpolicy="no-referrer">
+                    avescheong
+                  </span>
+                  ${sites.map((s) => `
+                    <button class="mini-app-pill${s.id === currentSite.id ? ' is-current' : ''}${s.simulated ? ' is-sim' : ''}" type="button" data-mini-site="${s.id}">${s.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          archStage.querySelectorAll('[data-mini-site]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeMiniSiteId = btn.dataset.miniSite;
+              renderArchStage();
+            });
+          });
+          return;
+        }
+
+        // Layer 3: Steward Live Broadcast Visualizer
+        archStage.innerHTML = `
+          <div class="stage-header">
+            <span class="stage-label">Layer 3 · Steward Single-Source Sync</span>
+            <span class="stage-count">${4 + simCount} / 17 live · ${simCount} simulated</span>
+          </div>
+          <div class="steward-flow">
+            <div class="steward-source">
+              <code>ecosystem-registry.json</code>
+              <span>Governed by Agent_Continuity_Steward. Updating 1 JSON entry broadcasts to all three surfaces.</span>
+            </div>
+            <div class="steward-arrow" aria-hidden="true">→</div>
+            <div class="steward-targets">
+              <div class="steward-target"><span>Master Hub (index.html)</span><strong>${4 + simCount} live cards</strong></div>
+              <div class="steward-target"><span>Switcher (hub-switcher.js)</span><strong>${4 + simCount} live sites</strong></div>
+              <div class="steward-target"><span>Pretty Redirects (netlify.toml)</span><strong>${routes.length} routes</strong></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSimControls() {
+        const count = simulatedPhase2.size;
+        simCountLabel.textContent = `${count} / ${PHASE2_APPS.length} added`;
+        simToggleAllBtn.textContent = count === PHASE2_APPS.length ? 'Reset to live 4' : 'Simulate all 5';
+
+        layer1Metric.textContent = `${5 + count} routes`;
+        layer2Metric.textContent = `${4 + count} live sites`;
+        layer3Metric.textContent = `${4 + count} / 17 live`;
+
+        if (phase2Card && phase2Meta) {
+          phase2Card.classList.toggle('is-synced', count > 0);
+          phase2Meta.textContent = count > 0
+            ? `Phase 2 · ${count} of 5 tools simulated in workbench`
+            : 'Phase 2 · AvEsLution & Classroom Deploys';
+        }
+
+        simChips.innerHTML = PHASE2_APPS.map((app) => {
+          const active = simulatedPhase2.has(app.id);
+          return `
+            <button class="sim-chip${active ? ' is-deployed' : ''}" type="button" data-sim-id="${app.id}" aria-pressed="${active ? 'true' : 'false'}">
+              <span class="sim-chip-mark">${active ? '✓' : '+'}</span>
+              <span>${app.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        simChips.querySelectorAll('[data-sim-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.simId;
+            const app = PHASE2_APPS.find((a) => a.id === id);
+            if (simulatedPhase2.has(id)) {
+              simulatedPhase2.delete(id);
+            } else {
+              simulatedPhase2.add(id);
+              if (app) {
+                activeRoutePath = app.path;
+                activeMiniSiteId = app.id;
+              }
+            }
+            renderWorkbench();
+          });
+        });
+      }
+
+      function renderWorkbench() {
+        renderSimControls();
+        renderArchStage();
+        renderArtifactCode();
+      }
+
       function setArtifact(key) {
         currentArtifact = key;
-        artifactCode.innerHTML = highlightCode(ARTIFACTS[key]);
         document.querySelectorAll('[data-artifact]').forEach((el) => {
           const active = el.dataset.artifact === key;
           el.classList.toggle('is-active', active);
@@ -3817,24 +5548,62 @@
             el.setAttribute('aria-selected', active ? 'true' : 'false');
           }
         });
+        renderArchStage();
+        renderArtifactCode();
       }
 
       document.querySelectorAll('[data-artifact]').forEach((el) => {
         el.addEventListener('click', () => setArtifact(el.dataset.artifact));
       });
 
+      simToggleAllBtn.addEventListener('click', () => {
+        if (simulatedPhase2.size === PHASE2_APPS.length) {
+          simulatedPhase2.clear();
+          activeRoutePath = '/kai';
+          activeMiniSiteId = 'kai-adventures';
+        } else {
+          PHASE2_APPS.forEach((a) => simulatedPhase2.add(a.id));
+          activeRoutePath = '/voice';
+          activeMiniSiteId = 'aves-voice';
+        }
+        renderWorkbench();
+      });
+
       copyArtifactBtn.addEventListener('click', async () => {
         try {
-          await navigator.clipboard.writeText(ARTIFACTS[currentArtifact]);
+          await navigator.clipboard.writeText(buildArtifactContent(currentArtifact));
           copyArtifactBtn.textContent = 'Copied!';
         } catch (_) {
           copyArtifactBtn.textContent = 'Selected';
         }
         setTimeout(() => {
-          copyArtifactBtn.textContent = 'Copy snippet';
+          copyArtifactBtn.textContent = 'Copy';
         }, 1600);
       });
 
+      downloadArtifactBtn.addEventListener('click', () => {
+        const names = {
+          netlify: 'netlify.toml',
+          switcher: 'hub-switcher.html',
+          registry: 'ecosystem-registry.json'
+        };
+        const content = buildArtifactContent(currentArtifact);
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = names[currentArtifact] || 'artifact.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        downloadArtifactBtn.textContent = 'Saved!';
+        setTimeout(() => {
+          downloadArtifactBtn.textContent = 'Download';
+        }, 1600);
+      });
+
+      renderSimControls();
       setArtifact('netlify');
 
       // ================================================================
