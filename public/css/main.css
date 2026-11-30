@@ -1,0 +1,12 @@
+/* ==========================================================================
+   AVESCHEONG MASTER ECOSYSTEM HUB — STANDALONE MODULAR STYLESHEET ENTRY
+   Drop new module stylesheets below `modules.css` to extend the hub cleanly.
+   ========================================================================== */
+
+@import './tokens.css';
+@import './layout.css';
+@import './modules.css';
+/* Future modules can be imported here, e.g.:
+   @import './modules/roadmap-timeline.css';
+*/
+@import './responsive.css';

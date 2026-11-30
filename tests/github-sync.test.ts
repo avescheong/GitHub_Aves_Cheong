@@ -1,0 +1,145 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { BASELINE_REGISTRY, PHASE2_APPS } from '../public/js/registry.js';
+import {
+  escapeHtml,
+  sanitizeUrl,
+  classifyPillar,
+  mergeGitHubRepos
+} from '../public/js/github-sync.js';
+import { createEcosystemStore } from '../public/js/store.js';
+
+test('baseline registry uses AvEsLuTioN_Kinoframe instead of Image_Effects_Animator', () => {
+  const kino = BASELINE_REGISTRY.repos.find((r) => r.id === 'kinoframe');
+  assert.ok(kino, 'kinoframe repo should exist in baseline registry');
+  assert.equal(kino.name, 'AvEsLuTioN_Kinoframe');
+  assert.equal(kino.github, 'https://github.com/avescheong/AvEsLuTioN_Kinoframe');
+  assert.equal(kino.short, 'Stage 2 · Kinoframe');
+
+  const legacy = BASELINE_REGISTRY.repos.find((r) => r.name === 'Image_Effects_Animator');
+  assert.equal(legacy, undefined, 'Image_Effects_Animator should not remain as repo name');
+
+  const phase2Kino = PHASE2_APPS.find((a) => a.id === 'kinoframe');
+  assert.ok(phase2Kino);
+  assert.equal(phase2Kino.repo, 'AvEsLuTioN_Kinoframe');
+  assert.equal(phase2Kino.path, '/kinoframe');
+});
+
+test('mergeGitHubRepos matches Kinoframe via alias or canonical name and promotes live homepage URLs', () => {
+  const { registry, stats } = mergeGitHubRepos(BASELINE_REGISTRY, [
+    {
+      name: 'AvEsLuTioN_Kinoframe',
+      html_url: 'https://github.com/avescheong/AvEsLuTioN_Kinoframe',
+      homepage: 'https://kinoframe.netlify.app',
+      description: 'Cinematic image effects & motion studio for creators.',
+      language: 'TypeScript',
+      stargazers_count: 12,
+      pushed_at: '2026-11-30T08:00:00Z',
+      topics: ['motion', 'typescript'],
+      fork: false,
+      archived: false
+    }
+  ], { syncedAt: '2026-11-30T09:00:00Z' });
+
+  const kino = registry.repos.find((r: { id: string }) => r.id === 'kinoframe');
+  assert.ok(kino);
+  assert.equal(kino.name, 'AvEsLuTioN_Kinoframe');
+  assert.equal(kino.status, 'Live');
+  assert.equal(kino.liveUrl, 'https://kinoframe.netlify.app/');
+  assert.equal(kino.liveLabel, 'kinoframe.netlify.app');
+  assert.equal(kino.role, 'Cinematic image effects & motion studio for creators.');
+  assert.equal(kino.stars, 12);
+  assert.equal(kino.pushedAt, '2026-11-30');
+  assert.equal(stats.promotedLiveCount, 1);
+  assert.equal(stats.discoveredCount, 0);
+});
+
+test('mergeGitHubRepos automatically discovers new non-fork repos and classifies pillars accurately', () => {
+  const { registry, stats } = mergeGitHubRepos(BASELINE_REGISTRY, [
+    {
+      name: 'AvEsLution_StoryBoard_AI',
+      html_url: 'https://github.com/avescheong/AvEsLution_StoryBoard_AI',
+      homepage: 'https://storyboard.netlify.app',
+      description: 'Interactive storyboard deck for AvEsLution creators.',
+      language: 'TypeScript',
+      stargazers_count: 4,
+      pushed_at: '2026-11-30T10:00:00Z',
+      topics: ['aveslution'],
+      fork: false,
+      archived: false
+    },
+    {
+      name: 'Hero_Kai_Solar_Quest',
+      html_url: 'https://github.com/avescheong/Hero_Kai_Solar_Quest',
+      homepage: '',
+      description: 'Python solar microgrid adventure for kids.',
+      language: 'HTML',
+      stargazers_count: 2,
+      pushed_at: '2026-11-30T11:00:00Z',
+      topics: ['hero-kai', 'education'],
+      fork: false,
+      archived: false
+    },
+    {
+      name: 'Some_Forked_Lib',
+      html_url: 'https://github.com/avescheong/Some_Forked_Lib',
+      fork: true,
+      archived: false
+    }
+  ]);
+
+  assert.equal(stats.discoveredCount, 2);
+  assert.equal(stats.total, BASELINE_REGISTRY.repos.length + 2);
+
+  const storyboard = registry.repos.find((r: { name: string }) => r.name === 'AvEsLution_StoryBoard_AI');
+  assert.ok(storyboard);
+  assert.equal(storyboard.pillar, 2);
+  assert.equal(storyboard.status, 'Live');
+  assert.equal(storyboard.isNewFromGitHub, true);
+  assert.ok(storyboard.x > 0 && storyboard.y > 0);
+
+  const solar = registry.repos.find((r: { name: string }) => r.name === 'Hero_Kai_Solar_Quest');
+  assert.ok(solar);
+  assert.equal(solar.pillar, 1);
+  assert.equal(solar.isNewFromGitHub, true);
+
+  assert.equal(registry.repos.find((r: { name: string }) => r.name === 'Some_Forked_Lib'), undefined);
+});
+
+test('classifyPillar routes AI Continuity and Community repos correctly', () => {
+  assert.equal(classifyPillar({ name: 'Multi_Agent_Governance_CLI', language: 'Python' }).pillar, 3);
+  assert.equal(classifyPillar({ name: 'Penang_Mangrove_Monitor', description: 'TGL environmental sensors' }).pillar, 4);
+});
+
+test('sanitizeUrl and escapeHtml block XSS payloads from external GitHub metadata', () => {
+  assert.equal(sanitizeUrl('javascript:alert(1)'), '');
+  assert.equal(sanitizeUrl('data:text/html,<script>alert(1)</script>'), '');
+  assert.equal(sanitizeUrl('https://kaipy.netlify.app/'), 'https://kaipy.netlify.app/');
+  assert.equal(sanitizeUrl('kaipy.netlify.app'), 'https://kaipy.netlify.app/');
+  assert.equal(escapeHtml('<img src=x onerror="alert(1)">'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
+});
+
+test('createEcosystemStore notifies subscribers when live registry updates', () => {
+  const store = createEcosystemStore(BASELINE_REGISTRY);
+  const events: Array<{ eventType: string; total: number }> = [];
+  const unsubscribe = store.subscribe((state: { counts: { total: number } }, eventType: string) => {
+    events.push({ eventType, total: state.counts.total });
+  });
+
+  const { registry } = mergeGitHubRepos(BASELINE_REGISTRY, [
+    {
+      name: 'Agent_Telemetry_Steward',
+      html_url: 'https://github.com/avescheong/Agent_Telemetry_Steward',
+      language: 'Python',
+      fork: false,
+      archived: false
+    }
+  ]);
+
+  store.setRegistry(registry, { status: 'live', message: 'Synced' });
+  assert.equal(events.length, 1);
+  assert.equal(events[0].eventType, 'registry');
+  assert.equal(events[0].total, BASELINE_REGISTRY.repos.length + 1);
+  unsubscribe();
+});
