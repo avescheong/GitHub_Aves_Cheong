@@ -1430,14 +1430,14 @@
 
     .repo-grid.is-motion {
       display: block;
-      height: 496px;
+      height: 520px;
       border-radius: 26px;
       border: 1px solid rgba(15, 118, 92, .14);
       background:
-        radial-gradient(62% 76% at 50% 42%, rgba(15, 118, 92, .14), rgba(15, 118, 92, 0) 70%),
+        radial-gradient(62% 76% at 50% 42%, rgba(15, 118, 92, .15), rgba(15, 118, 92, 0) 70%),
         linear-gradient(180deg, #f1faf6 0%, #e7f4ee 100%);
-      perspective: 1500px;
-      overflow: hidden;
+      perspective: 1600px;
+      overflow: clip;
       cursor: grab;
       user-select: none;
       touch-action: pan-y;
@@ -1451,48 +1451,119 @@
     .repo-grid.is-motion[data-active-pillar="2"] {
       border-color: rgba(37, 99, 235, .2);
       background:
-        radial-gradient(62% 76% at 50% 42%, rgba(37, 99, 235, .14), rgba(37, 99, 235, 0) 70%),
+        radial-gradient(62% 76% at 50% 42%, rgba(37, 99, 235, .15), rgba(37, 99, 235, 0) 70%),
         linear-gradient(180deg, #f2f6fe 0%, #e7effc 100%);
     }
 
     .repo-grid.is-motion[data-active-pillar="3"] {
       border-color: rgba(15, 61, 51, .2);
       background:
-        radial-gradient(62% 76% at 50% 42%, rgba(16, 185, 129, .14), rgba(15, 61, 51, 0) 70%),
+        radial-gradient(62% 76% at 50% 42%, rgba(16, 185, 129, .15), rgba(15, 61, 51, 0) 70%),
         linear-gradient(180deg, #eff6f4 0%, #e2eeea 100%);
     }
 
     .repo-grid.is-motion[data-active-pillar="4"] {
       border-color: rgba(180, 83, 9, .18);
       background:
-        radial-gradient(62% 76% at 50% 42%, rgba(217, 119, 6, .13), rgba(217, 119, 6, 0) 70%),
+        radial-gradient(62% 76% at 50% 42%, rgba(217, 119, 6, .14), rgba(217, 119, 6, 0) 70%),
         linear-gradient(180deg, #faf6ee 0%, #f3ecdf 100%);
     }
 
     .repo-grid.is-motion::before {
       content: "";
       position: absolute;
-      inset: auto 8% 18px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(15, 61, 51, .16) 24%, rgba(15, 61, 51, .16) 76%, transparent);
+      left: 50%;
+      bottom: 24px;
+      width: min(360px, 82%);
+      height: 26px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(10, 42, 34, .22) 0%, rgba(10, 42, 34, .06) 46%, transparent 72%);
       pointer-events: none;
+      z-index: 2;
     }
 
     .repo-grid.is-motion::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(246, 250, 248, .72) 0%, transparent 11%, transparent 89%, rgba(246, 250, 248, .72) 100%);
+      background: linear-gradient(90deg, rgba(246, 250, 248, .74) 0%, transparent 11%, transparent 89%, rgba(246, 250, 248, .74) 100%);
       pointer-events: none;
       z-index: 40;
     }
 
+    /* Floating Stage Edge Arrows (Desktop Motion Stage only) */
+    .stage-edge-btn {
+      display: none;
+    }
+
+    .repo-grid.is-motion .stage-edge-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 46;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 61, 51, .16);
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px -14px rgba(10, 42, 34, .35);
+      transition: transform .18s cubic-bezier(.16, 1, .3, 1), border-color .16s ease, background .16s ease;
+    }
+
+    .repo-grid.is-motion .stage-edge-prev { left: 18px; }
+    .repo-grid.is-motion .stage-edge-next { right: 18px; }
+
+    .repo-grid.is-motion .stage-edge-btn:hover {
+      background: #fff;
+      border-color: var(--olive);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    /* 3D Flippable Repo Card Shell */
     .repo-card {
       --mx: 50%;
       --my: 30%;
       --tilt-x: 0deg;
       --tilt-y: 0deg;
       position: relative;
+      border-radius: 20px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .repo-flipper {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      transition: transform .62s cubic-bezier(.16, 1, .3, 1);
+      border-radius: 20px;
+    }
+
+    .repo-card.is-flipped .repo-flipper {
+      transform: rotateY(180deg);
+    }
+
+    .repo-face {
+      position: relative;
+      width: 100%;
+      flex: 1;
       border-radius: 20px;
       border: 1px solid var(--line);
       background: #fff;
@@ -1501,13 +1572,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
       transition: border-color .2s ease, box-shadow .25s ease, background .2s ease;
     }
 
-    .repo-card::after {
+    .repo-face-front::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -1518,59 +1589,279 @@
       transition: opacity .22s ease;
     }
 
-    .repo-card:hover::after,
-    .repo-card.is-center:hover::after {
+    .repo-card:hover .repo-face-front::after,
+    .repo-card.is-center:hover .repo-face-front::after {
       opacity: 1;
     }
 
-    .repo-card.is-live-card {
+    .repo-card.is-live-card .repo-face-front {
       background: #f5fcf9;
       border-color: #b4ddce;
     }
 
-    .repo-grid:not(.is-motion) .repo-card {
-      transition: transform .22s cubic-bezier(.16, 1, .3, 1), border-color .2s ease, box-shadow .22s ease, background .2s ease;
+    .repo-card.is-flipped .repo-face-front {
+      pointer-events: none;
     }
 
-    .repo-grid:not(.is-motion) .repo-card:hover {
+    .repo-face-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      padding: 18px 20px;
+      background: linear-gradient(160deg, #0b231d 0%, #10372d 100%);
+      border-color: rgba(125, 223, 200, .28);
+      color: #edf7f3;
+      pointer-events: none;
+    }
+
+    .repo-card.is-flipped .repo-face-back {
+      pointer-events: auto;
+    }
+
+    .repo-face-back[data-pillar="2"] {
+      background: linear-gradient(160deg, #0c1738 0%, #152f75 100%);
+      border-color: rgba(147, 197, 253, .32);
+    }
+
+    .repo-face-back[data-pillar="3"] {
+      background: linear-gradient(160deg, #091314 0%, #112927 100%);
+      border-color: rgba(110, 231, 183, .28);
+    }
+
+    .repo-face-back[data-pillar="4"] {
+      background: linear-gradient(160deg, #271a10 0%, #3d2a19 52%, #0f4438 100%);
+      border-color: rgba(253, 230, 138, .28);
+    }
+
+    .back-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #8ee6cf;
+      letter-spacing: .02em;
+    }
+
+    .repo-face-back[data-pillar="2"] .back-kicker { color: #93c5fd; }
+    .repo-face-back[data-pillar="4"] .back-kicker { color: #fde68a; }
+
+    .flip-back-btn {
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .07);
+      color: #f3faf7;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, border-color .16s ease;
+    }
+
+    .flip-back-btn:hover {
+      background: rgba(255, 255, 255, .16);
+      border-color: rgba(255, 255, 255, .42);
+    }
+
+    .back-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .back-pathway {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: rgba(232, 245, 240, .82);
+    }
+
+    .back-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .back-spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .back-spec-label {
+      font-size: 10.5px;
+      color: rgba(214, 236, 228, .66);
+    }
+
+    .back-spec-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #fff;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .back-links-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .back-links-label {
+      font-size: 11px;
+      color: rgba(214, 236, 228, .72);
+    }
+
+    .back-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .back-jump-btn {
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .07);
+      color: #f0faf6;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+
+    .back-jump-btn:hover {
+      background: rgba(125, 223, 200, .22);
+      border-color: rgba(125, 223, 200, .6);
+      transform: translateY(-1px);
+    }
+
+    .back-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .back-cta-primary {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #10b981;
+      color: #052019;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background .16s ease, transform .16s ease;
+    }
+
+    .repo-face-back[data-pillar="2"] .back-cta-primary {
+      background: #60a5fa;
+      color: #07142e;
+    }
+
+    .repo-face-back[data-pillar="4"] .back-cta-primary {
+      background: #fbbf24;
+      color: #241405;
+    }
+
+    .back-cta-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .back-cta-secondary {
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: transparent;
+      color: #e6f4ef;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, border-color .16s ease;
+    }
+
+    .back-cta-secondary:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .4);
+    }
+
+    .repo-grid:not(.is-motion) .repo-card {
+      min-height: 368px;
+      transition: transform .22s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .repo-grid:not(.is-motion) .repo-card:not(.is-flipped):hover {
+      transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px);
+    }
+
+    .repo-grid:not(.is-motion) .repo-card:hover .repo-face-front {
       border-color: var(--olive);
       box-shadow: 0 18px 36px -20px rgba(11, 56, 44, .28);
-      transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px);
     }
 
     .repo-grid.is-motion .repo-card {
       position: absolute;
-      top: 50%;
+      top: 48%;
       left: 50%;
-      width: min(414px, calc(100% - 36px));
-      min-height: 416px;
-      box-shadow: 0 22px 48px -26px rgba(10, 34, 28, .28);
+      width: min(418px, calc(100% - 36px));
+      height: 422px;
       cursor: pointer;
+    }
+
+    .repo-grid.is-motion .repo-card .repo-face {
+      box-shadow: 0 22px 48px -26px rgba(10, 34, 28, .28);
     }
 
     .repo-grid.is-motion .repo-card.is-center {
       cursor: default;
+    }
+
+    .repo-grid.is-motion .repo-card.is-center .repo-face-front {
       border-color: rgba(15, 118, 92, .42);
       box-shadow:
         0 32px 64px -26px rgba(10, 42, 34, .34),
         0 2px 10px rgba(10, 42, 34, .08);
     }
 
-    .repo-grid.is-motion .repo-card.is-center[data-pillar="2"] {
+    .repo-grid.is-motion .repo-card.is-center[data-pillar="2"] .repo-face-front {
       border-color: rgba(37, 99, 235, .44);
       box-shadow:
         0 32px 64px -26px rgba(23, 52, 130, .32),
         0 2px 10px rgba(23, 52, 130, .08);
     }
 
-    .repo-grid.is-motion .repo-card.is-center[data-pillar="3"] {
+    .repo-grid.is-motion .repo-card.is-center[data-pillar="3"] .repo-face-front {
       border-color: rgba(16, 185, 129, .4);
       box-shadow:
         0 32px 64px -26px rgba(8, 28, 24, .38),
         0 2px 10px rgba(8, 28, 24, .1);
     }
 
-    .repo-grid.is-motion .repo-card.is-center[data-pillar="4"] {
+    .repo-grid.is-motion .repo-card.is-center[data-pillar="4"] .repo-face-front {
       border-color: rgba(180, 83, 9, .38);
       box-shadow:
         0 32px 64px -26px rgba(92, 45, 12, .26),
@@ -1582,10 +1873,12 @@
       pointer-events: none;
     }
 
-    /* Bespoke Live Animated SVG Motion Stage inside every Repo Card */
+    /* Interactive Tactile Motion Canvas inside every Repo Card */
     .repo-motion-canvas {
       position: relative;
-      height: 146px;
+      width: 100%;
+      height: 152px;
+      padding: 0;
       border-radius: 13px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, .14);
@@ -1594,6 +1887,22 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: transform .18s cubic-bezier(.16, 1, .3, 1), border-color .18s ease, filter .18s ease;
+    }
+
+    .repo-motion-canvas:hover {
+      border-color: rgba(255, 255, 255, .36);
+      filter: brightness(1.05);
+    }
+
+    .repo-motion-canvas:active {
+      transform: scale(.985);
+    }
+
+    .repo-motion-canvas.is-pulsing {
+      filter: brightness(1.16);
     }
 
     .repo-motion-canvas[data-pillar="2"] {
@@ -1612,6 +1921,7 @@
       width: 100%;
       height: 100%;
       display: block;
+      pointer-events: none;
     }
 
     .repo-motion-index {
@@ -1636,6 +1946,72 @@
       letter-spacing: .02em;
       color: rgba(236, 250, 245, .86);
       pointer-events: none;
+    }
+
+    .repo-motion-live {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: rgba(236, 250, 245, .92);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .55);
+      pointer-events: none;
+    }
+
+    .repo-motion-hint {
+      color: rgba(236, 250, 245, .72);
+      margin-left: auto;
+    }
+
+    .repo-motion-canvas[data-speed="fast"] .rm-wave { animation-duration: .72s; }
+    .repo-motion-canvas[data-speed="calm"] .rm-wave { animation-duration: 2.3s; }
+
+    .repo-motion-canvas[data-manual-light="1"] .rm-tl-1 { animation: none; opacity: 1; }
+    .repo-motion-canvas[data-manual-light="1"] .rm-tl-2,
+    .repo-motion-canvas[data-manual-light="1"] .rm-tl-3 { animation: none; opacity: .2; }
+    .repo-motion-canvas[data-manual-light="2"] .rm-tl-2 { animation: none; opacity: 1; }
+    .repo-motion-canvas[data-manual-light="2"] .rm-tl-1,
+    .repo-motion-canvas[data-manual-light="2"] .rm-tl-3 { animation: none; opacity: .2; }
+    .repo-motion-canvas[data-manual-light="3"] .rm-tl-3 { animation: none; opacity: 1; }
+    .repo-motion-canvas[data-manual-light="3"] .rm-tl-1,
+    .repo-motion-canvas[data-manual-light="3"] .rm-tl-2 { animation: none; opacity: .2; }
+
+    .rm-wheel-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 1.25s cubic-bezier(.14, .88, .22, 1);
+    }
+
+    .repo-action-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .repo-inspect-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .85);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color .16s ease, color .16s ease, background .16s ease;
+    }
+
+    .repo-inspect-btn:hover {
+      border-color: var(--olive);
+      color: var(--olive-deep);
+      background: #eef8f4;
     }
 
     /* Keyframes for bespoke per-project motion displays (compositor-only) */
@@ -1889,6 +2265,8 @@
     }
 
     .deck-tick {
+      position: relative;
+      overflow: hidden;
       border: 0;
       padding: 0;
       width: 14px;
@@ -1904,8 +2282,27 @@
     }
 
     .deck-tick.is-active {
-      width: 34px;
+      width: 38px;
+      background: rgba(15, 118, 92, .22);
+    }
+
+    .deck-tick.is-active::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
       background: var(--olive);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    .atlas-deck-nav.is-playing .deck-tick.is-active::after {
+      animation: deckTickFill 4.2s linear infinite;
+    }
+
+    @keyframes deckTickFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
     }
 
     .deck-right {
@@ -3210,15 +3607,16 @@
       }
 
       .repo-grid.is-motion {
-        height: 468px;
+        height: 492px;
         border-radius: 20px;
       }
 
       .repo-grid.is-motion .repo-card {
         width: min(334px, calc(100% - 28px));
-        min-height: 392px;
+        height: 416px;
       }
 
+      .repo-grid.is-motion .stage-edge-btn,
       .repo-grid.is-motion::after {
         display: none;
       }
@@ -4922,16 +5320,228 @@
         }
       }
 
+      let deckFlipPaused = false;
+      let wheelLockUntil = 0;
+
+      function formatRepoTitle(name) {
+        return name.replace(/([_-])/g, '$1<wbr>');
+      }
+
+      function getRepoInteractivePrompt(repo) {
+        switch (repo.id) {
+          case 'kai-adventures': return { label: 'Ch. 1 · Print() Valley', hint: 'Click next chapter' };
+          case 'sanjie': return { label: 'Comic Panel · 1 / 4', hint: 'Click next panel' };
+          case 'spin-wheel': return { label: 'Classroom wheel ready', hint: 'Click to spin' };
+          case 'traffic-light': return { label: 'if state == "AUTO":', hint: 'Click to cycle' };
+          case 'ice-cream': return { label: 'for i in range(3):', hint: 'Click +scoop' };
+          case 'voice': return { label: 'Preset: Storyteller 1.0x', hint: 'Click to tune' };
+          case 'swift-cut': return { label: 'Timeline playhead active', hint: 'Click to cut' };
+          case 'pygame-studio': return { label: 'Arcade loop · Score 0', hint: 'Click to jump' };
+          case 'capybara': return { label: 'Capybara GO · Score 0', hint: 'Click to hop' };
+          case 'kindness-city': return { label: 'Penang lanterns · 3 lit', hint: 'Click +lantern' };
+          case 'fx-animator': return { label: 'Prism shader · 0 deg', hint: 'Click to shift' };
+          case 'hyperframe': return { label: 'Parallax Z · 3 layers', hint: 'Click to pop' };
+          case 'colab': return { label: 'Notebook cell [1] idle', hint: 'Click to run' };
+          case 'kai-dashboard': return { label: 'Missions · 4/6 synced', hint: 'Click +mission' };
+          case 'session-steward':
+          case 'agent-steward':
+          case 'research-engine': return { label: 'Steward graph synced', hint: 'Click to pulse' };
+          default: return { label: 'Interactive preview', hint: 'Click to pulse' };
+        }
+      }
+
+      function handleMotionCanvasInteract(canvas, repo) {
+        const readout = canvas.querySelector('.repo-motion-status');
+        const count = Number(canvas.dataset.clicks || '0') + 1;
+        canvas.dataset.clicks = String(count);
+
+        canvas.classList.remove('is-pulsing');
+        void canvas.offsetWidth;
+        canvas.classList.add('is-pulsing');
+        setTimeout(() => canvas.classList.remove('is-pulsing'), 260);
+
+        if (repo.id === 'spin-wheel') {
+          const wheel = canvas.querySelector('.rm-wheel-group');
+          const prizes = ['Loop Sprint!', 'Team Bonus!', 'Boss Quiz!', 'Code Remix!'];
+          const prevDeg = Number(canvas.dataset.wheelDeg || '0');
+          const spinDeg = prevDeg + 540 + Math.floor(Math.random() * 360);
+          canvas.dataset.wheelDeg = String(spinDeg);
+          if (wheel) {
+            wheel.classList.remove('rm-spin');
+            wheel.style.transform = `rotate(${spinDeg}deg)`;
+          }
+          const landed = prizes[Math.floor(((spinDeg % 360) / 90)) % prizes.length];
+          if (readout) readout.textContent = `Landed: ${landed}`;
+          return;
+        }
+
+        if (repo.id === 'traffic-light') {
+          const states = [
+            { code: '1', text: 'if state == "STOP": halt()' },
+            { code: '2', text: 'if state == "AMBER": slow()' },
+            { code: '3', text: 'if state == "GO": drive()' }
+          ];
+          const next = states[(count - 1) % states.length];
+          canvas.dataset.manualLight = next.code;
+          if (readout) readout.textContent = next.text;
+          return;
+        }
+
+        if (repo.id === 'ice-cream') {
+          const scoops = (count % 5) + 1;
+          const colors = ['#6ee7b7', '#fde68a', '#fca5a5', '#93c5fd', '#c4b5fd'];
+          const svg = canvas.querySelector('svg');
+          if (svg) {
+            svg.querySelectorAll('.extra-scoop').forEach((el) => el.remove());
+            for (let i = 3; i < scoops; i++) {
+              const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              c.setAttribute('class', 'extra-scoop rm-float');
+              c.setAttribute('cx', String(180 + (i % 2 === 0 ? -18 : 18)));
+              c.setAttribute('cy', String(44 - (i - 3) * 14));
+              c.setAttribute('r', '13');
+              c.setAttribute('fill', colors[i % colors.length]);
+              svg.appendChild(c);
+            }
+          }
+          if (readout) readout.textContent = `for i in range(${scoops}): scoop()`;
+          return;
+        }
+
+        if (repo.id === 'voice') {
+          const presets = [
+            { speed: 'fast', text: 'Preset: Energetic 1.6x' },
+            { speed: 'calm', text: 'Preset: Calm 0.65x' },
+            { speed: 'normal', text: 'Preset: Storyteller 1.0x' }
+          ];
+          const p = presets[(count - 1) % presets.length];
+          canvas.dataset.speed = p.speed;
+          if (readout) readout.textContent = p.text;
+          return;
+        }
+
+        if (repo.id === 'swift-cut') {
+          const svg = canvas.querySelector('svg');
+          if (svg) {
+            const x = 60 + ((count * 47) % 240);
+            const cutLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            cutLine.setAttribute('x1', String(x));
+            cutLine.setAttribute('x2', String(x));
+            cutLine.setAttribute('y1', '38');
+            cutLine.setAttribute('y2', '100');
+            cutLine.setAttribute('stroke', '#f87171');
+            cutLine.setAttribute('stroke-width', '2');
+            cutLine.setAttribute('stroke-dasharray', '3 3');
+            svg.appendChild(cutLine);
+          }
+          if (readout) readout.textContent = `Razor cut #${count} dropped`;
+          return;
+        }
+
+        if (repo.id === 'pygame-studio' || repo.id === 'capybara') {
+          if (readout) readout.textContent = `${repo.id === 'capybara' ? 'Capybara' : 'Arcade'} · Score +${count * 10}`;
+          return;
+        }
+
+        if (repo.id === 'kindness-city') {
+          const svg = canvas.querySelector('svg');
+          if (svg && count <= 6) {
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            g.setAttribute('class', 'rm-lantern');
+            g.setAttribute('x', String(54 + ((count * 59) % 246)));
+            g.setAttribute('y', String(32 + ((count * 17) % 32)));
+            g.setAttribute('width', '16');
+            g.setAttribute('height', '22');
+            g.setAttribute('rx', '7');
+            g.setAttribute('fill', '#fde68a');
+            svg.appendChild(g);
+          }
+          if (readout) readout.textContent = `Penang lanterns · ${3 + count} lit`;
+          return;
+        }
+
+        if (repo.id === 'fx-animator') {
+          const deg = (count * 45) % 360;
+          canvas.style.filter = `hue-rotate(${deg}deg)`;
+          if (readout) readout.textContent = `Prism hue · ${deg} deg`;
+          return;
+        }
+
+        if (repo.id === 'colab') {
+          if (readout) readout.textContent = `Cell [${count + 1}] executed · 0.04s`;
+          return;
+        }
+
+        if (repo.id === 'kai-dashboard') {
+          const done = Math.min(6, 4 + (count % 3));
+          if (readout) readout.textContent = `Missions · ${done}/6 synced`;
+          return;
+        }
+
+        if (repo.id === 'kai-adventures') {
+          const chapters = [
+            { label: 'Ch. 2 · Loop Bridge', cx: 184, cy: 76, fill: '#6ee7b7' },
+            { label: 'Ch. 3 · Logic Shrine', cx: 266, cy: 62, fill: '#93c5fd' },
+            { label: 'Ch. 4 · Boss Quest!', cx: 310, cy: 46, fill: '#fde68a' },
+            { label: 'Ch. 1 · Print() Valley', cx: 96, cy: 64, fill: '#fde68a' }
+          ];
+          const ch = chapters[(count - 1) % chapters.length];
+          const svg = canvas.querySelector('svg');
+          if (svg) {
+            svg.querySelectorAll('.kai-beacon').forEach((el) => el.remove());
+            const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ring.setAttribute('class', 'kai-beacon rm-pulse');
+            ring.setAttribute('cx', String(ch.cx));
+            ring.setAttribute('cy', String(ch.cy));
+            ring.setAttribute('r', '17');
+            ring.setAttribute('fill', 'none');
+            ring.setAttribute('stroke', ch.fill);
+            ring.setAttribute('stroke-width', '2.5');
+            svg.appendChild(ring);
+          }
+          if (readout) readout.textContent = ch.label;
+          return;
+        }
+
+        if (repo.id === 'sanjie') {
+          const panel = (count % 4) + 1;
+          if (readout) readout.textContent = `Comic Panel · ${panel} / 4`;
+          return;
+        }
+
+        if (repo.id === 'hyperframe') {
+          const depth = ((count % 3) + 1) * 12;
+          if (readout) readout.textContent = `Parallax Z · +${depth}px depth`;
+          return;
+        }
+
+        if (repo.pillar === 3) {
+          if (readout) readout.textContent = `Checkpoint #${count} verified`;
+          return;
+        }
+
+        if (readout) readout.textContent = `Interactive pulse #${count}`;
+      }
+
+      function syncDeckPlayClass() {
+        const running = atlasViewMode === 'motion' && deckAutoPlay && !deckHoverPaused && !deckFlipPaused && deckInView && currentAtlasMatches.length > 1;
+        atlasDeckNav.classList.toggle('is-playing', running);
+      }
+
       function stopDeckTimer() {
         if (deckTimer) {
           clearInterval(deckTimer);
           deckTimer = null;
         }
+        syncDeckPlayClass();
       }
 
       function startDeckTimer() {
         stopDeckTimer();
-        if (atlasViewMode !== 'motion' || !deckAutoPlay || deckHoverPaused || !deckInView || currentAtlasMatches.length <= 1) return;
+        if (atlasViewMode !== 'motion' || !deckAutoPlay || deckHoverPaused || deckFlipPaused || !deckInView || currentAtlasMatches.length <= 1) {
+          syncDeckPlayClass();
+          return;
+        }
+        syncDeckPlayClass();
         deckTimer = setInterval(() => {
           stepDeck(1);
         }, 4200);
@@ -4946,8 +5556,15 @@
         return d;
       }
 
+      function clearAllFlips() {
+        repoGrid.querySelectorAll('.repo-card.is-flipped').forEach((c) => c.classList.remove('is-flipped'));
+        deckFlipPaused = false;
+      }
+
       function layoutMotionDeck(animate = true) {
         if (atlasViewMode !== 'motion') return;
+        repoGrid.scrollLeft = 0;
+        repoGrid.scrollTop = 0;
         const cards = Array.from(repoGrid.querySelectorAll('.repo-card'));
         const total = cards.length;
         if (!total) {
@@ -4958,8 +5575,8 @@
         activeDeckIdx = ((activeDeckIdx % total) + total) % total;
 
         const isMobile = window.innerWidth <= 760;
-        const step1 = isMobile ? 256 : 368;
-        const step2 = isMobile ? 420 : 636;
+        const step1 = isMobile ? 256 : 374;
+        const step2 = isMobile ? 420 : 644;
         const activeRepo = currentAtlasMatches[activeDeckIdx];
         if (activeRepo) {
           repoGrid.dataset.activePillar = String(activeRepo.pillar);
@@ -4970,21 +5587,23 @@
           const absD = Math.abs(d);
           const sign = d < 0 ? -1 : 1;
           const isCenter = d === 0;
+          if (!isCenter) card.classList.remove('is-flipped');
           card.classList.toggle('is-center', isCenter);
           card.setAttribute('aria-current', isCenter ? 'true' : 'false');
 
           let props;
           if (isCenter) {
-            props = { xPercent: -50, yPercent: -50, x: 0, z: 36, rotationY: 0, rotationX: 0, scale: 1, opacity: 1, zIndex: 30 };
+            props = { xPercent: -50, yPercent: -50, x: 0, y: 0, z: 42, rotationY: 0, rotationX: 0, scale: 1, opacity: 1, zIndex: 30 };
           } else if (absD === 1) {
-            props = { xPercent: -50, yPercent: -50, x: sign * step1, z: -90, rotationY: -sign * 22, rotationX: 0, scale: isMobile ? 0.85 : 0.87, opacity: isMobile ? 0.56 : 0.84, zIndex: 20 };
+            props = { xPercent: -50, yPercent: -50, x: sign * step1, y: 0, z: -90, rotationY: -sign * 22, rotationX: 0, scale: isMobile ? 0.85 : 0.87, opacity: isMobile ? 0.56 : 0.84, zIndex: 20 };
           } else if (absD === 2) {
-            props = { xPercent: -50, yPercent: -50, x: sign * step2, z: -210, rotationY: -sign * 34, rotationX: 0, scale: 0.74, opacity: isMobile ? 0 : 0.44, zIndex: 10 };
+            props = { xPercent: -50, yPercent: -50, x: sign * step2, y: 0, z: -210, rotationY: -sign * 34, rotationX: 0, scale: 0.74, opacity: isMobile ? 0 : 0.44, zIndex: 10 };
           } else {
-            props = { xPercent: -50, yPercent: -50, x: sign * (step2 + 160), z: -320, rotationY: -sign * 40, rotationX: 0, scale: 0.62, opacity: 0, zIndex: 1 };
+            props = { xPercent: -50, yPercent: -50, x: sign * (step2 + 160), y: 0, z: -320, rotationY: -sign * 40, rotationX: 0, scale: 0.62, opacity: 0, zIndex: 1 };
           }
 
           card.style.pointerEvents = (isCenter || (!isMobile && absD <= 2) || (isMobile && absD === 1)) ? 'auto' : 'none';
+          card.style.visibility = (isCenter || (!isMobile && absD <= 3) || (isMobile && absD <= 1)) ? 'visible' : 'hidden';
 
           if (animate && typeof gsap !== 'undefined') {
             gsap.to(card, { ...props, duration: 0.62, ease: 'power3.out', overwrite: 'auto' });
@@ -5003,12 +5622,43 @@
 
       function stepDeck(delta) {
         if (!currentAtlasMatches.length) return;
+        clearAllFlips();
         activeDeckIdx = (activeDeckIdx + delta + currentAtlasMatches.length) % currentAtlasMatches.length;
         layoutMotionDeck(true);
       }
 
+      function jumpToRepoIdInDeck(targetId) {
+        let idx = currentAtlasMatches.findIndex((r) => r.id === targetId);
+        if (idx === -1) {
+          atlasPillar = 'all';
+          atlasQuery = '';
+          atlasLiveOnly = false;
+          atlasPinnedOnly = false;
+          repoSearch.value = '';
+          filterLiveBtn.classList.remove('is-active');
+          filterLiveBtn.setAttribute('aria-pressed', 'false');
+          filterPinnedBtn.classList.remove('is-active');
+          filterPinnedBtn.setAttribute('aria-pressed', 'false');
+          document.querySelectorAll('.filter-tab').forEach((t) => {
+            const active = t.dataset.pillar === 'all';
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderAtlas();
+          idx = currentAtlasMatches.findIndex((r) => r.id === targetId);
+        }
+        if (idx !== -1) {
+          clearAllFlips();
+          activeDeckIdx = idx;
+          if (atlasViewMode !== 'motion') setAtlasViewMode('motion');
+          else layoutMotionDeck(true);
+          startDeckTimer();
+        }
+      }
+
       function setAtlasViewMode(mode) {
         atlasViewMode = mode;
+        clearAllFlips();
         const isMotion = mode === 'motion';
         repoGrid.classList.toggle('is-motion', isMotion);
         atlasModeMotionBtn.classList.toggle('is-active', isMotion);
@@ -5019,19 +5669,30 @@
 
         const cards = repoGrid.querySelectorAll('.repo-card');
         if (isMotion) {
+          if (typeof gsap !== 'undefined' && cards.length) {
+            gsap.killTweensOf(cards);
+            gsap.set(cards, { clearProps: 'transform,opacity,zIndex,pointerEvents,visibility' });
+          }
           layoutMotionDeck(false);
           startDeckTimer();
         } else {
           stopDeckTimer();
           if (typeof gsap !== 'undefined' && cards.length) {
             gsap.killTweensOf(cards);
-            gsap.set(cards, { clearProps: 'transform,opacity,zIndex,pointerEvents' });
+            gsap.set(cards, { clearProps: 'transform,opacity,zIndex,pointerEvents,visibility' });
             gsap.fromTo(cards,
               { y: 18, opacity: 0 },
               { y: 0, opacity: 1, duration: 0.42, stagger: 0.03, ease: 'power2.out', clearProps: 'transform,opacity' }
             );
           }
         }
+      }
+
+      function getConnectedNodes(repo) {
+        const outgoing = (repo.linksTo || []).map((id) => NODE_BY_ID[id]).filter(Boolean);
+        if (outgoing.length) return outgoing.slice(0, 3);
+        const incoming = ECOSYSTEM_REGISTRY.repos.filter((r) => (r.linksTo || []).includes(repo.id));
+        return incoming.slice(0, 3);
       }
 
       function renderAtlas() {
@@ -5049,6 +5710,7 @@
 
         currentAtlasMatches = matches;
         activeDeckIdx = 0;
+        deckFlipPaused = false;
         repoCountText.textContent = `Showing ${matches.length} of ${ECOSYSTEM_REGISTRY.repos.length} verified repositories`;
 
         if (!matches.length) {
@@ -5058,41 +5720,113 @@
           return;
         }
 
-        repoGrid.innerHTML = matches.map((repo, idx) => {
+        const cardsHtml = matches.map((repo, idx) => {
           const pillar = ECOSYSTEM_REGISTRY.pillars[repo.pillar];
+          const pathwayObj = ECOSYSTEM_REGISTRY.pathways[repo.pathway[0]] || ECOSYSTEM_REGISTRY.pathways.A;
+          const prompt = getRepoInteractivePrompt(repo);
+          const connected = getConnectedNodes(repo);
           const num = String(idx + 1).padStart(2, '0');
+          const artwork = repo.id === 'spin-wheel'
+            ? getRepoMotionArtwork(repo).replace('class="rm-spin"', 'class="rm-spin rm-wheel-group"')
+            : getRepoMotionArtwork(repo);
+
           return `
-            <article class="repo-card${repo.liveUrl ? ' is-live-card' : ''}" data-deck-idx="${idx}" data-pillar="${repo.pillar}">
-              <div class="repo-motion-canvas" data-pillar="${repo.pillar}">
-                <span class="repo-motion-index">${num} / ${String(matches.length).padStart(2, '0')}</span>
-                <span class="repo-motion-tag">${pillar.short}</span>
-                ${getRepoMotionArtwork(repo)}
-              </div>
+            <article class="repo-card${repo.liveUrl ? ' is-live-card' : ''}" data-deck-idx="${idx}" data-pillar="${repo.pillar}" data-repo-id="${repo.id}">
+              <div class="repo-flipper">
+                <div class="repo-face repo-face-front">
+                  <button class="repo-motion-canvas" type="button" data-pillar="${repo.pillar}" data-play-repo="${repo.id}" aria-label="Interact with ${repo.name} motion preview">
+                    <span class="repo-motion-index">${num} / ${String(matches.length).padStart(2, '0')}</span>
+                    <span class="repo-motion-tag">${pillar.short}</span>
+                    ${artwork}
+                    <span class="repo-motion-live">
+                      <span class="repo-motion-status">${prompt.label}</span>
+                      <span class="repo-motion-hint">${prompt.hint}</span>
+                    </span>
+                  </button>
 
-              <div class="repo-card-top">
-                <div class="repo-meta-line">
-                  <span>${pillar.short}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>${repo.language}</span>
-                  <span aria-hidden="true">·</span>
-                  <span class="${repo.liveUrl ? 'repo-meta-live' : ''}">${repo.status}</span>
-                  ${repo.pinned ? '<span aria-hidden="true">·</span><span>Pinned</span>' : ''}
+                  <div class="repo-card-top">
+                    <div class="repo-meta-line">
+                      <span>${pillar.short}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>${repo.language}</span>
+                      <span aria-hidden="true">·</span>
+                      <span class="${repo.liveUrl ? 'repo-meta-live' : ''}">${repo.status}</span>
+                      ${repo.pinned ? '<span aria-hidden="true">·</span><span>Pinned</span>' : ''}
+                    </div>
+                    <h3 class="repo-title">${formatRepoTitle(repo.name)}</h3>
+                    <p class="repo-desc">${repo.role}</p>
+                  </div>
+
+                  <div class="repo-actions">
+                    ${repo.liveUrl
+                      ? `<a class="repo-link-primary" href="${repo.liveUrl}" target="_blank" rel="noopener noreferrer">Launch ${repo.liveLabel} ↗</a>`
+                      : `<a class="repo-link-primary" href="${repo.github}" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>`
+                    }
+                    <div class="repo-action-right">
+                      <button class="repo-inspect-btn" type="button" data-flip-toggle="${repo.id}" aria-label="Flip ${repo.name} to pathway dossier">Inspect ↻</button>
+                    </div>
+                  </div>
                 </div>
-                <h3 class="repo-title">${repo.name}</h3>
-                <p class="repo-desc">${repo.role}</p>
-              </div>
 
-              <div class="repo-actions">
-                ${repo.liveUrl
-                  ? `<a class="repo-link-primary" href="${repo.liveUrl}" target="_blank" rel="noopener noreferrer">Launch ${repo.liveLabel} ↗</a>
-                     <a class="repo-link-secondary" href="${repo.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
-                  : `<a class="repo-link-primary" href="${repo.github}" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
-                     <button class="repo-link-secondary" type="button" data-map-focus="${repo.id}" style="border:0;background:none;cursor:pointer;font-size:12.5px">Trace on Map →</button>`
-                }
+                <div class="repo-face repo-face-back" data-pillar="${repo.pillar}">
+                  <div class="back-top-row">
+                    <span class="back-kicker">Pathway ${pathwayObj.code} · Dossier</span>
+                    <button class="flip-back-btn" type="button" data-flip-toggle="${repo.id}" aria-label="Return to ${repo.name} preview">← Preview</button>
+                  </div>
+
+                  <div>
+                    <h4 class="back-title">${formatRepoTitle(repo.name)}</h4>
+                    <p class="back-pathway">${pathwayObj.name} — ${repo.role}</p>
+                  </div>
+
+                  <div class="back-specs">
+                    <div class="back-spec-item">
+                      <span class="back-spec-label">Language</span>
+                      <span class="back-spec-val">${repo.language}</span>
+                    </div>
+                    <div class="back-spec-item">
+                      <span class="back-spec-label">Status</span>
+                      <span class="back-spec-val">${repo.status}</span>
+                    </div>
+                    <div class="back-spec-item">
+                      <span class="back-spec-label">Hosting</span>
+                      <span class="back-spec-val">${repo.liveUrl ? 'Netlify Live' : 'GitHub Open'}</span>
+                    </div>
+                  </div>
+
+                  <div class="back-links-block">
+                    <span class="back-links-label">${(repo.linksTo && repo.linksTo.length) ? 'Feeds into connected repos' : 'Connected ecosystem repos'}</span>
+                    <div class="back-links-row">
+                      ${connected.map((node) => node.id === 'tgl-orcid'
+                        ? `<a class="back-jump-btn" href="${node.liveUrl}" target="_blank" rel="noopener noreferrer">${node.short} ↗</a>`
+                        : `<button class="back-jump-btn" type="button" data-deck-jump="${node.id}">${node.short} →</button>`
+                      ).join('')}
+                    </div>
+                  </div>
+
+                  <div class="back-cta-row">
+                    ${repo.liveUrl
+                      ? `<a class="back-cta-primary" href="${repo.liveUrl}" target="_blank" rel="noopener noreferrer">Launch Live App ↗</a>`
+                      : `<a class="back-cta-primary" href="${repo.github}" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>`
+                    }
+                    <button class="back-cta-secondary" type="button" data-map-focus="${repo.id}">Map →</button>
+                  </div>
+                </div>
               </div>
             </article>
           `;
         }).join('');
+
+        repoGrid.innerHTML = `
+          <button class="stage-edge-btn stage-edge-prev" type="button" aria-label="Previous repository on stage">←</button>
+          <button class="stage-edge-btn stage-edge-next" type="button" aria-label="Next repository on stage">→</button>
+          ${cardsHtml}
+        `;
+
+        const edgePrev = repoGrid.querySelector('.stage-edge-prev');
+        const edgeNext = repoGrid.querySelector('.stage-edge-next');
+        if (edgePrev) edgePrev.addEventListener('click', (e) => { e.stopPropagation(); stepDeck(-1); startDeckTimer(); });
+        if (edgeNext) edgeNext.addEventListener('click', (e) => { e.stopPropagation(); stepDeck(1); startDeckTimer(); });
 
         deckScrubber.innerHTML = matches.map((repo, idx) =>
           `<button class="deck-tick${idx === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-label="Show ${repo.name}" data-jump-idx="${idx}"></button>`
@@ -5100,6 +5834,7 @@
 
         deckScrubber.querySelectorAll('[data-jump-idx]').forEach((tick) => {
           tick.addEventListener('click', () => {
+            clearAllFlips();
             activeDeckIdx = Number(tick.dataset.jumpIdx);
             layoutMotionDeck(true);
             startDeckTimer();
@@ -5108,16 +5843,51 @@
 
         repoGrid.querySelectorAll('.repo-card').forEach((card) => {
           const idx = Number(card.dataset.deckIdx);
+          const repo = matches[idx];
+
           card.addEventListener('click', (e) => {
             if (atlasViewMode === 'motion' && idx !== activeDeckIdx) {
               e.preventDefault();
+              clearAllFlips();
               activeDeckIdx = idx;
               layoutMotionDeck(true);
               startDeckTimer();
             }
           });
 
+          const canvasBtn = card.querySelector('.repo-motion-canvas');
+          if (canvasBtn) {
+            canvasBtn.addEventListener('click', (e) => {
+              if (atlasViewMode === 'motion' && idx !== activeDeckIdx) return;
+              e.stopPropagation();
+              handleMotionCanvasInteract(canvasBtn, repo);
+              startDeckTimer();
+            });
+          }
+
+          card.querySelectorAll('[data-flip-toggle]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (atlasViewMode === 'motion' && idx !== activeDeckIdx) return;
+              const flipped = card.classList.toggle('is-flipped');
+              deckFlipPaused = Boolean(repoGrid.querySelector('.repo-card.is-flipped'));
+              if (flipped && atlasViewMode === 'motion' && typeof gsap !== 'undefined') {
+                gsap.to(card, { rotationX: 0, rotationY: 0, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+              }
+              if (deckFlipPaused) stopDeckTimer();
+              else startDeckTimer();
+            });
+          });
+
+          card.querySelectorAll('[data-deck-jump]').forEach((jumpBtn) => {
+            jumpBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              jumpToRepoIdInDeck(jumpBtn.dataset.deckJump);
+            });
+          });
+
           card.addEventListener('pointermove', (e) => {
+            if (card.classList.contains('is-flipped')) return;
             if (atlasViewMode === 'motion' && idx !== activeDeckIdx) return;
             const rect = card.getBoundingClientRect();
             const px = (e.clientX - rect.left) / rect.width;
@@ -5145,7 +5915,8 @@
         });
 
         repoGrid.querySelectorAll('[data-map-focus]').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             selectedNodeId = btn.dataset.mapFocus;
             activePathway = 'all';
             document.querySelectorAll('.pathway-btn').forEach((b) => {
@@ -5167,7 +5938,7 @@
         }
       }
 
-      // Drag & touch swipe interaction for 3D Motion Stage
+      // Drag, touch swipe, and horizontal trackpad wheel support for 3D Motion Stage
       let dragStartX = null;
       repoGrid.addEventListener('pointerdown', (e) => {
         if (atlasViewMode !== 'motion') return;
@@ -5184,6 +5955,17 @@
         }
       });
       repoGrid.addEventListener('pointercancel', () => { dragStartX = null; });
+      repoGrid.addEventListener('wheel', (e) => {
+        if (atlasViewMode !== 'motion') return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 22) {
+          e.preventDefault();
+          const now = Date.now();
+          if (now < wheelLockUntil) return;
+          wheelLockUntil = now + 420;
+          stepDeck(e.deltaX > 0 ? 1 : -1);
+          startDeckTimer();
+        }
+      }, { passive: false });
       repoGrid.addEventListener('mouseenter', () => { deckHoverPaused = true; stopDeckTimer(); });
       repoGrid.addEventListener('mouseleave', () => { deckHoverPaused = false; startDeckTimer(); });
       repoGrid.addEventListener('keydown', (e) => {
