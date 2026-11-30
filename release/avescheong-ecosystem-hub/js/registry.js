@@ -46,7 +46,7 @@ export const BASELINE_REGISTRY = {
     }
   },
   repos: [
-    // Pillar 1 (8 Repos)
+    // Pillar 1 (9 Repos)
     {
       id: 'kai-adventures',
       name: 'Hero-Kai-Pythonia-Adventures',
@@ -169,6 +169,7 @@ export const BASELINE_REGISTRY = {
       status: 'Live',
       liveUrl: 'https://sanjie26.netlify.app/',
       liveLabel: 'sanjie26.netlify.app',
+      supersededLiveUrls: ['https://sanjie01.netlify.app/'],
       github: 'https://github.com/avescheong/San_Jie_Guardians_Core_Assets_With_Comics',
       pinned: false,
       role: 'San Jie Guardians core visual assets and comics showcase — hosted live on sanjie26.netlify.app.',
@@ -185,6 +186,7 @@ export const BASELINE_REGISTRY = {
       status: 'Live',
       liveUrl: 'https://sanjie26.netlify.app/',
       liveLabel: 'sanjie26.netlify.app',
+      supersededLiveUrls: ['https://sanjie01.netlify.app/'],
       github: 'https://github.com/avescheong/San_Jie_Guardians_Website',
       pinned: false,
       role: 'Live website for San Jie Class students — lessons applied in action together with San Jie Comics at sanjie26.netlify.app.',

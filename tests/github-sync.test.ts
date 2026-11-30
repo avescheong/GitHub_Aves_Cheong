@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
 import { BASELINE_REGISTRY, BASE_ROUTES, CONTACT_EMAIL, PHASE2_APPS } from '../public/js/registry.js';
 import {
@@ -295,4 +297,54 @@ test('San Jie Guardians Website and San Jie Comics both point to sanjie26.netlif
   assert.ok(route, '/sanjie route should exist in BASE_ROUTES');
   assert.equal(route.path, '/sanjie');
   assert.equal(route.url, 'https://sanjie26.netlify.app/');
+});
+
+test('mergeGitHubRepos preserves sanjie26.netlify.app when GitHub returns stale sanjie01.netlify.app, while still promoting newer URLs', () => {
+  const { registry: staleSync } = mergeGitHubRepos(BASELINE_REGISTRY, [
+    {
+      name: 'San_Jie_Guardians_Website',
+      html_url: 'https://github.com/avescheong/San_Jie_Guardians_Website',
+      homepage: 'https://sanjie01.netlify.app/',
+      language: 'HTML',
+      fork: false,
+      archived: false
+    }
+  ]);
+  const staleWeb = staleSync.repos.find((r: { id: string }) => r.id === 'sanjie-website');
+  assert.ok(staleWeb);
+  assert.equal(staleWeb.liveUrl, 'https://sanjie26.netlify.app/');
+  assert.equal(staleWeb.liveLabel, 'sanjie26.netlify.app');
+
+  const { registry: newerSync } = mergeGitHubRepos(BASELINE_REGISTRY, [
+    {
+      name: 'San_Jie_Guardians_Website',
+      html_url: 'https://github.com/avescheong/San_Jie_Guardians_Website',
+      homepage: 'https://sanjie27.netlify.app',
+      language: 'HTML',
+      fork: false,
+      archived: false
+    }
+  ]);
+  const newerWeb = newerSync.repos.find((r: { id: string }) => r.id === 'sanjie-website');
+  assert.ok(newerWeb);
+  assert.equal(newerWeb.liveUrl, 'https://sanjie27.netlify.app/');
+  assert.equal(newerWeb.liveLabel, 'sanjie27.netlify.app');
+});
+
+test('release and 3D Cosmos artifacts have subpath-safe paths, hub-switcher.js, and zero stale 17-repo or Kinoframe alias drift', () => {
+  const root = process.cwd();
+  assert.equal(fs.existsSync(path.join(root, 'public', 'hub-switcher.js')), true);
+  assert.equal(fs.existsSync(path.join(root, 'release', 'avescheong-ecosystem-hub', 'hub-switcher.js')), true);
+
+  const releaseHtml = fs.readFileSync(path.join(root, 'release', 'avescheong-ecosystem-hub', 'index.html'), 'utf8');
+  assert.equal(/(?:src|href)="\/(?:css|js|assets|src)\//.test(releaseHtml), false, 'release index.html must use relative ./ paths');
+
+  const cosmosHtml = fs.readFileSync(
+    path.join(root, 'public', 'assets', 'aistudio', 'avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html'),
+    'utf8'
+  );
+  assert.equal(cosmosHtml.includes('AvEsLuTioN_Kinoframe'), true);
+  assert.equal(cosmosHtml.includes('San_Jie_Guardians_Website'), true);
+  assert.equal(cosmosHtml.includes('/17 Repos'), false);
+  assert.equal(cosmosHtml.includes('All 17 Repos'), false);
 });

@@ -26,6 +26,12 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          const distIndex = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(distIndex)) {
+            const raw = fs.readFileSync(distIndex, 'utf8');
+            const rewritten = raw.replace(/((?:src|href)=")\/(css|js|assets|src)\//g, '$1./$2/');
+            fs.writeFileSync(distIndex, rewritten, 'utf8');
+          }
         },
       },
     ],

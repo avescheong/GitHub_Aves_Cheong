@@ -82,6 +82,13 @@ export const footerControlsModule = {
           : null;
         const derived = deriveDeploymentStatus(repo, fallback);
 
+        if (repo) {
+          const cleanRepoUrl = sanitizeUrl(repo.liveUrl);
+          if (cleanRepoUrl) {
+            link.href = cleanRepoUrl;
+          }
+        }
+
         link.dataset.deployState = derived.state;
         const stateEl = link.querySelector('.f-tip-state');
         const detailEl = link.querySelector('.f-tip-meta');

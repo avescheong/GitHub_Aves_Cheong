@@ -55,6 +55,29 @@ export function extractHostLabel(rawUrl) {
   }
 }
 
+const LEGACY_LIVE_HOST_REMAPS = {
+  'sanjie01.netlify.app': 'https://sanjie26.netlify.app/'
+};
+
+export function resolveCanonicalLiveUrl(rawHomepage, baseRepo = null) {
+  const clean = sanitizeUrl(rawHomepage);
+  if (!clean) return '';
+  const host = extractHostLabel(clean).toLowerCase();
+  if (LEGACY_LIVE_HOST_REMAPS[host]) {
+    return sanitizeUrl(baseRepo?.liveUrl) || LEGACY_LIVE_HOST_REMAPS[host];
+  }
+  if (
+    Array.isArray(baseRepo?.supersededLiveUrls) &&
+    baseRepo.supersededLiveUrls.some((u) => {
+      const sup = sanitizeUrl(u);
+      return sup === clean || (host && extractHostLabel(sup).toLowerCase() === host);
+    })
+  ) {
+    return sanitizeUrl(baseRepo?.liveUrl) || '';
+  }
+  return clean;
+}
+
 export function normalizeRepoKey(name) {
   return String(name || '')
     .trim()
@@ -454,7 +477,7 @@ export function mergeGitHubRepos(baselineRegistry, ghRepos, options = {}) {
     }
 
     updatedCount += 1;
-    const ghHomepage = sanitizeUrl(ghMatch.homepage);
+    const ghHomepage = resolveCanonicalLiveUrl(ghMatch.homepage, baseRepo);
     const ghHtmlUrl = sanitizeUrl(ghMatch.html_url) || baseRepo.github;
     const liveUrl = ghHomepage || baseRepo.liveUrl || '';
     const wasLive = Boolean(baseRepo.liveUrl);
@@ -502,7 +525,7 @@ export function mergeGitHubRepos(baselineRegistry, ghRepos, options = {}) {
     if (usedIds.has(id)) id = `${id}-gh`;
     usedIds.add(id);
 
-    const ghHomepage = sanitizeUrl(ghRepo.homepage);
+    const ghHomepage = resolveCanonicalLiveUrl(ghRepo.homepage);
     const ghHtmlUrl = sanitizeUrl(ghRepo.html_url) || `https://github.com/${username}/${encodeURIComponent(ghRepo.name)}`;
     const liveLabel = ghHomepage ? extractHostLabel(ghHomepage) : (ghRepo.language === 'Python' ? 'Local / CLI' : 'Next deploy');
     const status = ghHomepage

@@ -1,6 +1,5 @@
 {
-  "name": "Petalyx",
-  "description": "Benchmark the impact of all your AI staff.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "avescheong — Unified Ecosystem Hub",
+  "description": "Unified Ecosystem Master Hub for Cheong Hon Loong (avescheong) in Penang, Malaysia — live-synced GitHub repositories across Hero Kai Pythonia, AvEsLution Media Suite, AI Continuity OS, and Community Practice.",
+  "requestFramePermissions": []
 }

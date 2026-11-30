@@ -441,10 +441,17 @@ export const heroMotionModule = {
         });
 
         const proxy = { p: 0 };
+        gsap.to(proxy, {
+          p: 1,
+          duration: 1.4,
+          ease: 'power2.out',
+          onUpdate: () => setCounters(proxy.p),
+          scrollTrigger: { trigger: '#stats', start: 'top 72%', once: true }
+        });
+
         const statsTl = gsap.timeline({
           scrollTrigger: { trigger: '#stats', start: 'top top', end: '+=105%', pin: true, scrub: 0.75 }
         });
-        statsTl.to(proxy, { p: 1, ease: 'none', duration: 0.82, onUpdate: () => setCounters(proxy.p) }, 0);
         statsTl.fromTo('#tree', { yPercent: 34 }, { yPercent: -10, ease: 'none', duration: 0.92 }, 0);
       });
 

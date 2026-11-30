@@ -862,6 +862,7 @@
   border-color: rgba(125, 223, 200, .28);
   color: #edf7f3;
   pointer-events: none;
+  overflow-y: auto;
 }
 
 .repo-card.is-flipped .repo-face-back {
@@ -932,6 +933,10 @@
   font-size: 12.5px;
   line-height: 1.48;
   color: rgba(232, 245, 240, .82);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .back-specs {
@@ -1421,6 +1426,13 @@
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--ink-soft);
+}
+
+.repo-grid.is-motion .repo-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .repo-actions {

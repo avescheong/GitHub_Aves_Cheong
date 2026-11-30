@@ -18,23 +18,37 @@ import {
 const COSMOS_SRC = './assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html';
 
 const PILLAR_WARP_TARGETS = [
-  { key: 'overview', label: 'All 4 Cores', color: '#67e8f9', match: null },
-  { key: 'kai', label: 'Hero Kai', color: '#10b981', match: 'Hero Kai' },
-  { key: 'aves', label: 'AvEsLution', color: '#f59e0b', match: 'AvEsLution' },
-  { key: 'ai', label: 'AI Continuity', color: '#a78bfa', match: 'AI Governance' },
-  { key: 'comm', label: 'Community', color: '#38bdf8', match: 'Community' }
+  { key: 'overview', label: 'All 4 Cores', color: '#67e8f9', match: null, pillarId: null },
+  { key: 'kai', label: 'Hero Kai', color: '#10b981', match: 'Hero Kai', pillarId: 'hero-kai' },
+  { key: 'aves', label: 'AvEsLution', color: '#f59e0b', match: 'AvEsLution', pillarId: 'aveslution' },
+  { key: 'ai', label: 'AI Continuity', color: '#a78bfa', match: 'AI Governance', pillarId: 'ai-os' },
+  { key: 'comm', label: 'Community', color: '#38bdf8', match: 'Community', pillarId: 'community' }
 ];
 
 function highlightLine(rawLine) {
-  const esc = escapeHtml(rawLine);
-  const tokenRe = /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|^\s*#[^\n]*|#[^\n]*$)|(&quot;[^&quot;\n]*&quot;)(\s*:)|(&quot;[^&quot;\n]*&quot;)|\b(301|302|\d+)\b/g;
-  return esc.replace(tokenRe, (m, com, key, colon, str, num) => {
-    if (com) return `<span class="tok-com">${com}</span>`;
-    if (key) return `<span class="tok-key">${key}</span>${colon}`;
-    if (str) return `<span class="tok-str">${str}</span>`;
-    if (num) return `<span class="tok-num">${num}</span>`;
-    return m;
-  });
+  const tokenRe = /(<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*(?:\/\/|#)[^\n]*|\s+#[^\n]*)|("(?:[^"\\]|\\.)*")(\s*:)|("(?:[^"\\]|\\.)*")|\b(\d+)\b/g;
+  let out = '';
+  let lastIndex = 0;
+  let m;
+  while ((m = tokenRe.exec(rawLine)) !== null) {
+    if (m.index > lastIndex) {
+      out += escapeHtml(rawLine.slice(lastIndex, m.index));
+    }
+    if (m[1]) {
+      out += `<span class="tok-com">${escapeHtml(m[1])}</span>`;
+    } else if (m[2]) {
+      out += `<span class="tok-key">${escapeHtml(m[2])}</span>${escapeHtml(m[3])}`;
+    } else if (m[4]) {
+      out += `<span class="tok-str">${escapeHtml(m[4])}</span>`;
+    } else if (m[5]) {
+      out += `<span class="tok-num">${escapeHtml(m[5])}</span>`;
+    }
+    lastIndex = tokenRe.lastIndex;
+  }
+  if (lastIndex < rawLine.length) {
+    out += escapeHtml(rawLine.slice(lastIndex));
+  }
+  return out;
 }
 
 export const architectureModule = {
@@ -410,6 +424,16 @@ export const architectureModule = {
             if (isPushingToCosmos || summary?.fromHub) return;
             syncHubStateToCosmos(store.getState());
           });
+          app.events.on('state:change', () => {
+            const focusedId = app.state?.focusedPillarId || null;
+            const matched = PILLAR_WARP_TARGETS.find((p) => p.pillarId === focusedId);
+            if (matched) {
+              activeWarpKey = matched.key;
+              cosmosWarpBar?.querySelectorAll('[data-warp-key]').forEach((btn) => {
+                btn.classList.toggle('is-active', btn.dataset.warpKey === matched.key);
+              });
+            }
+          });
         }
 
         // In fullscreen mode, route the Cosmos's own "Sync GitHub" button straight to the Hub's unified syncGitHub()
@@ -436,20 +460,18 @@ export const architectureModule = {
         setStageMode('cosmos');
       }
       mountCosmosIframe();
-      if (!cosmosIframe) return;
+      if (!cosmosIframe || !cosmosReady) return;
 
       const target = PILLAR_WARP_TARGETS.find((p) => p.key === warpKey);
       try {
-        const doc = cosmosIframe.contentDocument;
-        if (!doc) return;
-        if (!target || !target.match) {
-          doc.getElementById('btn-reset-view')?.click();
+        const win = cosmosIframe.contentWindow;
+        const app = win?.CosmosApp;
+        if (!target || !target.pillarId) {
+          app?.events?.emit('camera:reset');
           return;
         }
-        const chips = Array.from(doc.querySelectorAll('#pillar-dock .pillar-chip, #pillar-dock button'));
-        const matchedChip = chips.find((el) => (el.textContent || '').toLowerCase().includes(target.match.toLowerCase()));
-        if (matchedChip) {
-          matchedChip.click();
+        if (app?.events && app?.state?.focusedPillarId !== target.pillarId) {
+          app.events.emit('pillar:focus', target.pillarId);
         }
       } catch {
         // Ignore if iframe not yet ready
@@ -479,6 +501,9 @@ export const architectureModule = {
         syncCosmosEmbedMode();
         wireCosmosBridgeListeners();
         syncHubStateToCosmos(store.getState());
+        if (activeWarpKey !== 'overview') {
+          warpCosmosToPillar(activeWarpKey);
+        }
         // Re-assert Hub truth after the Cosmos's internal 650ms startup fetch settles
         setTimeout(() => {
           wireCosmosBridgeListeners();
@@ -542,6 +567,7 @@ export const architectureModule = {
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && cosmosExpanded) {
+        if (document.getElementById('switcherModal')?.classList.contains('is-open')) return;
         closeCosmosModal();
       }
     });
@@ -589,14 +615,17 @@ export const architectureModule = {
         };
       });
       const seenUrls = new Set(baseLive.map((s) => sanitizeUrl(s.url)));
+      const seenPaths = new Set(BASE_ROUTES.map((r) => r.path));
       const extraLive = [];
       state.registry.repos.forEach((r) => {
         const cleanUrl = sanitizeUrl(r.liveUrl);
         if (!cleanUrl || baseIds.has(r.id) || seenUrls.has(cleanUrl)) return;
         seenUrls.add(cleanUrl);
+        const candidatePath = seenPaths.has(`/${r.id}`) ? `/${r.id}-live` : `/${r.id}`;
+        seenPaths.add(candidatePath);
         extraLive.push({
           id: r.id,
-          path: `/${r.id}`,
+          path: candidatePath,
           label: r.short,
           repo: r.name,
           url: cleanUrl,
@@ -656,8 +685,10 @@ export const architectureModule = {
 
       if (key === 'switcher') {
         const sites = getActiveSwitcherSites(state);
-        const lines = sites.map((s) => `   - ${s.label} (${s.host})${s.simulated ? ' [Phase 2]' : ''}`).join('\n');
-        return `<!-- Layer 2 — Embed in any live web app -->\n<script src="https://avescheong.github.io/hub-switcher.js" defer></script>\n\n/* hub-switcher.js reads ecosystem-registry.json and mounts\n   a 1-click AvEsLution bar connecting ${sites.length} live web apps:\n${lines}\n   - All ${counts.total} GitHub Repositories (github.com/avescheong) */`;
+        const siteEntries = sites
+          .map((s) => `    { label: ${JSON.stringify(s.label)}, url: ${JSON.stringify(s.url)} }`)
+          .join(',\n');
+        return `// Layer 2 — Shared Cross-App Switcher (hub-switcher.js)\n// Embed in any live web app: <script src="https://avescheong.github.io/hub-switcher.js" defer></script>\n(() => {\n  const SITES = [\n${siteEntries},\n    { label: ${JSON.stringify(`All ${counts.total} Repos`)}, url: "https://github.com/avescheong?tab=repositories" }\n  ];\n  if (document.getElementById("aves-hub-switcher")) return;\n  const bar = document.createElement("nav");\n  bar.id = "aves-hub-switcher";\n  bar.setAttribute("aria-label", "avescheong Ecosystem Switcher");\n  bar.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;border-radius:999px;background:rgba(13,27,24,.92);color:#ecfdf5;font:600 12px/1 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22)";\n  SITES.forEach((s) => {\n    const a = document.createElement("a");\n    a.href = s.url;\n    a.textContent = s.label;\n    a.style.cssText = "color:#d1fae5;text-decoration:none;padding:4px 8px;border-radius:999px";\n    bar.appendChild(a);\n  });\n  document.body.appendChild(bar);\n})();`;
       }
 
       const liveApps = [
@@ -1067,7 +1098,7 @@ export const architectureModule = {
       downloadArtifactBtn.addEventListener('click', () => {
         const names = {
           netlify: 'netlify.toml',
-          switcher: 'hub-switcher.html',
+          switcher: 'hub-switcher.js',
           registry: 'ecosystem-registry.json'
         };
         const content = buildArtifactContent(currentArtifact, store.getState());

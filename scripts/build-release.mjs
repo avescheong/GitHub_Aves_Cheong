@@ -120,11 +120,18 @@ function createZipArchive(sourceDir, outZip) {
       '    for root, _, files in os.walk(src):',
       '        for fn in sorted(files):',
       '            full = os.path.join(root, fn)',
-      '            rel = os.path.relpath(full, src)',
+      '            rel = os.path.relpath(full, src).replace(os.sep, "/")',
       '            zf.write(full, rel)'
     ].join('\n');
-    execFileSync('python3', ['-c', pyScript, sourceDir, outZip], { stdio: 'pipe' });
-    return 'python3-zipfile';
+    for (const pyCmd of ['python3', 'python']) {
+      try {
+        execFileSync(pyCmd, ['-c', pyScript, sourceDir, outZip], { stdio: 'pipe' });
+        return `${pyCmd}-zipfile`;
+      } catch {
+        // try next Python executable
+      }
+    }
+    throw new Error('Unable to create ZIP archive: neither zip, python3, nor python is available');
   }
 }
 
@@ -146,6 +153,7 @@ const releaseIndexHtml = rawIndexHtml.replace(
 fs.writeFileSync(path.join(STAGE_DIR, 'index.html'), releaseIndexHtml, 'utf8');
 
 copyFileSafe('public/.nojekyll', '.nojekyll');
+copyFileSafe('public/hub-switcher.js', 'hub-switcher.js');
 copyFileSafe('netlify.toml');
 copyFileSafe('README.md');
 copyFileSafe('CHANGELOG.md');

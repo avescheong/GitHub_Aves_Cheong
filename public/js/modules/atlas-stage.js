@@ -12,6 +12,16 @@ function formatRepoTitle(name) {
 
 function getRepoMotionArtwork(repo) {
   switch (repo.id) {
+    case 'kai-adventures':
+      return `<svg viewBox="0 0 360 140" aria-hidden="true">
+        <path d="M0 112 Q90 74 180 102 T360 88 L360 140 L0 140 Z" fill="rgba(52,211,153,.26)"/>
+        <path class="rm-dash" d="M36 96 C96 54, 152 84, 184 76 S276 50, 310 46" fill="none" stroke="#a7f3d0" stroke-width="2.4"/>
+        <circle cx="96" cy="64" r="7" fill="#fde68a"/>
+        <circle cx="184" cy="76" r="7" fill="#6ee7b7"/>
+        <circle cx="266" cy="62" r="7" fill="#93c5fd"/>
+        <circle cx="310" cy="46" r="8" fill="#fde68a"/>
+        <circle class="kai-beacon rm-pulse" cx="96" cy="64" r="17" fill="none" stroke="#fde68a" stroke-width="2.5"/>
+      </svg>`;
     case 'voice':
       return `<svg viewBox="0 0 360 140" aria-hidden="true">
         <defs><linearGradient id="gv-${escapeHtml(repo.id)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
@@ -598,11 +608,16 @@ export const atlasStageModule = {
         atlasQuery = '';
         atlasLiveOnly = false;
         atlasPinnedOnly = false;
+        atlasNewOnly = false;
         if (repoSearch) repoSearch.value = '';
         filterLiveBtn.classList.remove('is-active');
         filterLiveBtn.setAttribute('aria-pressed', 'false');
         filterPinnedBtn.classList.remove('is-active');
         filterPinnedBtn.setAttribute('aria-pressed', 'false');
+        if (filterNewBtn) {
+          filterNewBtn.classList.remove('is-active');
+          filterNewBtn.setAttribute('aria-pressed', 'false');
+        }
         document.querySelectorAll('.filter-tab').forEach((t) => {
           const active = t.dataset.pillar === 'all';
           t.classList.toggle('is-active', active);

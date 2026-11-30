@@ -2,6 +2,14 @@
 
 All notable releases for the **avescheong Unified Ecosystem Master Hub** are documented here.
 
+## [1.0.1] — 2026-11-30
+
+### Fixes & Improvements
+- **Live GitHub Sync & Canonical URLs:** Preserved `https://sanjie26.netlify.app/` for `San_Jie_Guardians_Website` against stale GitHub homepage metadata (`sanjie01.netlify.app`), deduplicated redirect paths in the Architecture Workbench, and kept footer `href`s synced with tooltips.
+- **3D Elemental Cosmos Parity & Security:** Updated baseline data and `PATHWAY_CHAINS` to 18 repos (`AvEsLuTioN_Kinoframe` + `San_Jie_Guardians_Website`), fixed the `/17 Repos` health monitor denominator, added HTML escaping / URL sanitization in inspector & directory modals, and hardened standalone GitHub sync.
+- **Workbench & Drop-in Switcher:** Fixed `highlightLine()` tokenization in `architecture.js`, added runnable `public/hub-switcher.js` (included in `release/`), synced Cosmos warp chips bidirectionally, raised `Ctrl+K` Quick Switcher above Fullscreen Cosmos (`z-index: 85`), and preserved single-layer `Escape` dismissal.
+- **Scroll, Atlas & Build Tooling:** Fixed desktop `#stats` counter scrub-reset in `hero-motion.js`, updated pre-hydration baseline counts in `index.html`, added `data-lenis-prevent` to scrollable modals/console, fixed Atlas `New` filter jump and card text clamping, upgraded `esbuild` to `^0.28.2` + `tsconfig.json` Node types, and made `vite.config.ts` / `build-release.mjs` subpath-safe and cross-platform.
+
 ## [1.0.0] — 2026-11-30
 
 ### Highlights
