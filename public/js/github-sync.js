@@ -80,6 +80,55 @@ export function formatRelativeDate(isoDate) {
 }
 
 /**
+ * Derives a standardized deployment status badge ('live' | 'beta' | 'maintenance')
+ * and concise detail line for any repository or external anchor.
+ */
+export function deriveDeploymentStatus(repo, fallback = {}) {
+  const defaultState = fallback.state || 'live';
+  const defaultLabel = fallback.label || 'Live';
+  const defaultDetail = fallback.detail || '';
+
+  if (!repo) {
+    return { state: defaultState, label: defaultLabel, detail: defaultDetail };
+  }
+
+  const topics = Array.isArray(repo.topics) ? repo.topics.map((t) => String(t).toLowerCase()) : [];
+  const statusStr = String(repo.status || '').toLowerCase();
+
+  if (repo.archived || topics.includes('maintenance') || statusStr.includes('maintenance')) {
+    return {
+      state: 'maintenance',
+      label: 'Maintenance',
+      detail: repo.liveLabel || defaultDetail || 'Scheduled upkeep'
+    };
+  }
+
+  if (topics.includes('beta') || topics.includes('preview') || statusStr.includes('beta') || statusStr.includes('next deploy')) {
+    return {
+      state: 'beta',
+      label: 'Beta',
+      detail: repo.liveLabel || defaultDetail || 'Preview build'
+    };
+  }
+
+  if (repo.liveUrl || statusStr === 'live') {
+    const host = extractHostLabel(repo.liveUrl) || repo.liveLabel || defaultDetail || 'Production';
+    const updated = repo.pushedAt ? ` · ${repo.pushedAt}` : '';
+    return {
+      state: 'live',
+      label: 'Live',
+      detail: `${host}${updated}`
+    };
+  }
+
+  return {
+    state: 'beta',
+    label: 'Beta',
+    detail: repo.liveLabel || defaultDetail || 'Active repo'
+  };
+}
+
+/**
  * Classifies a newly discovered GitHub repository into Pillars 1–4 using its
  * name, topics, description, and primary language.
  */

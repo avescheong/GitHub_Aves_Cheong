@@ -19,6 +19,7 @@ import { atlasStageModule } from './modules/atlas-stage.js';
 import { architectureModule } from './modules/architecture.js';
 import { switcherModule } from './modules/switcher.js';
 import { heroMotionModule } from './modules/hero-motion.js';
+import { footerControlsModule } from './modules/footer-controls.js';
 
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
@@ -124,7 +125,8 @@ const CORE_MODULES = [
   atlasStageModule,
   architectureModule,
   switcherModule,
-  heroMotionModule
+  heroMotionModule,
+  footerControlsModule
 ];
 
 CORE_MODULES.forEach((mod) => registerModule(mod));

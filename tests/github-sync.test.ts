@@ -6,7 +6,8 @@ import {
   escapeHtml,
   sanitizeUrl,
   classifyPillar,
-  mergeGitHubRepos
+  mergeGitHubRepos,
+  deriveDeploymentStatus
 } from '../public/js/github-sync.js';
 import { createEcosystemStore } from '../public/js/store.js';
 
@@ -142,4 +143,42 @@ test('createEcosystemStore notifies subscribers when live registry updates', () 
   assert.equal(events[0].eventType, 'registry');
   assert.equal(events[0].total, BASELINE_REGISTRY.repos.length + 1);
   unsubscribe();
+});
+
+test('deriveDeploymentStatus classifies Live, Beta, Maintenance, and fallback anchors accurately', () => {
+  const live = deriveDeploymentStatus({
+    liveUrl: 'https://kaipy.netlify.app/',
+    status: 'Live',
+    pushedAt: '2026-11-30',
+    topics: []
+  });
+  assert.equal(live.state, 'live');
+  assert.equal(live.label, 'Live');
+  assert.equal(live.detail, 'kaipy.netlify.app · 2026-11-30');
+
+  const beta = deriveDeploymentStatus({
+    liveUrl: '',
+    status: 'Next deploy',
+    liveLabel: 'Preview build',
+    topics: ['beta']
+  });
+  assert.equal(beta.state, 'beta');
+  assert.equal(beta.label, 'Beta');
+
+  const maint = deriveDeploymentStatus({
+    archived: true,
+    liveUrl: 'https://old.netlify.app/',
+    liveLabel: 'old.netlify.app',
+    topics: []
+  });
+  assert.equal(maint.state, 'maintenance');
+  assert.equal(maint.label, 'Maintenance');
+
+  const anchor = deriveDeploymentStatus(null, {
+    state: 'live',
+    label: 'Live',
+    detail: 'Verified Research Record'
+  });
+  assert.equal(anchor.state, 'live');
+  assert.equal(anchor.detail, 'Verified Research Record');
 });

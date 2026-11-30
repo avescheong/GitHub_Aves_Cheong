@@ -12,8 +12,33 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .arch-layout {
+  .arch-lower-grid {
     grid-template-columns: 1fr;
+  }
+
+  .arch-code-panel .code-pre {
+    flex: none;
+    height: 320px;
+  }
+
+  .cosmos-viewport {
+    height: clamp(360px, 54vh, 460px);
+  }
+
+  .stage-warp-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .stage-warp-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stage-warp-chip {
+    flex-shrink: 0;
   }
 
   .roadmap-grid {

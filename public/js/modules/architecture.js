@@ -1,11 +1,24 @@
 // ============================================================================
-// MODULE: 3-LAYER UNIFICATION WORKBENCH + PHASE-2 DEPLOY SIMULATOR
-// Subscribed to ecosystemStore so live GitHub sync updates repo totals,
-// promoted live apps, and generated netlify.toml / hub-switcher.js / JSON.
+// MODULE: 3-LAYER UNIFICATION WORKBENCH + FULL-WIDTH 3D ELEMENTAL COSMOS STAGE
+// Tier 1 (#archStage): Full-width widescreen 3D Elemental Cosmos with direct
+//   Pillar Quick-Warp chips, zero-reload fullscreen theater modal, and toggle
+//   to widescreen Layer Spec Preview.
+// Tier 2 (.arch-lower-grid): 4 control cards (Layer 1-3 + Phase-2 Simulator)
+//   aligned level beside the Live Spec Ribbon + Line-Numbered Code Console.
 // ============================================================================
 
 import { BASE_ROUTES, PHASE2_APPS } from '../registry.js';
 import { escapeHtml, extractHostLabel, sanitizeUrl } from '../github-sync.js';
+
+const COSMOS_SRC = '/assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html';
+
+const PILLAR_WARP_TARGETS = [
+  { key: 'overview', label: 'All 4 Cores', color: '#67e8f9', match: null },
+  { key: 'kai', label: 'Hero Kai', color: '#10b981', match: 'Hero Kai' },
+  { key: 'aves', label: 'AvEsLution', color: '#f59e0b', match: 'AvEsLution' },
+  { key: 'ai', label: 'AI Continuity', color: '#a78bfa', match: 'AI Governance' },
+  { key: 'comm', label: 'Community', color: '#38bdf8', match: 'Community' }
+];
 
 function highlightLine(rawLine) {
   const esc = escapeHtml(rawLine);
@@ -22,10 +35,11 @@ function highlightLine(rawLine) {
 export const architectureModule = {
   id: 'architecture',
   mount(ctx) {
-    const { store } = ctx;
+    const { store, lenis } = ctx;
 
     const artifactCode = document.getElementById('artifactCode');
     const archStage = document.getElementById('archStage');
+    const archLiveRibbon = document.getElementById('archLiveRibbon');
     const simChips = document.getElementById('simChips');
     const simCountLabel = document.getElementById('simCountLabel');
     const simToggleAllBtn = document.getElementById('simToggleAllBtn');
@@ -37,17 +51,312 @@ export const architectureModule = {
     const phase2Card = document.getElementById('phase2Card');
     const phase2Meta = document.getElementById('phase2Meta');
 
+    const cosmosModal = document.getElementById('cosmosModal');
+    const cosmosModalStage = document.getElementById('cosmosModalStage');
+    const cosmosModalClose = document.getElementById('cosmosModalClose');
+
     if (!artifactCode || !archStage) return;
 
     const simulatedPhase2 = new Set();
     let currentArtifact = 'netlify';
+    let stageMode = 'cosmos'; // 'cosmos' | 'layer'
+    let activeWarpKey = 'overview';
     let activeRoutePath = '/kai';
     let activeMiniSiteId = 'kai-adventures';
+    let cosmosLoaded = false;
+    let cosmosExpanded = false;
+
+    // Build persistent full-width two-pane stage inside #archStage
+    archStage.innerHTML = `
+      <div class="stage-topbar">
+        <div class="stage-mode-tabs" role="tablist" aria-label="Workbench stage view">
+          <button class="stage-mode-btn is-active" id="stageModeCosmos" role="tab" aria-selected="true" type="button" data-stage-mode="cosmos">
+            <span class="stage-mode-dot" aria-hidden="true"></span>
+            3D Elemental Cosmos
+          </button>
+          <button class="stage-mode-btn" id="stageModeLayer" role="tab" aria-selected="false" type="button" data-stage-mode="layer">
+            Layer Spec Preview
+          </button>
+        </div>
+
+        <div class="stage-warp-bar" id="cosmosWarpBar" role="group" aria-label="Warp 3D camera to ecosystem pillar">
+          ${PILLAR_WARP_TARGETS.map((p) => `
+            <button class="stage-warp-chip${p.key === 'overview' ? ' is-active' : ''}" type="button" data-warp-key="${p.key}">
+              <span class="warp-dot" style="background:${p.color}" aria-hidden="true"></span>
+              <span>${p.label}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="stage-topbar-actions" id="cosmosActions">
+          <button class="stage-action-btn" id="cosmosExpandBtn" type="button" aria-label="Expand 3D Elemental Cosmos to fullscreen">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+            <span>Fullscreen</span>
+          </button>
+          <a class="stage-action-btn" href="${COSMOS_SRC}" target="_blank" rel="noopener noreferrer" aria-label="Open 3D Elemental Cosmos in new tab">
+            <span>New Tab ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="cosmos-pane" id="cosmosPane">
+        <div class="cosmos-viewport" id="cosmosViewport">
+          <div class="cosmos-placeholder" id="cosmosPlaceholder">
+            <div class="cosmos-placeholder-orb" aria-hidden="true"></div>
+            <div class="cosmos-placeholder-title">avescheong · Unified 3D Elemental Cosmos</div>
+            <p class="cosmos-placeholder-sub">Full-widescreen 4-pillar WebGL nebula with live GitHub repository sync, orbital cores, and mission compass.</p>
+            <button class="cosmos-launch-btn" id="cosmosLaunchBtn" type="button">Launch Interactive 3D Cosmos</button>
+          </div>
+        </div>
+        <div class="cosmos-caption">
+          <span>Drag 360° to orbit · Scroll to zoom · Click any elemental core or floating 3D repo card</span>
+          <span class="cosmos-caption-badge" id="cosmosRepoBadge">4 Pillars · Live GitHub Sync</span>
+        </div>
+      </div>
+
+      <div class="layer-pane is-hidden" id="layerPane"></div>
+    `;
+
+    const stageModeCosmosBtn = document.getElementById('stageModeCosmos');
+    const stageModeLayerBtn = document.getElementById('stageModeLayer');
+    const cosmosWarpBar = document.getElementById('cosmosWarpBar');
+    const cosmosActions = document.getElementById('cosmosActions');
+    const cosmosPane = document.getElementById('cosmosPane');
+    const cosmosViewport = document.getElementById('cosmosViewport');
+    const cosmosPlaceholder = document.getElementById('cosmosPlaceholder');
+    const cosmosLaunchBtn = document.getElementById('cosmosLaunchBtn');
+    const cosmosExpandBtn = document.getElementById('cosmosExpandBtn');
+    const cosmosRepoBadge = document.getElementById('cosmosRepoBadge');
+    const layerPane = document.getElementById('layerPane');
+
+    let cosmosIframe = null;
+
+    function syncCosmosEmbedMode() {
+      if (!cosmosIframe) return;
+      try {
+        const doc = cosmosIframe.contentDocument;
+        if (!doc || !doc.head || !doc.body) return;
+        if (!doc.getElementById('hubWidescreenEmbedStyle')) {
+          const style = doc.createElement('style');
+          style.id = 'hubWidescreenEmbedStyle';
+          style.textContent = `
+            /* Widescreen inline mode: remove duplicate nav/hint/telemetry clutter so all 4
+               elemental worlds, single-line pathway bar, Mission Compass, and Pillar Dock shine cleanly */
+            body.hub-widescreen-embed .brand-pill,
+            body.hub-widescreen-embed .orbit-hint,
+            body.hub-widescreen-embed #explore-hint,
+            body.hub-widescreen-embed .health-pill,
+            body.hub-widescreen-embed #btn-gh-sync,
+            body.hub-widescreen-embed #btn-chime,
+            body.hub-widescreen-embed #btn-calm,
+            body.hub-widescreen-embed .top-actions a {
+              display: none !important;
+            }
+            body.hub-widescreen-embed .top-hud {
+              padding: 12px 16px !important;
+              justify-content: flex-end !important;
+            }
+            body.hub-widescreen-embed .top-actions {
+              gap: 6px !important;
+            }
+            body.hub-widescreen-embed .top-actions .hud-btn {
+              font-size: 11px !important;
+              padding: 6px 11px !important;
+            }
+            body.hub-widescreen-embed [aria-label="3D Ecosystem Pathway Constellations"] {
+              top: 12px !important;
+              left: 16px !important;
+              transform: none !important;
+              flex-wrap: nowrap !important;
+              white-space: nowrap !important;
+              gap: 4px !important;
+              padding: 4px 6px !important;
+            }
+            body.hub-widescreen-embed [aria-label="3D Ecosystem Pathway Constellations"] button {
+              font-size: 11px !important;
+              padding: 5px 10px !important;
+              white-space: nowrap !important;
+            }
+            body.hub-widescreen-embed #mission-compass {
+              bottom: 66px !important;
+              left: 16px !important;
+              max-width: 248px !important;
+              padding: 12px 13px !important;
+            }
+            body.hub-widescreen-embed .bottom-dock {
+              padding: 0 16px 12px !important;
+              justify-content: center !important;
+              gap: 10px !important;
+            }
+            body.hub-widescreen-embed #pillar-dock .pillar-chip {
+              font-size: 11px !important;
+              padding: 5px 10px !important;
+              white-space: nowrap !important;
+            }
+            /* Compact mobile inline embed: hide overlapping internal HUD chrome since parent stage topbar provides Pillar Warp + Fullscreen */
+            @media (max-width: 760px) {
+              body.hub-widescreen-embed .top-hud,
+              body.hub-widescreen-embed #mission-compass,
+              body.hub-widescreen-embed .bottom-dock,
+              body.hub-widescreen-embed [aria-label="3D Ecosystem Pathway Constellations"] {
+                display: none !important;
+              }
+              body.hub-widescreen-embed #focus-banner {
+                top: 10px !important;
+                left: 10px !important;
+                right: 10px !important;
+                transform: none !important;
+                width: auto !important;
+                padding: 8px 12px !important;
+              }
+            }
+          `;
+          doc.head.appendChild(style);
+        }
+        doc.body.classList.toggle('hub-widescreen-embed', !cosmosExpanded);
+        cosmosIframe.contentWindow?.dispatchEvent(new Event('resize'));
+      } catch {
+        // Ignore if cross-origin
+      }
+    }
+
+    function warpCosmosToPillar(warpKey) {
+      activeWarpKey = warpKey;
+      cosmosWarpBar?.querySelectorAll('[data-warp-key]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.warpKey === warpKey);
+      });
+      if (stageMode !== 'cosmos') {
+        setStageMode('cosmos');
+      }
+      mountCosmosIframe();
+      if (!cosmosIframe) return;
+
+      const target = PILLAR_WARP_TARGETS.find((p) => p.key === warpKey);
+      try {
+        const doc = cosmosIframe.contentDocument;
+        if (!doc) return;
+        if (!target || !target.match) {
+          doc.getElementById('btn-reset-view')?.click();
+          return;
+        }
+        const chips = Array.from(doc.querySelectorAll('#pillar-dock .pillar-chip, #pillar-dock button'));
+        const matchedChip = chips.find((el) => (el.textContent || '').toLowerCase().includes(target.match.toLowerCase()));
+        if (matchedChip) {
+          matchedChip.click();
+        }
+      } catch {
+        // Ignore if iframe not yet ready
+      }
+    }
+
+    cosmosWarpBar?.querySelectorAll('[data-warp-key]').forEach((btn) => {
+      btn.addEventListener('click', () => warpCosmosToPillar(btn.dataset.warpKey));
+    });
+
+    function mountCosmosIframe() {
+      if (cosmosLoaded || !cosmosViewport) return;
+      cosmosLoaded = true;
+      const iframe = document.createElement('iframe');
+      iframe.className = 'cosmos-frame';
+      iframe.src = COSMOS_SRC;
+      iframe.title = 'avescheong Unified 3D Elemental Cosmos';
+      iframe.loading = 'lazy';
+      iframe.setAttribute('allow', 'accelerometer; autoplay; fullscreen');
+      iframe.setAttribute('referrerpolicy', 'no-referrer');
+      iframe.addEventListener('load', () => {
+        syncCosmosEmbedMode();
+        iframe.classList.add('is-ready');
+        if (cosmosPlaceholder) cosmosPlaceholder.classList.add('is-hidden');
+      });
+      cosmosViewport.appendChild(iframe);
+      cosmosIframe = iframe;
+    }
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const archSection = document.getElementById('architecture') || archStage;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            mountCosmosIframe();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '320px 0px' }
+      );
+      observer.observe(archSection);
+    } else {
+      mountCosmosIframe();
+    }
+
+    cosmosLaunchBtn?.addEventListener('click', () => mountCosmosIframe());
+
+    function openCosmosModal() {
+      if (!cosmosModal || !cosmosModalStage || cosmosExpanded) return;
+      mountCosmosIframe();
+      cosmosExpanded = true;
+      if (cosmosIframe) {
+        cosmosModalStage.appendChild(cosmosIframe);
+      }
+      cosmosModal.classList.add('is-open');
+      syncCosmosEmbedMode();
+      if (lenis) lenis.stop();
+      cosmosModalClose?.focus();
+    }
+
+    function closeCosmosModal() {
+      if (!cosmosModal || !cosmosExpanded) return;
+      cosmosExpanded = false;
+      cosmosModal.classList.remove('is-open');
+      if (cosmosIframe && cosmosViewport) {
+        cosmosViewport.appendChild(cosmosIframe);
+      }
+      syncCosmosEmbedMode();
+      if (lenis) lenis.start();
+      cosmosExpandBtn?.focus();
+    }
+
+    cosmosExpandBtn?.addEventListener('click', openCosmosModal);
+    cosmosModalClose?.addEventListener('click', closeCosmosModal);
+    cosmosModal?.addEventListener('click', (e) => {
+      if (e.target === cosmosModal) closeCosmosModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cosmosExpanded) {
+        closeCosmosModal();
+      }
+    });
+
+    function setStageMode(mode) {
+      stageMode = mode === 'layer' ? 'layer' : 'cosmos';
+      const isCosmos = stageMode === 'cosmos';
+      archStage.classList.toggle('is-cosmos', isCosmos);
+      cosmosPane?.classList.toggle('is-hidden', !isCosmos);
+      layerPane?.classList.toggle('is-hidden', isCosmos);
+      cosmosActions?.classList.toggle('is-hidden', !isCosmos);
+      cosmosWarpBar?.classList.toggle('is-hidden', !isCosmos);
+
+      if (stageModeCosmosBtn) {
+        stageModeCosmosBtn.classList.toggle('is-active', isCosmos);
+        stageModeCosmosBtn.setAttribute('aria-selected', isCosmos ? 'true' : 'false');
+      }
+      if (stageModeLayerBtn) {
+        stageModeLayerBtn.classList.toggle('is-active', !isCosmos);
+        stageModeLayerBtn.setAttribute('aria-selected', !isCosmos ? 'true' : 'false');
+      }
+
+      if (isCosmos) {
+        mountCosmosIframe();
+      } else {
+        renderLayerPane(store.getState());
+      }
+    }
+
+    stageModeCosmosBtn?.addEventListener('click', () => setStageMode('cosmos'));
+    stageModeLayerBtn?.addEventListener('click', () => setStageMode('layer'));
 
     function getLiveBaseSites(state) {
       const baseIds = new Set(BASE_ROUTES.map((r) => r.id));
       const baseLive = BASE_ROUTES.slice(0, 4);
-      // Automatically append any newly promoted live repo discovered via GitHub sync
       const extraLive = state.registry.repos
         .filter((r) => Boolean(r.liveUrl) && !baseIds.has(r.id))
         .map((r) => ({
@@ -149,7 +458,8 @@ export const architectureModule = {
       }).join('');
     }
 
-    function renderArchStage(state) {
+    function renderLiveRibbon(state) {
+      if (!archLiveRibbon) return;
       const routes = getActiveRoutes(state);
       const sites = getActiveSwitcherSites(state);
       const simCount = getActiveSimApps(state).length;
@@ -165,8 +475,97 @@ export const architectureModule = {
       if (currentArtifact === 'netlify') {
         const currentRoute = routes.find((r) => r.path === activeRoutePath) || routes[0];
         const launchUrl = sanitizeUrl(currentRoute.simulated ? currentRoute.github : currentRoute.url);
+        archLiveRibbon.innerHTML = `
+          <div class="ribbon-row">
+            <span class="ribbon-tag">Layer 1 · Live Redirect Tester (${routes.length} routes)</span>
+            <button class="ribbon-stage-btn" type="button" data-open-stage="true">Preview in Stage ↑</button>
+          </div>
+          <div class="ribbon-pills">
+            ${routes.map((r) => `
+              <button class="route-btn${r.path === currentRoute.path ? ' is-active' : ''}${r.simulated ? ' is-sim' : ''}" type="button" data-ribbon-route="${escapeHtml(r.path)}">${escapeHtml(r.path)}</button>
+            `).join('')}
+          </div>
+          <div class="ribbon-trace">
+            <span class="ribbon-dest">HTTP ${currentRoute.status} → ${escapeHtml(currentRoute.url)}</span>
+            <a class="router-launch" href="${escapeHtml(launchUrl)}" target="_blank" rel="noopener noreferrer">${currentRoute.simulated ? 'Inspect Repo ↗' : 'Test Live ↗'}</a>
+          </div>
+        `;
+        archLiveRibbon.querySelectorAll('[data-ribbon-route]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeRoutePath = btn.dataset.ribbonRoute;
+            renderLiveRibbon(store.getState());
+            if (stageMode === 'layer') renderLayerPane(store.getState());
+          });
+        });
+      } else if (currentArtifact === 'switcher') {
+        const currentSite = sites.find((s) => s.id === activeMiniSiteId) || sites[0];
+        const openHref = sanitizeUrl(currentSite.simulated ? currentSite.github : currentSite.url);
+        archLiveRibbon.innerHTML = `
+          <div class="ribbon-row">
+            <span class="ribbon-tag">Layer 2 · Live Cross-App Switcher (${sites.length} connected)</span>
+            <button class="ribbon-stage-btn" type="button" data-open-stage="true">Preview in Stage ↑</button>
+          </div>
+          <div class="ribbon-pills">
+            ${sites.map((s) => `
+              <button class="mini-app-pill${s.id === currentSite.id ? ' is-current' : ''}${s.simulated ? ' is-sim' : ''}" type="button" data-ribbon-site="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>
+            `).join('')}
+          </div>
+          <div class="ribbon-trace">
+            <span class="ribbon-dest">https://${escapeHtml(currentSite.host)}/ · ${escapeHtml(currentSite.repo)}</span>
+            <a class="router-launch" href="${escapeHtml(openHref)}" target="_blank" rel="noopener noreferrer">${currentSite.simulated ? 'View Repo ↗' : 'Launch ↗'}</a>
+          </div>
+        `;
+        archLiveRibbon.querySelectorAll('[data-ribbon-site]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeMiniSiteId = btn.dataset.ribbonSite;
+            renderLiveRibbon(store.getState());
+            if (stageMode === 'layer') renderLayerPane(store.getState());
+          });
+        });
+      } else {
+        archLiveRibbon.innerHTML = `
+          <div class="ribbon-row">
+            <span class="ribbon-tag">Layer 3 · Steward Single-Source Broadcast</span>
+            <button class="ribbon-stage-btn" type="button" data-open-stage="true">Preview in Stage ↑</button>
+          </div>
+          <div class="ribbon-metrics">
+            <div class="ribbon-metric-card"><span>Master Hub</span><strong>${liveTotal} / ${state.counts.total} live</strong></div>
+            <div class="ribbon-metric-card"><span>Switcher Bar</span><strong>${sites.length} live sites</strong></div>
+            <div class="ribbon-metric-card"><span>Redirects</span><strong>${routes.length} routes</strong></div>
+          </div>
+        `;
+      }
+
+      archLiveRibbon.querySelector('[data-open-stage]')?.addEventListener('click', () => {
+        setStageMode('layer');
+        if (lenis) lenis.scrollTo('#archStage', { offset: -96, duration: 0.9 });
+        else archStage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    function renderLayerPane(state) {
+      if (!layerPane) return;
+      const routes = getActiveRoutes(state);
+      const sites = getActiveSwitcherSites(state);
+      const simCount = getActiveSimApps(state).length;
+      const liveTotal = state.counts.live + simCount;
+
+      if (cosmosRepoBadge) {
+        cosmosRepoBadge.textContent = `4 Pillars · ${state.counts.total} Repos Synced`;
+      }
+
+      if (!routes.some((r) => r.path === activeRoutePath)) {
+        activeRoutePath = '/kai';
+      }
+      if (!sites.some((s) => s.id === activeMiniSiteId)) {
+        activeMiniSiteId = 'kai-adventures';
+      }
+
+      if (currentArtifact === 'netlify') {
+        const currentRoute = routes.find((r) => r.path === activeRoutePath) || routes[0];
+        const launchUrl = sanitizeUrl(currentRoute.simulated ? currentRoute.github : currentRoute.url);
         const launchLabel = currentRoute.simulated ? 'Inspect Repo on GitHub ↗' : 'Test Live Redirect ↗';
-        archStage.innerHTML = `
+        layerPane.innerHTML = `
           <div class="stage-header">
             <span class="stage-label">Layer 1 · Interactive Redirect Router</span>
             <span class="stage-count">${routes.length} active routes</span>
@@ -187,10 +586,11 @@ export const architectureModule = {
             </div>
           </div>
         `;
-        archStage.querySelectorAll('[data-route]').forEach((btn) => {
+        layerPane.querySelectorAll('[data-route]').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeRoutePath = btn.dataset.route;
-            renderArchStage(store.getState());
+            renderLayerPane(store.getState());
+            renderLiveRibbon(store.getState());
           });
         });
         return;
@@ -200,7 +600,7 @@ export const architectureModule = {
         const currentSite = sites.find((s) => s.id === activeMiniSiteId) || sites[0];
         const openHref = sanitizeUrl(currentSite.simulated ? currentSite.github : currentSite.url);
         const openLabel = currentSite.simulated ? 'View Repo ↗' : 'Launch Live ↗';
-        archStage.innerHTML = `
+        layerPane.innerHTML = `
           <div class="stage-header">
             <span class="stage-label">Layer 2 · Live Embedded Switcher Preview</span>
             <span class="stage-count">${sites.length} connected apps</span>
@@ -230,16 +630,17 @@ export const architectureModule = {
             </div>
           </div>
         `;
-        archStage.querySelectorAll('[data-mini-site]').forEach((btn) => {
+        layerPane.querySelectorAll('[data-mini-site]').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeMiniSiteId = btn.dataset.miniSite;
-            renderArchStage(store.getState());
+            renderLayerPane(store.getState());
+            renderLiveRibbon(store.getState());
           });
         });
         return;
       }
 
-      archStage.innerHTML = `
+      layerPane.innerHTML = `
         <div class="stage-header">
           <span class="stage-label">Layer 3 · Steward Single-Source Sync</span>
           <span class="stage-count">${liveTotal} / ${state.counts.total} live · ${simCount} simulated</span>
@@ -317,7 +718,8 @@ export const architectureModule = {
     function renderWorkbench() {
       const state = store.getState();
       renderSimControls(state);
-      renderArchStage(state);
+      renderLiveRibbon(state);
+      renderLayerPane(state);
       renderArtifactCode(state);
     }
 
@@ -331,7 +733,8 @@ export const architectureModule = {
         }
       });
       const state = store.getState();
-      renderArchStage(state);
+      renderLiveRibbon(state);
+      renderLayerPane(state);
       renderArtifactCode(state);
     }
 
@@ -401,5 +804,6 @@ export const architectureModule = {
 
     renderSimControls(store.getState());
     setArtifact('netlify');
+    setStageMode('cosmos');
   }
 };
