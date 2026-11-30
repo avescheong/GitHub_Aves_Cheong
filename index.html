@@ -1,0 +1,3984 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>avescheong — Unified 17-Repository Ecosystem Hub</title>
+  <meta name="description" content="Unified Ecosystem Master Hub for Cheong Hon Loong (avescheong) in Penang, Malaysia — 17 open-source repositories spanning Hero Kai Pythonia, AvEsLution Media Suite, AI Continuity OS, and Community Practice.">
+  <meta property="og:title" content="avescheong — Unified 17-Repository Ecosystem Hub">
+  <meta property="og:description" content="17 interconnected GitHub repositories across Youth Python Education, TypeScript Creative Tools, AI Governance OS, and Community Impact.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0e1b18;
+      --ink-soft: #3b4d48;
+      --ink-muted: #5c706a;
+      --olive: #0f6b5b;
+      --olive-deep: #094e42;
+      --green: #198a73;
+      --moss: #3ca68d;
+      --lime: #c8e6d8;
+      --pill: #dff3ea;
+      --blossom: #d89328;
+      --blossom-soft: #fdf6e9;
+      --surface: #f6faf8;
+      --line: #dfece6;
+      --bg: #fff;
+      --radius: 22px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --serif-italic: "Fraunces", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: #e3f0ea;
+      overflow-anchor: none;
+    }
+
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: transparent;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--olive);
+      outline-offset: 2px;
+    }
+
+    /* Shared editorial components */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--olive);
+      letter-spacing: .01em;
+    }
+
+    .h2 {
+      font-size: clamp(28px, 3.2vw, 46px);
+      font-weight: 400;
+      letter-spacing: -.032em;
+      line-height: 1.1;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      text-align: center;
+      max-width: 60ch;
+      text-wrap: balance;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--olive);
+      color: #f0faf6;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 2px 10px rgba(9, 78, 66, .24);
+      transition: transform .18s cubic-bezier(.16, 1, .3, 1), background .18s ease, box-shadow .18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: #147e6b;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 6px 16px rgba(9, 78, 66, .28);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 38px;
+      padding: 0 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .74);
+      border: 1px solid rgba(15, 107, 91, .16);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(14, 27, 24, .06);
+      transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .btn-link:hover {
+      color: var(--olive);
+      background: rgba(255, 255, 255, .94);
+      border-color: rgba(15, 107, 91, .34);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 20, 16, .14);
+      background: rgba(255, 255, 255, .86);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform .18s cubic-bezier(.16, 1, .3, 1), border-color .18s ease, background .18s ease;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      border-color: var(--olive);
+      background: #fff;
+    }
+
+    .w {
+      display: inline-block;
+      will-change: transform, filter, opacity;
+    }
+
+    .glass {
+      position: absolute;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .64);
+      -webkit-backdrop-filter: blur(8px) saturate(1.18);
+      backdrop-filter: blur(8px) saturate(1.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .52), 0 6px 18px rgba(9, 44, 38, .08);
+    }
+
+    .grid-sq {
+      position: absolute;
+      border: 1px solid #e3efe9;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .sq-field {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 42%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000, transparent);
+      mask-image: linear-gradient(#000, transparent);
+    }
+
+    @keyframes driftA {
+      to {
+        transform: translateX(26px) translateY(4px);
+      }
+    }
+
+    @keyframes driftB {
+      to {
+        transform: translateX(-30px) translateY(6px);
+      }
+    }
+
+    @keyframes heroBreathe {
+      0% {
+        transform: scale(1.02) translateY(0);
+      }
+      100% {
+        transform: scale(1.065) translateY(-1.2%);
+      }
+    }
+
+    .drift-a {
+      animation: driftA 14s ease-in-out infinite alternate;
+    }
+
+    .drift-b {
+      animation: driftB 17s ease-in-out infinite alternate;
+    }
+
+    /* Intro backdrop & shell */
+    .backdrop {
+      position: fixed;
+      inset: -40px;
+      z-index: 0;
+      background: url("/src/assets/images/hero_penang_sanctuary_1795995863442.jpg") center 72%/cover no-repeat;
+      filter: blur(18px) saturate(1.12);
+      transform: scale(1.3);
+      pointer-events: none;
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      background: var(--bg);
+      transform-origin: 50% 50vh;
+      overflow: clip;
+    }
+
+    body.intro {
+      overflow: hidden;
+    }
+
+    body.intro #app {
+      transform: scale(.9);
+      border-radius: 28px;
+    }
+
+    /* 1. HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Top Bar Contract: 3 zones (Brand | 4 single-line links | 1 primary CTA) */
+    .nav {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      width: min(820px, calc(100% - 28px));
+      margin: 0 auto;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 6px 6px 6px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 0 0 1px rgba(18, 20, 16, .06), 0 8px 24px rgba(18, 20, 16, .07);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      backdrop-filter: blur(12px) saturate(1.2);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand svg {
+      width: 26px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .nav-links a {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 2px;
+      transition: color .18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--olive);
+    }
+
+    .nav-cta {
+      height: 34px;
+      padding: 0 15px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .cloud {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .cloud img {
+      width: 100%;
+      height: auto;
+      filter: brightness(1.03) contrast(1.05);
+      -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 58%, transparent 96%);
+      mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 58%, transparent 96%);
+    }
+
+    .cloud-l {
+      top: -6%;
+      left: -8%;
+      width: min(41vw, 590px);
+    }
+
+    .cloud-r {
+      top: -2%;
+      right: -8%;
+      width: min(40vw, 570px);
+    }
+
+    .hero-head {
+      position: absolute;
+      z-index: 6;
+      top: 19.5%;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px 24px;
+      text-align: center;
+      background: radial-gradient(ellipse 56% 68% at 50% 48%, rgba(255, 255, 255, .74) 0%, rgba(255, 255, 255, 0) 76%);
+    }
+
+    .hero-byline {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: -.005em;
+    }
+
+    #heroTitle {
+      max-width: 18ch;
+      font-size: clamp(36px, 4.9vw, 70px);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    #heroTitle em {
+      font-family: var(--serif-italic);
+      color: var(--olive);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -.02em;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-media {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 76%;
+      z-index: 2;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+    }
+
+    .hero-media .hero-scenery {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 74%;
+      animation: heroBreathe 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .hero-atmosphere {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .hero-glass {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* 2. STATS + REAL ECOSYSTEM ANCHORS */
+    .stats {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .tree-wrap {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -2%;
+      width: min(680px, 82vw);
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .tree {
+      width: 100%;
+      height: auto;
+      filter: brightness(1.03) contrast(1.06) saturate(1.06);
+      -webkit-mask-image: radial-gradient(ellipse 86% 86% at 50% 52%, #000 72%, transparent 99%);
+      mask-image: radial-gradient(ellipse 86% 86% at 50% 52%, #000 72%, transparent 99%);
+      will-change: transform;
+    }
+
+    .stats-inner {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 20px 36px;
+    }
+
+    .stats-inner .h2 {
+      margin-bottom: 10px;
+    }
+
+    .cards {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      width: min(900px, 100%);
+    }
+
+    .card {
+      height: 156px;
+      padding: 18px 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, #cdebd9 0%, #a8d8c2 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .58);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-mask:
+        radial-gradient(circle 17px at 0 55%, #0000 97%, #000) left/51% 100% no-repeat,
+        radial-gradient(circle 17px at 100% 55%, #0000 97%, #000) right/51% 100% no-repeat;
+      mask:
+        radial-gradient(circle 17px at 0 55%, #0000 97%, #000) left/51% 100% no-repeat,
+        radial-gradient(circle 17px at 100% 55%, #0000 97%, #000) right/51% 100% no-repeat;
+    }
+
+    .card small {
+      font-size: 11px;
+      font-weight: 600;
+      color: #133e34;
+      letter-spacing: -.005em;
+    }
+
+    .card-stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card b {
+      font-size: clamp(32px, 3.5vw, 46px);
+      font-weight: 600;
+      letter-spacing: -.04em;
+      color: #08201b;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .card span {
+      font-size: 11.5px;
+      color: #184239;
+      line-height: 1.25;
+    }
+
+    .cards-shadow {
+      position: relative;
+      z-index: 3;
+      width: min(840px, 94%);
+      height: 10px;
+      margin-top: -16px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(14, 27, 24, .12), transparent);
+    }
+
+    .logos-wrap {
+      position: relative;
+      width: min(900px, 100%);
+      display: flex;
+      justify-content: center;
+    }
+
+    .band {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -7px;
+      width: min(640px, 84vw);
+      height: 58px;
+      border-radius: 999px;
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      backdrop-filter: blur(18px) saturate(1.15);
+      background: rgba(255, 255, 255, .72);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+      pointer-events: none;
+    }
+
+    .logos {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      width: min(900px, 100%);
+      padding: 6px 10px;
+      color: #0e1b18;
+    }
+
+    .logo-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: color .18s ease, background .18s ease;
+    }
+
+    .logo-item:hover {
+      color: var(--olive);
+      background: rgba(255, 255, 255, .75);
+    }
+
+    /* 3. BOLD INNOVATION — INTERACTIVE ECOSYSTEM CONSTELLATION MAP */
+    .constellation {
+      position: relative;
+      padding: 92px 24px 104px;
+      scroll-margin-top: 76px;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f9f6 50%, #ffffff 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .section-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pathway-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 5px;
+      border-radius: 14px;
+      background: #e9f3ee;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 20px;
+    }
+
+    .pathway-btn {
+      border: 0;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+
+    .pathway-btn:hover {
+      color: var(--ink);
+    }
+
+    .pathway-btn.is-active {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(14, 27, 24, .08);
+    }
+
+    .constellation-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.72fr) minmax(300px, 0.84fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .map-stage {
+      position: relative;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 16% 20%, rgba(216, 147, 40, .10), transparent 44%),
+        radial-gradient(circle at 84% 78%, rgba(25, 138, 115, .13), transparent 48%),
+        #ffffff;
+      padding: 16px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 452px;
+      overflow: hidden;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .map-zone {
+      fill: rgba(235, 246, 241, .64);
+      stroke: rgba(196, 221, 211, .72);
+      stroke-width: 1;
+    }
+
+    .map-edge {
+      fill: none;
+      stroke: #cadfd6;
+      stroke-width: 1.5;
+      transition: stroke .28s ease, stroke-width .28s ease, opacity .28s ease;
+    }
+
+    .map-edge.is-lit {
+      stroke: var(--olive);
+      stroke-width: 2.5;
+      stroke-dasharray: 7 5;
+      animation: flowDash 1.4s linear infinite;
+    }
+
+    .map-edge.is-dim {
+      opacity: .18;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+
+    .map-node {
+      cursor: pointer;
+    }
+
+    .map-node-ring {
+      fill: #ffffff;
+      stroke: #c0d8ce;
+      stroke-width: 1.5;
+      transition: fill .2s ease, stroke .2s ease, stroke-width .2s ease;
+    }
+
+    .map-node.is-dim .map-node-ring {
+      fill: #f9fcfb;
+      stroke: #e4efea;
+    }
+
+    .map-node.is-dim .map-node-label,
+    .map-node.is-dim .map-node-sub,
+    .map-node.is-dim .map-node-dot {
+      opacity: .32;
+    }
+
+    .map-node:hover .map-node-ring,
+    .map-node.is-selected .map-node-ring {
+      stroke: var(--olive);
+      stroke-width: 2.4;
+      fill: #edf9f4;
+    }
+
+    .map-node.is-live .map-node-dot {
+      fill: var(--olive);
+    }
+
+    .map-node.is-cli .map-node-dot {
+      fill: #2b5c8a;
+    }
+
+    .map-node.is-next .map-node-dot {
+      fill: #c97b2b;
+    }
+
+    .map-node.is-anchor .map-node-ring {
+      fill: #fdf7ec;
+      stroke: #e5c487;
+    }
+
+    .map-node-label {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--ink);
+      transition: opacity .22s ease;
+    }
+
+    .map-node-sub {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 9.5px;
+      fill: var(--ink-muted);
+      transition: opacity .22s ease;
+    }
+
+    .map-cluster-title {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--olive);
+      letter-spacing: -.01em;
+    }
+
+    .map-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Focused Inspector Card */
+    .inspector {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .inspector-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inspector-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .inspector-title {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.18;
+      word-break: break-word;
+    }
+
+    .inspector-role {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .inspector-pathway {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inspector-pathway-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--olive);
+    }
+
+    .inspector-pathway-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .inspector-related {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .related-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .18s ease, background .18s ease;
+    }
+
+    .related-link:hover {
+      border-color: var(--olive);
+      background: #edf8f3;
+    }
+
+    .inspector-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .inspector-actions .btn,
+    .inspector-actions .btn-ghost {
+      width: 100%;
+    }
+
+    /* 4. FOUR CROSS-PILLAR PATHWAYS ACCORDION */
+    .loop {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .loop-cloud {
+      position: absolute;
+      z-index: 3;
+      top: 2.5vh;
+      left: -4vw;
+      width: min(35vw, 490px);
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .loop-cloud img {
+      width: 100%;
+      height: auto;
+      filter: brightness(1.03) contrast(1.05);
+      -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 58%, transparent 96%);
+      mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 58%, transparent 96%);
+    }
+
+    .loop-cloud .glass {
+      aspect-ratio: 1;
+    }
+
+    .loop-head {
+      position: absolute;
+      z-index: 4;
+      top: 11.5vh;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .track {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: flex;
+    }
+
+    .panel {
+      position: relative;
+      flex: 0 0 clamp(84px, 9.5vw, 146px);
+      height: 100%;
+      overflow: hidden;
+      border-right: 1px solid var(--line);
+      cursor: pointer;
+      outline: none;
+      transition: flex-grow .85s cubic-bezier(.77, 0, .18, 1);
+    }
+
+    .panel:last-child {
+      border-right: none;
+    }
+
+    .panel.is-active {
+      flex-grow: 1;
+      cursor: default;
+    }
+
+    .panel:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--olive);
+    }
+
+    .panel-in {
+      position: absolute;
+      left: clamp(14px, 1.7vw, 28px);
+      bottom: 8.5vh;
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(16px, 2vw, 30px);
+      width: max-content;
+    }
+
+    .num {
+      font-size: clamp(150px, 32vh, 330px);
+      font-weight: 600;
+      line-height: .74;
+      letter-spacing: -.07em;
+      user-select: none;
+    }
+
+    .panel:nth-child(1) .num { color: var(--olive); }
+    .panel:nth-child(2) .num { color: var(--green); }
+    .panel:nth-child(3) .num { color: var(--moss); }
+    .panel:nth-child(4) .num { color: #7ac4ad; }
+
+    .step {
+      position: relative;
+      width: min(440px, 34vw);
+      padding-bottom: 4px;
+      opacity: 0;
+      transform: translateX(-24px);
+      filter: blur(6px);
+      transition: opacity .35s, transform .45s, filter .35s;
+    }
+
+    .panel.is-active .step {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      transition: opacity .65s .32s, transform .85s .28s cubic-bezier(.2, .8, .2, 1), filter .65s .32s;
+    }
+
+    .step-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--olive);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .step h3 {
+      font-size: clamp(21px, 1.8vw, 28px);
+      font-weight: 500;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #243631;
+      margin-bottom: 14px;
+    }
+
+    .step-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--olive);
+    }
+
+    .step-links a:hover {
+      text-decoration: underline;
+    }
+
+    .mini-cloud {
+      position: absolute;
+      left: -8%;
+      bottom: calc(100% + clamp(54px, 10vh, 120px));
+      width: min(17vw, 235px);
+      max-width: none;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      filter: brightness(1.03) contrast(1.05);
+      -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 58%, transparent 96%);
+      mask-image: radial-gradient(ellipse 76% 72% at 50% 50%, #000 58%, transparent 96%);
+      animation: driftA 9s ease-in-out infinite alternate;
+    }
+
+    /* 5. COMPLETE VERIFIED REPOSITORY ATLAS (ALL 17 REPOS) */
+    .atlas {
+      position: relative;
+      padding: 96px 24px 104px;
+      scroll-margin-top: 76px;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+    }
+
+    .atlas-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #e9f3ee;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      border: 0;
+      background: transparent;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, color .16s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+    }
+
+    .filter-tab.is-active {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(18, 20, 16, .08);
+    }
+
+    .atlas-search-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      height: 38px;
+      width: 230px;
+      padding: 0 14px 0 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      transition: border-color .18s ease, background .18s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--olive);
+      background: #fff;
+    }
+
+    .toggle-btn {
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color .16s ease, background .16s ease, color .16s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--olive);
+      color: var(--ink);
+    }
+
+    .toggle-btn.is-active {
+      background: #e1f4ec;
+      border-color: var(--olive);
+      color: var(--olive-deep);
+      font-weight: 600;
+    }
+
+    .atlas-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .repo-card {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color .18s ease, transform .18s cubic-bezier(.16, 1, .3, 1), background .18s ease;
+    }
+
+    .repo-card.is-live-card {
+      background: #f2fbf7;
+      border-color: #b4ddce;
+    }
+
+    .repo-card:hover {
+      border-color: var(--olive);
+      background: #eef8f4;
+      transform: translateY(-2px);
+    }
+
+    .repo-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .repo-meta-line {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .repo-meta-live {
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    .repo-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .repo-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .repo-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .repo-link-primary {
+      color: var(--olive);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .repo-link-primary:hover {
+      text-decoration: underline;
+    }
+
+    .repo-link-secondary {
+      color: var(--ink-muted);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .repo-link-secondary:hover {
+      color: var(--ink);
+    }
+
+    .repo-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      border-radius: 18px;
+      border: 1px dashed var(--line);
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+
+    /* 6. 3-LAYER TECHNICAL ARCHITECTURE & PHASED ROADMAP */
+    .architecture {
+      position: relative;
+      padding: 96px 24px 104px;
+      scroll-margin-top: 76px;
+      background: #f5faf7;
+      border-top: 1px solid var(--line);
+    }
+
+    .arch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 56px;
+    }
+
+    .arch-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .layer-item {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 20px 22px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .18s ease, background .18s ease;
+    }
+
+    .layer-item:hover {
+      border-color: #9ed0be;
+    }
+
+    .layer-item.is-active {
+      border-color: var(--olive);
+      background: #ecf8f3;
+    }
+
+    .layer-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--olive);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .layer-item h3 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      margin-bottom: 6px;
+    }
+
+    .layer-item p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .code-console {
+      border-radius: 20px;
+      border: 1px solid #1b312c;
+      background: #0d1816;
+      color: #e4f1ec;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      background: #132320;
+    }
+
+    .code-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-tab {
+      border: 0;
+      background: transparent;
+      color: #8fb2a8;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background .16s ease, color .16s ease;
+    }
+
+    .code-tab.is-active {
+      background: rgba(125, 223, 200, .16);
+      color: #9be8d5;
+    }
+
+    .copy-btn {
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .06);
+      color: #e8f4f0;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s ease, border-color .16s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(125, 223, 200, .2);
+      border-color: #7ddfc8;
+    }
+
+    .code-pre {
+      flex: 1;
+      padding: 16px 20px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow: auto;
+      max-height: 440px;
+      color: #d7ebe4;
+      white-space: pre;
+    }
+
+    .tok-com { color: #6f8e86; }
+    .tok-key { color: #7ddfc8; }
+    .tok-str { color: #f7ca7e; }
+    .tok-num { color: #8ec7f7; }
+
+    /* Roadmap strip */
+    .roadmap-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .roadmap-head h3 {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+
+    .roadmap-head span {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .phase-card {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phase-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--olive);
+    }
+
+    .phase-card h4 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .phase-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    /* 7. MOONLIT STRAITS LAGOON CTA */
+    .cta {
+      position: relative;
+      height: 106vh;
+      min-height: 700px;
+      overflow: hidden;
+      background: var(--bg);
+      border-bottom: 1px solid rgba(9, 44, 42, .16);
+    }
+
+    .cta-img {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 86%;
+      z-index: 2;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 20%);
+    }
+
+    .cta-img img {
+      width: 100%;
+      height: 116%;
+      object-fit: cover;
+      object-position: center 62%;
+      will-change: transform;
+    }
+
+    .fireflies {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .firefly {
+      position: absolute;
+      width: var(--sz, 7px);
+      height: var(--sz, 7px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe2 0%, #ffd873 45%, rgba(255, 206, 84, 0) 100%);
+      box-shadow: 0 0 14px rgba(255, 214, 107, .92), 0 0 24px rgba(255, 194, 72, .45);
+      opacity: 0;
+      animation: fireflyDrift var(--dur, 10s) ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes fireflyDrift {
+      0% {
+        transform: translate(0, 14px) scale(.65);
+        opacity: 0;
+      }
+      22% {
+        opacity: .95;
+      }
+      55% {
+        transform: translate(var(--dx, 32px), var(--dy, -42px)) scale(1.12);
+        opacity: .55;
+      }
+      80% {
+        opacity: .98;
+      }
+      100% {
+        transform: translate(calc(var(--dx, 32px) * -0.5), calc(var(--dy, -42px) * 1.4)) scale(.6);
+        opacity: 0;
+      }
+    }
+
+    .cta-card {
+      position: absolute;
+      z-index: 4;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      top: 10.5%;
+      width: min(680px, calc(100% - 32px));
+      padding: 34px 32px 36px;
+      text-align: center;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, rgba(247, 252, 250, .89) 68%, rgba(236, 247, 243, .78) 100%);
+      border: 1px solid rgba(255, 255, 255, .88);
+      -webkit-backdrop-filter: blur(18px) saturate(1.18);
+      backdrop-filter: blur(18px) saturate(1.18);
+      box-shadow: 0 24px 56px rgba(6, 24, 32, .22);
+    }
+
+    .cta-card .h2 {
+      margin: 10px 0 12px;
+      font-size: clamp(24px, 2.8vw, 38px);
+    }
+
+    .cta-card p {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #17302d;
+      max-width: 52ch;
+      margin: 0 auto 20px;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 8. CELADON STRAITS FOOTER */
+    footer#footer {
+      background: linear-gradient(180deg, #bfe3d2 0%, #d4eee1 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .52);
+      padding: 40px 4vw 72px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      row-gap: 20px;
+    }
+
+    .f-logo {
+      width: 72px;
+      height: 72px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .f-logo svg {
+      width: 72px;
+      height: 72px;
+      overflow: visible;
+    }
+
+    .f-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0d2a24;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .f-links a:hover {
+      text-decoration: underline;
+    }
+
+    .f-social {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-self: end;
+      color: #0b221d;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .f-social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity .18s ease;
+    }
+
+    .f-social a:hover {
+      opacity: .72;
+    }
+
+    .f-social svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .f-copy {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 11.5px;
+      color: #174037;
+    }
+
+    /* LAYER 2 LIVE CROSS-APP SWITCHER (hub-switcher.js live demo) */
+    .switcher-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 16px;
+      z-index: 45;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 202, 126, .32);
+      background: rgba(13, 27, 24, .94);
+      color: #ecf7f3;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(9, 24, 21, .28);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: transform .18s cubic-bezier(.16, 1, .3, 1), background .18s ease, border-color .18s ease;
+    }
+
+    .switcher-fab:hover {
+      transform: translateY(-2px);
+      background: var(--olive);
+      border-color: rgba(247, 202, 126, .62);
+    }
+
+    .switcher-kbd {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #f7ca7e;
+    }
+
+    .switcher-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(18, 20, 16, .38);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .switcher-modal.is-open {
+      display: flex;
+    }
+
+    .switcher-dialog {
+      width: min(560px, 100%);
+      max-height: 82vh;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 28px 64px rgba(18, 20, 16, .24);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .switcher-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .switcher-input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .switcher-close {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .switcher-body {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .switcher-group-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 8px 2px;
+    }
+
+    .switcher-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: background .14s ease;
+    }
+
+    .switcher-row:hover {
+      background: #ebf7f2;
+    }
+
+    .switcher-row-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .switcher-row-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .switcher-row-dest {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--olive);
+      white-space: nowrap;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .constellation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .repo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .arch-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav {
+        width: max-content;
+        gap: 24px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card {
+        height: 132px;
+      }
+
+      .logos {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 18px;
+      }
+
+      .logo-item {
+        font-size: 14px;
+      }
+
+      .stats {
+        height: auto;
+        min-height: 100vh;
+        padding: 100px 0 300px;
+      }
+
+      .tree-wrap {
+        bottom: 0;
+      }
+
+      .band {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        height: 100svh;
+        min-height: 600px;
+      }
+
+      .hero-head {
+        top: 17.5%;
+        gap: 10px;
+        padding: 12px 18px 18px;
+      }
+
+      .hero-byline {
+        font-size: 11.5px;
+        max-width: 30ch;
+        line-height: 1.4;
+      }
+
+      .hero-media {
+        height: 64%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 20%);
+      }
+
+      .hero-media .hero-scenery {
+        object-position: 46% 100%;
+        animation: none;
+        transform: scale(1.06);
+        transform-origin: 50% 100%;
+      }
+
+      #heroGlass .glass.is-odd {
+        display: none;
+      }
+
+      .cloud-l {
+        width: 52vw;
+        left: -20vw;
+        top: 66px;
+        opacity: .84;
+      }
+
+      .cloud-r {
+        width: 50vw;
+        right: -20vw;
+        top: 72px;
+        opacity: .84;
+      }
+
+      .nav {
+        top: 14px;
+        gap: 16px;
+        padding: 5px 5px 5px 14px;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+
+      .constellation,
+      .atlas,
+      .architecture {
+        padding: 68px 16px;
+      }
+
+      .map-stage {
+        min-height: 300px;
+        padding: 12px;
+      }
+
+      .repo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .atlas-search-group {
+        width: 100%;
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .loop {
+        height: auto;
+        min-height: 0;
+        padding: 10vh 0 40px;
+      }
+
+      .loop-head {
+        position: relative;
+        top: auto;
+      }
+
+      .loop-cloud {
+        width: 62vw;
+        left: -14vw;
+        top: 2vh;
+        opacity: .9;
+      }
+
+      .track {
+        position: relative;
+        inset: auto;
+        flex-direction: column;
+        margin-top: 34px;
+      }
+
+      .panel,
+      .panel.is-active {
+        flex: none;
+        height: auto;
+        overflow: visible;
+        border-right: none;
+        border-top: 1px solid var(--line);
+        cursor: auto;
+      }
+
+      .panel-in {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: auto;
+        padding: 28px 16px;
+        gap: 18px;
+      }
+
+      .num {
+        font-size: 112px;
+      }
+
+      .step,
+      .panel.is-active .step {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        width: auto;
+        transition: none;
+      }
+
+      .mini-cloud {
+        display: none;
+      }
+
+      .cta {
+        height: auto;
+        min-height: 0;
+        padding: 40px 0 0;
+      }
+
+      .cta-img {
+        position: relative;
+        height: 86vh;
+        min-height: 580px;
+      }
+
+      .cta-img img {
+        object-position: 30% 60%;
+      }
+
+      .cta-card {
+        top: 56px;
+        padding: 28px 18px 32px;
+      }
+
+      footer#footer {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .f-social {
+        justify-self: center;
+      }
+
+      .f-links {
+        gap: 14px 18px;
+      }
+
+      .switcher-fab {
+        right: 14px;
+        bottom: 14px;
+        height: 40px;
+        padding: 0 14px;
+      }
+
+      .switcher-kbd {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drift-a,
+      .drift-b,
+      .mini-cloud,
+      .firefly,
+      .hero-scenery,
+      .map-edge.is-lit {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="intro">
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div id="app">
+    <header>
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#hero" aria-label="avescheong ecosystem home">
+          <svg viewBox="0 0 30 22" aria-hidden="true">
+            <circle cx="4" cy="17" r="3.6" fill="currentColor"/>
+            <path d="M10.5 18.5 16.8 5.2 25.5 18.5" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>avescheong</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#constellation">Map</a>
+          <a href="#loop">Pathways</a>
+          <a href="#atlas">All 17 Repos</a>
+          <a href="#architecture">Architecture</a>
+        </div>
+
+        <a class="btn nav-cta" href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer">Open GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. HERO -->
+      <section class="hero" id="hero">
+        <div class="cloud cloud-l" data-par="-60" aria-hidden="true">
+          <img class="drift-a" src="/src/assets/images/cloud_left_tropical_1795995864608.jpg" alt="" referrerpolicy="no-referrer">
+        </div>
+        <div class="cloud cloud-r" data-par="-90" aria-hidden="true">
+          <img class="drift-b" src="/src/assets/images/cloud_right_tropical_1795995865190.jpg" alt="" referrerpolicy="no-referrer">
+        </div>
+
+        <div class="hero-head">
+          <p class="hero-byline">Cheong Hon Loong · Penang, Malaysia · Verified Ecosystem Blueprint (2026&#8209;11&#8209;29)</p>
+          <h1 id="heroTitle" class="split">One unified garden for<br>all <em>17 open worlds.</em></h1>
+          <div class="hero-actions">
+            <a class="btn" href="#constellation">Explore Interactive Map</a>
+            <a class="btn-link" href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">or launch Hero Kai live ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img id="heroScenery" class="hero-scenery" src="/src/assets/images/hero_penang_sanctuary_1795995863442.jpg" alt="Penang tropical highland valley sanctuary with wooden footbridge, emerald hills, golden frangipani blossoms, and heritage pavilions" referrerpolicy="no-referrer">
+        </div>
+
+        <canvas id="heroAtmosphere" class="hero-atmosphere" aria-hidden="true"></canvas>
+        <div class="hero-glass" id="heroGlass" aria-hidden="true"></div>
+      </section>
+
+      <!-- 2. PINNED STATS & VERIFIED ECOSYSTEM ANCHORS -->
+      <section class="stats" id="stats">
+        <div class="sq-field" data-count="22" aria-hidden="true"></div>
+
+        <div class="tree-wrap" aria-hidden="true">
+          <img id="tree" class="tree" src="/src/assets/images/tree_rainforest_canopy_1795995867194.jpg" alt="" referrerpolicy="no-referrer">
+        </div>
+
+        <div class="stats-inner">
+          <span class="kicker reveal">Verified GitHub Inventory · 2026-11-29</span>
+          <h2 class="h2 split">Four pillars, seventeen repos,<br>one modular front door.</h2>
+
+          <div class="cards">
+            <div class="card">
+              <small>Public Repositories</small>
+              <div class="card-stat-row">
+                <b data-to="17" data-dec="0" data-suf="">0</b>
+                <span>HTML, JS, TypeScript &amp; Python</span>
+              </div>
+            </div>
+            <div class="card">
+              <small>Live Netlify Apps</small>
+              <div class="card-stat-row">
+                <b data-to="4" data-dec="0" data-suf="">0</b>
+                <span>Ready to launch in browser</span>
+              </div>
+            </div>
+            <div class="card">
+              <small>Pinned Flagships</small>
+              <div class="card-stat-row">
+                <b data-to="6" data-dec="0" data-suf="">0</b>
+                <span>Hero Kai &amp; AI Continuity OS</span>
+              </div>
+            </div>
+            <div class="card">
+              <small>Cross-Pillar Pathways</small>
+              <div class="card-stat-row">
+                <b data-to="4" data-dec="0" data-suf="">0</b>
+                <span>Student, Media, AI &amp; Community</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards-shadow" aria-hidden="true"></div>
+
+          <div class="logos-wrap">
+            <div class="band" id="band" aria-hidden="true"></div>
+            <div class="logos" aria-label="Verified ecosystem anchors">
+              <a class="logo-item" href="https://github.com/avescheong" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                <span>github/avescheong</span>
+              </a>
+              <a class="logo-item" href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">Hero Kai Live</a>
+              <a class="logo-item" href="https://kindnesscity.netlify.app/" target="_blank" rel="noopener noreferrer">Kindness City</a>
+              <a class="logo-item" href="https://tglenvironment.com/" target="_blank" rel="noopener noreferrer">TGL Environmental</a>
+              <a class="logo-item" href="https://orcid.org/0000-0002-2785-7384" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2785-7384</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. BOLD INNOVATION: INTERACTIVE ECOSYSTEM CONSTELLATION MAP -->
+      <section class="constellation" id="constellation">
+        <div class="section-shell">
+          <div class="section-head">
+            <span class="kicker reveal">Interactive Ecosystem Constellation</span>
+            <h2 class="h2 split">See how all 17 repositories<br>feed each other.</h2>
+            <p class="section-sub reveal">Select a cross-pillar pathway to trace live data and student flows, or click any node to inspect its role and launch directly.</p>
+          </div>
+
+          <div class="pathway-bar" role="tablist" aria-label="Filter constellation by pathway">
+            <button class="pathway-btn is-active" role="tab" aria-selected="true" data-pathway="all" type="button">All Pathways</button>
+            <button class="pathway-btn" role="tab" aria-selected="false" data-pathway="A" type="button">A · Student Learning Loop</button>
+            <button class="pathway-btn" role="tab" aria-selected="false" data-pathway="B" type="button">B · Creator Media Pipeline</button>
+            <button class="pathway-btn" role="tab" aria-selected="false" data-pathway="C" type="button">C · AI Governance &amp; Research</button>
+            <button class="pathway-btn" role="tab" aria-selected="false" data-pathway="D" type="button">D · Community &amp; Environment</button>
+          </div>
+
+          <div class="constellation-grid">
+            <div class="map-stage">
+              <svg id="constellationSvg" class="map-svg" viewBox="0 0 880 472" role="img" aria-label="Interactive node graph connecting 17 repositories across 4 pillars"></svg>
+
+              <div class="map-legend">
+                <div class="legend-items">
+                  <span class="legend-key"><span class="legend-swatch" style="background:var(--olive)"></span>Live Netlify / Colab</span>
+                  <span class="legend-key"><span class="legend-swatch" style="background:#2b5c8a"></span>Local / CLI Python OS</span>
+                  <span class="legend-key"><span class="legend-swatch" style="background:#c97b2b"></span>Next Deploy Queue</span>
+                </div>
+                <span id="constellationHint">Click any node to inspect or launch</span>
+              </div>
+            </div>
+
+            <aside class="inspector" id="nodeInspector" aria-live="polite">
+              <!-- Populated dynamically by JS from ECOSYSTEM_REGISTRY -->
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FOUR CROSS-PILLAR PATHWAYS HOVER ACCORDION -->
+      <section class="loop" id="loop">
+        <div class="loop-cloud" data-par="-50" aria-hidden="true">
+          <img class="drift-a" src="/src/assets/images/cloud_left_tropical_1795995864608.jpg" alt="" referrerpolicy="no-referrer">
+          <span class="glass" style="left:6%;top:30%;width:15%"></span>
+          <span class="glass" style="left:23%;top:58%;width:13%"></span>
+          <span class="glass" style="left:38%;top:24%;width:13%"></span>
+        </div>
+
+        <div class="loop-head">
+          <span class="kicker reveal">Four Cross-Pillar Pathways</span>
+          <h2 class="h2 split">How every project connects<br>into one living loop.</h2>
+        </div>
+
+        <div class="track" id="track">
+          <div class="panel is-active" tabindex="0" role="button" aria-expanded="true" aria-label="Pathway A: Student Learning Loop">
+            <div class="panel-in">
+              <span class="num" aria-hidden="true">1</span>
+              <div class="step">
+                <img class="mini-cloud" src="/src/assets/images/cloud_right_tropical_1795995865190.jpg" alt="" referrerpolicy="no-referrer">
+                <span class="step-kicker">Pathway A · Pillar 1 (8 Repos)</span>
+                <h3>Student Learning Loop</h3>
+                <p>Students enter via Hero-Kai-Pythonia-Adventures, practice loops and logic in Ice-Cream-Machine, Traffic-Light, and Google Colab, build playable games in PYGameStudio, track missions on Dashboard, and celebrate with Spin_Wheel, Capybara_GO, and San Jie Guardians.</p>
+                <div class="step-links">
+                  <a href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">kaipy.netlify.app ↗</a>
+                  <a href="https://kaipystudio.netlify.app/" target="_blank" rel="noopener noreferrer">PYGameStudio ↗</a>
+                  <a href="https://kaidash1.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" tabindex="0" role="button" aria-expanded="false" aria-label="Pathway B: Creator Media Pipeline">
+            <div class="panel-in">
+              <span class="num" aria-hidden="true">2</span>
+              <div class="step">
+                <img class="mini-cloud" src="/src/assets/images/cloud_left_tropical_1795995864608.jpg" alt="" referrerpolicy="no-referrer">
+                <span class="step-kicker">Pathway B · Pillar 2 (4 TypeScript Repos)</span>
+                <h3>Creator Media Pipeline</h3>
+                <p>Generate voiceovers in AvEsLution_Voice, animate artwork in Image_Effects_Animator, author interactive scroll scenes in AvESLuTion_Hyperframe, cut final video in Swift_Cut_Pro, and publish media directly into Hero Kai and Kindness City.</p>
+                <div class="step-links">
+                  <a href="https://github.com/avescheong/AvEsLution_Voice" target="_blank" rel="noopener noreferrer">Voice ↗</a>
+                  <a href="https://github.com/avescheong/Image_Effects_Animator" target="_blank" rel="noopener noreferrer">FX Animator ↗</a>
+                  <a href="https://github.com/avescheong/AvESLuTion_Hyperframe" target="_blank" rel="noopener noreferrer">Hyperframe ↗</a>
+                  <a href="https://github.com/avescheong/Swift_Cut_Pro" target="_blank" rel="noopener noreferrer">Swift Cut Pro ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" tabindex="0" role="button" aria-expanded="false" aria-label="Pathway C: AI Governance & Research Backbone">
+            <div class="panel-in">
+              <span class="num" aria-hidden="true">3</span>
+              <div class="step">
+                <img class="mini-cloud" src="/src/assets/images/cloud_right_tropical_1795995865190.jpg" alt="" referrerpolicy="no-referrer">
+                <span class="step-kicker">Pathway C · Pillar 3 (3 Pinned Python Repos)</span>
+                <h3>AI Governance &amp; Research Backbone</h3>
+                <p>Session_Continuity_Steward evolves into Agent_Continuity_Steward to keep handovers, repo registries, and multi-agent context synced across all 17 repos, while Research-Intelligence-Engine builds local privacy-first knowledge graphs for technical and environmental work.</p>
+                <div class="step-links">
+                  <a href="https://github.com/avescheong/Session_Continuity_Steward" target="_blank" rel="noopener noreferrer">Session Steward ↗</a>
+                  <a href="https://github.com/avescheong/Agent_Continuity_Steward" target="_blank" rel="noopener noreferrer">Agent Steward ↗</a>
+                  <a href="https://github.com/avescheong/Research-Intelligence-Engine" target="_blank" rel="noopener noreferrer">Research OS ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" tabindex="0" role="button" aria-expanded="false" aria-label="Pathway D: Community & Environmental Anchor">
+            <div class="panel-in">
+              <span class="num" aria-hidden="true">4</span>
+              <div class="step">
+                <img class="mini-cloud" src="/src/assets/images/cloud_left_tropical_1795995864608.jpg" alt="" referrerpolicy="no-referrer">
+                <span class="step-kicker">Pathway D · Pillar 4 (Community + Real-World Anchor)</span>
+                <h3>Community &amp; Environmental Anchor</h3>
+                <p>Kindness_City_Website and Spin_Wheel connect Penang youth coding workshops and Tzu Chi community outreach directly with real-world environmental practice at TGL Environmental Sdn. Bhd. and published ORCID scholarship.</p>
+                <div class="step-links">
+                  <a href="https://kindnesscity.netlify.app/" target="_blank" rel="noopener noreferrer">Kindness City ↗</a>
+                  <a href="https://tglenvironment.com/" target="_blank" rel="noopener noreferrer">TGL Environmental ↗</a>
+                  <a href="https://orcid.org/0000-0002-2785-7384" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. COMPLETE VERIFIED REPOSITORY ATLAS (ALL 17 REPOS) -->
+      <section class="atlas" id="atlas">
+        <div class="section-shell">
+          <div class="section-head">
+            <span class="kicker reveal">Complete Verified GitHub Inventory</span>
+            <h2 class="h2 split">All 17 public repositories,<br>indexed and ready.</h2>
+            <p class="section-sub reveal">Filter by pillar, search by name or capability, or jump straight into the 4 live Netlify deployments and 6 pinned flagship repositories.</p>
+          </div>
+
+          <div class="atlas-controls">
+            <div class="filter-tabs" role="tablist" aria-label="Filter repositories by pillar">
+              <button class="filter-tab is-active" role="tab" aria-selected="true" data-pillar="all" type="button">All (17)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="1" type="button">Hero Kai (8)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="2" type="button">AvEsLution (4)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="3" type="button">AI Continuity (3)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="4" type="button">Community (2)</button>
+            </div>
+
+            <div class="atlas-search-group">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="repoSearch" class="search-input" type="search" placeholder="Search 17 repos..." aria-label="Search repositories">
+              </label>
+              <button id="filterLiveBtn" class="toggle-btn" type="button" aria-pressed="false">Live Now</button>
+              <button id="filterPinnedBtn" class="toggle-btn" type="button" aria-pressed="false">Pinned</button>
+            </div>
+          </div>
+
+          <div class="atlas-summary">
+            <span id="repoCountText">Showing 17 of 17 verified repositories</span>
+            <a href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer" style="color:var(--olive);font-weight:600">View full list on GitHub ↗</a>
+          </div>
+
+          <div class="repo-grid" id="repoGrid" data-testid="repo-grid">
+            <!-- Populated by JS from ECOSYSTEM_REGISTRY -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 3-LAYER TECHNICAL ARCHITECTURE & PHASED ROADMAP -->
+      <section class="architecture" id="architecture">
+        <div class="section-shell">
+          <div class="section-head">
+            <span class="kicker reveal">3-Layer Unification Architecture</span>
+            <h2 class="h2 split">Modular repos, unified with<br>zero build overhead.</h2>
+            <p class="section-sub reveal">Every repository stays independent while sharing one front door, one drop-in switcher bar, and one Steward-governed JSON registry.</p>
+          </div>
+
+          <div class="arch-layout">
+            <div class="arch-layers" id="archLayers">
+              <button class="layer-item is-active" type="button" data-artifact="netlify">
+                <span class="layer-num">Layer 1 · Master Front-Door Hub</span>
+                <h3>Single zero-build index.html + netlify.toml</h3>
+                <p>Hosted at avescheong.github.io or Netlify root with clean redirects: /kai, /studio, /dashboard, /kindness, and /github.</p>
+              </button>
+
+              <button class="layer-item" type="button" data-artifact="switcher">
+                <span class="layer-num">Layer 2 · Shared Cross-App Switcher</span>
+                <h3>Drop-in hub-switcher.js across live sites</h3>
+                <p>One lightweight script tag embedded across all Netlify deployments so students and creators hop between apps in 1 click.</p>
+              </button>
+
+              <button class="layer-item" type="button" data-artifact="registry">
+                <span class="layer-num">Layer 3 · Single Source Registry + Steward</span>
+                <h3>ecosystem-registry.json governed by Agent Steward</h3>
+                <p>Deploying a new AvEsLution or Hero Kai app updates both the Master Hub and the Shared Switcher simultaneously.</p>
+              </button>
+            </div>
+
+            <div class="code-console">
+              <div class="code-bar">
+                <div class="code-tabs" role="tablist" aria-label="Architecture configuration artifacts">
+                  <button class="code-tab is-active" role="tab" aria-selected="true" data-artifact="netlify" type="button">netlify.toml</button>
+                  <button class="code-tab" role="tab" aria-selected="false" data-artifact="switcher" type="button">hub-switcher.js</button>
+                  <button class="code-tab" role="tab" aria-selected="false" data-artifact="registry" type="button">ecosystem-registry.json</button>
+                </div>
+                <button class="copy-btn" id="copyArtifactBtn" type="button">Copy snippet</button>
+              </div>
+              <pre class="code-pre" id="artifactCode"></pre>
+            </div>
+          </div>
+
+          <div class="roadmap-head">
+            <h3>Phased Rollout Roadmap</h3>
+            <span>Audit Date: 2026-11-29 (Asia/Kuala_Lumpur)</span>
+          </div>
+
+          <div class="roadmap-grid">
+            <article class="phase-card">
+              <span class="phase-meta">Phase 1 · Foundation</span>
+              <h4>Approve &amp; deploy Master Hub</h4>
+              <p>Finalize the Unified Blueprint + Design Spec, then deploy standalone index.html, netlify.toml redirects, and ecosystem-registry.json to GitHub Pages or Netlify.</p>
+            </article>
+
+            <article class="phase-card">
+              <span class="phase-meta">Phase 2 · AvEsLution &amp; Classroom Deploys</span>
+              <h4>Ship the next 5 live web tools</h4>
+              <p>Deploy AvEsLution_Voice, Image_Effects_Animator, AvESLuTion_Hyperframe, Swift_Cut_Pro, and Spin_Wheel to Netlify and register their live URLs in the JSON registry.</p>
+            </article>
+
+            <article class="phase-card">
+              <span class="phase-meta">Phase 3 · Cross-App Integration</span>
+              <h4>Connect every live deployment</h4>
+              <p>Embed hub-switcher.js across kaipy, kaipystudio, kaidash1, kindnesscity, and newly deployed apps, and pin the Master Hub URL directly to the GitHub profile bio.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MOONLIT STRAITS LAGOON CTA -->
+      <section class="cta" id="cta">
+        <div class="sq-field" data-count="16" aria-hidden="true"></div>
+
+        <div class="cta-img">
+          <img id="ctaImg" src="/src/assets/images/night_straits_lagoon_1795995867675.jpg" alt="Moonlit Penang tropical rainforest lagoon with glowing lanterns, boats, and fireflies" referrerpolicy="no-referrer">
+        </div>
+
+        <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+
+        <div class="cta-card" id="ctaCard">
+          <span class="kicker">Open Source · Penang, Malaysia</span>
+          <h2 class="h2 split">Start exploring the ecosystem<br>in a single click.</h2>
+          <p class="reveal">Jump into Hero Kai Pythonia, browse all 17 verified repositories on GitHub, or inspect the Google Drive workspace and ORCID research record.</p>
+          <div class="cta-actions reveal">
+            <a class="btn" href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer">Browse All 17 Repos ↗</a>
+            <a class="btn-link" href="https://drive.google.com/drive/folders/137dWhJFUNgU3f_9qvy2WzEhhWWjGprcv" target="_blank" rel="noopener noreferrer">Open Drive Workspace ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. LIME FOOTER -->
+    <footer id="footer">
+      <a class="f-logo" href="#hero" aria-label="Back to top — avescheong">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle id="fRing" cx="40" cy="40" r="37" fill="none" stroke="#111" stroke-width="2.4" stroke-dasharray="233" stroke-dashoffset="233" transform="rotate(-90 40 40)"/>
+          <circle class="fdot" cx="22" cy="40" r="4.5" fill="#111"/>
+          <circle class="fdot" cx="40" cy="40" r="4.5" fill="#111"/>
+          <circle class="fdot" cx="58" cy="40" r="4.5" fill="#111"/>
+          <path id="fMark" d="M33 53 43 31 56 53" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/>
+        </svg>
+      </a>
+
+      <nav class="f-links" aria-label="Footer ecosystem links">
+        <a href="https://kaipy.netlify.app/" target="_blank" rel="noopener noreferrer">Hero Kai</a>
+        <a href="https://kaipystudio.netlify.app/" target="_blank" rel="noopener noreferrer">PYGameStudio</a>
+        <a href="https://kaidash1.netlify.app/" target="_blank" rel="noopener noreferrer">Dashboard</a>
+        <a href="https://kindnesscity.netlify.app/" target="_blank" rel="noopener noreferrer">Kindness City</a>
+        <a href="https://tglenvironment.com/" target="_blank" rel="noopener noreferrer">TGL Environmental</a>
+        <a href="https://orcid.org/0000-0002-2785-7384" target="_blank" rel="noopener noreferrer">ORCID</a>
+      </nav>
+
+      <div class="f-social">
+        <a href="https://github.com/avescheong" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://drive.google.com/drive/folders/137dWhJFUNgU3f_9qvy2WzEhhWWjGprcv" target="_blank" rel="noopener noreferrer" aria-label="Google Drive Workspace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+          <span>Drive</span>
+        </a>
+      </div>
+
+      <p class="f-copy">&copy; 2026 Cheong Hon Loong (avescheong) · Penang, Malaysia · Unified 17-Repository Ecosystem Hub · Audited 2026-11-29</p>
+    </footer>
+  </div>
+
+  <!-- Live Layer 2 Cross-App Switcher Trigger + Modal -->
+  <button id="switcherFab" class="switcher-fab" type="button" aria-haspopup="dialog" aria-controls="switcherModal" aria-label="Open quick app switcher">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Switch App</span>
+    <span class="switcher-kbd">Ctrl K</span>
+  </button>
+
+  <div id="switcherModal" class="switcher-modal" role="dialog" aria-modal="true" aria-label="Cross-app ecosystem switcher">
+    <div class="switcher-dialog">
+      <div class="switcher-head">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="switcherInput" class="switcher-input" type="search" placeholder="Jump to any live app, repo, or anchor..." aria-label="Filter quick switcher">
+        <button id="switcherClose" class="switcher-close" type="button">Esc</button>
+      </div>
+      <div id="switcherBody" class="switcher-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script>
+    (() => {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth <= 760;
+
+      // ================================================================
+      // LAYER 3: SINGLE SOURCE REGISTRY (ALL 17 VERIFIED REPOSITORIES)
+      // ================================================================
+      const ECOSYSTEM_REGISTRY = {
+        owner: 'Cheong Hon Loong (avescheong)',
+        location: 'Penang, Malaysia',
+        auditDate: '2026-11-29',
+        githubProfile: 'https://github.com/avescheong',
+        driveWorkspace: 'https://drive.google.com/drive/folders/137dWhJFUNgU3f_9qvy2WzEhhWWjGprcv',
+        pillars: {
+          1: { id: 1, name: 'Hero Kai Pythonia Learning Universe', short: 'Hero Kai', focus: 'Youth Python Education', pathway: 'A' },
+          2: { id: 2, name: 'AvEsLution Creative & Media Suite', short: 'AvEsLution', focus: '100% TypeScript Media Pipeline', pathway: 'B' },
+          3: { id: 3, name: 'AI Governance, Continuity & Research OS', short: 'AI Continuity OS', focus: '100% Python · All Pinned', pathway: 'C' },
+          4: { id: 4, name: 'Community, Classroom & Environmental Practice', short: 'Community', focus: 'Penang Workshops & Tzu Chi', pathway: 'D' }
+        },
+        pathways: {
+          A: {
+            code: 'A',
+            name: 'Pathway A — Student Learning Loop',
+            summary: 'Hero-Kai-Pythonia-Adventures -> Ice-Cream-Machine, Traffic-Light & Google Colab -> PYGameStudio -> Dashboard -> Spin_Wheel, Capybara_GO & San Jie Guardians.'
+          },
+          B: {
+            code: 'B',
+            name: 'Pathway B — Creator Media Pipeline',
+            summary: 'AvEsLution_Voice + Image_Effects_Animator + AvESLuTion_Hyperframe -> Swift_Cut_Pro -> publish assets directly into Hero Kai & Kindness City.'
+          },
+          C: {
+            code: 'C',
+            name: 'Pathway C — AI Governance & Research Backbone',
+            summary: 'Session_Continuity_Steward -> Agent_Continuity_Steward keeps handovers & registries synced across all 17 repos; Research-Intelligence-Engine builds local privacy-first knowledge graphs.'
+          },
+          D: {
+            code: 'D',
+            name: 'Pathway D — Community & Environmental Anchor',
+            summary: 'Kindness_City_Website & Spin_Wheel connect Penang youth workshops and Tzu Chi outreach with TGL Environmental Sdn. Bhd. and ORCID research.'
+          }
+        },
+        repos: [
+          // Pillar 1 (8 Repos)
+          {
+            id: 'kai-adventures',
+            name: 'Hero-Kai-Pythonia-Adventures',
+            short: 'Pythonia Adventures',
+            pillar: 1,
+            pathway: ['A'],
+            language: 'HTML',
+            status: 'Live',
+            liveUrl: 'https://kaipy.netlify.app/',
+            liveLabel: 'kaipy.netlify.app',
+            github: 'https://github.com/avescheong/Hero-Kai-Pythonia-Adventures',
+            pinned: true,
+            role: 'Primary entry point: interactive calming storybook, exercises, and comics introducing Python.',
+            x: 98, y: 92,
+            linksTo: ['ice-cream', 'traffic-light', 'colab']
+          },
+          {
+            id: 'ice-cream',
+            name: 'Advance-Py-Ice-Cream-Machine',
+            short: 'Ice-Cream Lab',
+            pillar: 1,
+            pathway: ['A'],
+            language: 'JavaScript',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/Advance-Py-Ice-Cream-Machine',
+            pinned: false,
+            role: 'Interactive HTML Python for-loop learning lab.',
+            x: 268, y: 56,
+            linksTo: ['pygame-studio']
+          },
+          {
+            id: 'traffic-light',
+            name: 'Advance-Py-Traffic-Light',
+            short: 'Traffic-Light Lab',
+            pillar: 1,
+            pathway: ['A'],
+            language: 'JavaScript',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/Advance-Py-Traffic-Light',
+            pinned: false,
+            role: 'Conditional logic and traffic-light state-machine mini-lab.',
+            x: 268, y: 110,
+            linksTo: ['pygame-studio']
+          },
+          {
+            id: 'colab',
+            name: 'Python-Google-Colab---Hero-Kai',
+            short: 'Colab Track',
+            pillar: 1,
+            pathway: ['A'],
+            language: 'Jupyter Notebook',
+            status: 'Google Colab',
+            liveUrl: '',
+            liveLabel: 'Google Colab',
+            github: 'https://github.com/avescheong/Python-Google-Colab---Hero-Kai',
+            pinned: false,
+            role: 'Cloud Python notebook track bridging browser labs to native Python.',
+            x: 268, y: 164,
+            linksTo: ['pygame-studio']
+          },
+          {
+            id: 'pygame-studio',
+            name: 'Hero_Kai_Mini_Project_PYGameStudio',
+            short: 'PYGameStudio',
+            pillar: 1,
+            pathway: ['A'],
+            language: 'JavaScript',
+            status: 'Live',
+            liveUrl: 'https://kaipystudio.netlify.app/',
+            liveLabel: 'kaipystudio.netlify.app',
+            github: 'https://github.com/avescheong/Hero_Kai_Mini_Project_PYGameStudio',
+            pinned: true,
+            role: 'Browser game-building studio where kids learn Python by making games.',
+            x: 442, y: 92,
+            linksTo: ['kai-dashboard']
+          },
+          {
+            id: 'kai-dashboard',
+            name: 'Hero_Kai_Mini_Project_Dashboard',
+            short: 'Mission Dashboard',
+            pillar: 1,
+            pathway: ['A'],
+            language: 'JavaScript',
+            status: 'Live',
+            liveUrl: 'https://kaidash1.netlify.app/',
+            liveLabel: 'kaidash1.netlify.app',
+            github: 'https://github.com/avescheong/Hero_Kai_Mini_Project_Dashboard',
+            pinned: true,
+            role: 'Student mission hub and mini-project progress launcher.',
+            x: 612, y: 92,
+            linksTo: ['capybara', 'sanjie', 'spin-wheel']
+          },
+          {
+            id: 'capybara',
+            name: 'Hero_Kai_Capybara_GO',
+            short: 'Capybara GO',
+            pillar: 1,
+            pathway: ['A'],
+            language: 'HTML',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/Hero_Kai_Capybara_GO',
+            pinned: false,
+            role: 'Hero Kai and companion image creator.',
+            x: 780, y: 62,
+            linksTo: []
+          },
+          {
+            id: 'sanjie',
+            name: 'San_Jie_Guardians_Core_Assets_With_Comics',
+            short: 'San Jie Comics',
+            pillar: 1,
+            pathway: ['A'],
+            language: 'HTML',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/San_Jie_Guardians_Core_Assets_With_Comics',
+            pinned: false,
+            role: 'San Jie Guardians core visual assets and comics showcase.',
+            x: 780, y: 122,
+            linksTo: []
+          },
+
+          // Pillar 2 (4 Repos)
+          {
+            id: 'voice',
+            name: 'AvEsLution_Voice',
+            short: 'Stage 1 · Voice',
+            pillar: 2,
+            pathway: ['B'],
+            language: 'TypeScript',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/AvEsLution_Voice',
+            pinned: false,
+            role: 'Stage 1 (Audio): Text-to-voice converter for narration and voiceovers.',
+            x: 102, y: 268,
+            linksTo: ['swift-cut']
+          },
+          {
+            id: 'fx-animator',
+            name: 'Image_Effects_Animator',
+            short: 'Stage 2 · Visual FX',
+            pillar: 2,
+            pathway: ['B'],
+            language: 'TypeScript',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/Image_Effects_Animator',
+            pinned: false,
+            role: 'Stage 2 (Visual FX): Creates animated effects for images and artwork.',
+            x: 102, y: 326,
+            linksTo: ['swift-cut']
+          },
+          {
+            id: 'hyperframe',
+            name: 'AvESLuTion_Hyperframe',
+            short: 'Stage 3 · Hyperframe',
+            pillar: 2,
+            pathway: ['B'],
+            language: 'TypeScript',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/AvESLuTion_Hyperframe',
+            pinned: false,
+            role: 'Stage 3 (Interactive Scenes): Tool to create interactive Hyperframe scenes.',
+            x: 102, y: 384,
+            linksTo: ['swift-cut']
+          },
+          {
+            id: 'swift-cut',
+            name: 'Swift_Cut_Pro',
+            short: 'Stage 4 · Swift Cut',
+            pillar: 2,
+            pathway: ['B'],
+            language: 'TypeScript',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/Swift_Cut_Pro',
+            pinned: false,
+            role: 'Stage 4 (Video Assembly): Simple browser video editing tool for final cuts.',
+            x: 310, y: 326,
+            linksTo: ['kai-adventures', 'kindness-city']
+          },
+
+          // Pillar 3 (3 Repos)
+          {
+            id: 'session-steward',
+            name: 'Session_Continuity_Steward',
+            short: 'Session Steward',
+            pillar: 3,
+            pathway: ['C'],
+            language: 'Python',
+            status: 'Local / CLI',
+            liveUrl: '',
+            liveLabel: 'Local / CLI',
+            github: 'https://github.com/avescheong/Session_Continuity_Steward',
+            pinned: true,
+            role: 'Foundation: human-governed AI session continuity, context preservation, and knowledge custody.',
+            x: 526, y: 268,
+            linksTo: ['agent-steward']
+          },
+          {
+            id: 'agent-steward',
+            name: 'Agent_Continuity_Steward',
+            short: 'Agent Steward',
+            pillar: 3,
+            pathway: ['C'],
+            language: 'Python',
+            status: 'Local / CLI',
+            liveUrl: '',
+            liveLabel: 'Local / CLI',
+            github: 'https://github.com/avescheong/Agent_Continuity_Steward',
+            pinned: true,
+            role: 'Automation: automated multi-agent evolution built from Session_Continuity_Steward.',
+            x: 526, y: 326,
+            linksTo: ['research-engine', 'kai-dashboard']
+          },
+          {
+            id: 'research-engine',
+            name: 'Research-Intelligence-Engine',
+            short: 'Research OS',
+            pillar: 3,
+            pathway: ['C', 'D'],
+            language: 'Python',
+            status: 'Local / CLI',
+            liveUrl: '',
+            liveLabel: 'Local / CLI',
+            github: 'https://github.com/avescheong/Research-Intelligence-Engine',
+            pinned: true,
+            role: 'Intelligence OS: local, privacy-first deep knowledge graph extractor, validator, and query engine.',
+            x: 526, y: 384,
+            linksTo: ['tgl-orcid']
+          },
+
+          // Pillar 4 (2 Repos)
+          {
+            id: 'spin-wheel',
+            name: 'Spin_Wheel',
+            short: 'Spin Wheel',
+            pillar: 4,
+            pathway: ['A', 'D'],
+            language: 'TypeScript',
+            status: 'Next deploy',
+            liveUrl: '',
+            liveLabel: 'Next deploy',
+            github: 'https://github.com/avescheong/Spin_Wheel',
+            pinned: false,
+            role: 'Interactive classroom wheel tool for live youth workshops.',
+            x: 757, y: 268,
+            linksTo: ['kindness-city']
+          },
+          {
+            id: 'kindness-city',
+            name: 'Kindness_City_Website',
+            short: 'Kindness City',
+            pillar: 4,
+            pathway: ['B', 'D'],
+            language: 'HTML',
+            status: 'Live',
+            liveUrl: 'https://kindnesscity.netlify.app/',
+            liveLabel: 'kindnesscity.netlify.app',
+            github: 'https://github.com/avescheong/Kindness_City_Website',
+            pinned: false,
+            role: 'Tzu Chi interactive community landing page.',
+            x: 757, y: 326,
+            linksTo: ['tgl-orcid']
+          }
+        ],
+        anchorNode: {
+          id: 'tgl-orcid',
+          name: 'TGL Environmental + ORCID',
+          short: 'TGL · ORCID',
+          pillar: 4,
+          pathway: ['C', 'D'],
+          language: 'Real-World Anchor',
+          status: 'Live',
+          liveUrl: 'https://tglenvironment.com/',
+          liveLabel: 'tglenvironment.com',
+          github: 'https://orcid.org/0000-0002-2785-7384',
+          pinned: false,
+          role: 'Environmental practice at TGL Environmental Sdn. Bhd. in Penang paired with ORCID 0000-0002-2785-7384 scholarly record.',
+          x: 757, y: 384,
+          linksTo: []
+        }
+      };
+
+      const ALL_NODES = [...ECOSYSTEM_REGISTRY.repos, ECOSYSTEM_REGISTRY.anchorNode];
+      const NODE_BY_ID = Object.fromEntries(ALL_NODES.map((n) => [n.id, n]));
+
+      // ================================================================
+      // 1) SPLIT TEXT FOR WORD REVEALS
+      // ================================================================
+      function splitWords(el) {
+        const walk = (node) => {
+          Array.from(node.childNodes).forEach((child) => {
+            if (child.nodeType === 3) {
+              const parts = child.nodeValue.split(/(\s+)/);
+              const frag = document.createDocumentFragment();
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const span = document.createElement('span');
+                  span.className = 'w';
+                  span.textContent = part;
+                  frag.appendChild(span);
+                }
+              });
+              child.replaceWith(frag);
+            } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+              walk(child);
+            }
+          });
+        };
+        walk(el);
+      }
+
+      document.querySelectorAll('.split').forEach(splitWords);
+
+      // ================================================================
+      // 2) GRID SQUARES, HERO GLASS SQUARES, AND FALLING PETALS
+      // ================================================================
+      document.querySelectorAll('.sq-field').forEach((field) => {
+        const count = parseInt(field.dataset.count || '16', 10);
+        const used = new Set();
+        for (let i = 0; i < count; i++) {
+          let col, row, key, tries = 0;
+          do {
+            col = Math.floor(Math.random() * 30);
+            row = Math.floor(Math.random() * 6);
+            key = col + ':' + row;
+            tries++;
+          } while (used.has(key) && tries < 20);
+          used.add(key);
+
+          const sq = document.createElement('span');
+          sq.className = 'grid-sq';
+          sq.style.width = '46px';
+          sq.style.height = '46px';
+          sq.style.left = (col * 48 - 10) + 'px';
+          sq.style.top = (row * 48 + 6) + 'px';
+          field.appendChild(sq);
+
+          if (!reduce) {
+            gsap.fromTo(sq, { opacity: 0 }, {
+              opacity: 1,
+              duration: 1.2,
+              yoyo: true,
+              repeat: -1,
+              ease: 'sine.inOut',
+              delay: Math.random() * 4,
+              repeatDelay: Math.random() * 3
+            });
+          }
+        }
+      });
+
+      const heroGlass = document.getElementById('heroGlass');
+      // Framed strictly on scenic margins so the wooden footbridge & Straits heritage pavilions remain unobstructed
+      const glassCoords = [
+        [1.8, 56], [5.8, 63], [1.4, 71], [6.2, 78],
+        [27.5, 72], [31.5, 76],
+        [91.5, 55], [94.8, 63], [91.8, 72], [94.6, 80]
+      ];
+      const glassEls = glassCoords.map(([x, y], idx) => {
+        const sq = document.createElement('span');
+        sq.className = 'glass' + (idx % 2 === 1 ? ' is-odd' : '');
+        const isRiverAccent = x > 24 && x < 40;
+        sq.style.left = x + '%';
+        sq.style.top = y + '%';
+        sq.style.width = isRiverAccent ? 'clamp(26px,2.9vw,40px)' : 'clamp(34px,4.5vw,62px)';
+        sq.style.aspectRatio = '1';
+        if (isMobile && (idx % 2 === 1 || isRiverAccent)) sq.style.display = 'none';
+        heroGlass.appendChild(sq);
+        return sq;
+      });
+
+      function startGlassFlicker() {
+        if (reduce) return;
+        glassEls.forEach((sq) => {
+          gsap.to(sq, {
+            opacity: 0.16,
+            duration: 0.95,
+            yoyo: true,
+            repeat: -1,
+            ease: 'sine.inOut',
+            delay: Math.random() * 3,
+            repeatDelay: 1.2 + Math.random() * 3
+          });
+        });
+      }
+
+      const firefliesWrap = document.getElementById('fireflies');
+      if (firefliesWrap) {
+        for (let i = 0; i < 28; i++) {
+          const f = document.createElement('span');
+          f.className = 'firefly';
+          f.style.left = (4 + Math.random() * 92).toFixed(2) + '%';
+          f.style.top = (46 + Math.random() * 48).toFixed(2) + '%';
+          f.style.setProperty('--sz', (4.2 + Math.random() * 5.2).toFixed(1) + 'px');
+          f.style.setProperty('--dx', (Math.random() * 88 - 44).toFixed(1) + 'px');
+          f.style.setProperty('--dy', (-22 - Math.random() * 48).toFixed(1) + 'px');
+          f.style.setProperty('--dur', (6.5 + Math.random() * 7).toFixed(2) + 's');
+          f.style.animationDelay = (-Math.random() * 12).toFixed(2) + 's';
+          firefliesWrap.appendChild(f);
+        }
+      }
+
+      // Live tropical hero atmosphere: drifting golden frangipani petals, sunlit pollen motes & gliding coastal egrets
+      const heroCanvas = document.getElementById('heroAtmosphere');
+      let resizeHeroCanvas = () => {};
+      if (heroCanvas && !reduce) {
+        const ctx = heroCanvas.getContext('2d');
+        let cw = 0;
+        let ch = 0;
+        let heroVisible = true;
+        const minBandY = () => (window.innerWidth <= 760 ? 0.50 : 0.44);
+        resizeHeroCanvas = () => {
+          const rect = heroCanvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          cw = rect.width;
+          ch = rect.height;
+          heroCanvas.width = Math.max(1, Math.round(cw * dpr));
+          heroCanvas.height = Math.max(1, Math.round(ch * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resizeHeroCanvas();
+        window.addEventListener('resize', resizeHeroCanvas);
+        if (window.ResizeObserver) {
+          new ResizeObserver(() => resizeHeroCanvas()).observe(heroCanvas);
+        }
+
+        const petals = Array.from({ length: 16 }, () => ({
+          x: Math.random() * (cw || 1440),
+          y: (ch || 900) * (minBandY() + Math.random() * (1 - minBandY())),
+          vx: 0.24 + Math.random() * 0.42,
+          vy: 0.14 + Math.random() * 0.26,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.024,
+          r: 2.5 + Math.random() * 2.5,
+          gold: Math.random() > 0.36
+        }));
+        const motes = Array.from({ length: 22 }, () => ({
+          x: Math.random() * (cw || 1440),
+          y: (ch || 900) * (minBandY() + Math.random() * (0.96 - minBandY())),
+          r: 1.1 + Math.random() * 1.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.012 + Math.random() * 0.015
+        }));
+        const birds = Array.from({ length: 4 }, (_, i) => ({
+          x: (cw || 1440) * (0.18 + i * 0.15),
+          y: (ch || 900) * (0.48 + (i % 2) * 0.045),
+          vx: 0.28 + i * 0.04,
+          wing: i * 1.4,
+          scale: 0.72 + (i % 3) * 0.16
+        }));
+
+        const io = new IntersectionObserver((entries) => {
+          heroVisible = entries[0]?.isIntersecting ?? true;
+        }, { threshold: 0.05 });
+        io.observe(heroCanvas);
+
+        const tickHeroAtmosphere = () => {
+          if (heroVisible && cw > 0 && ch > 0) {
+            const topFloor = ch * minBandY();
+            ctx.clearRect(0, 0, cw, ch);
+            // Sunlit pollen motes confined to scenic valley below hero copy
+            for (const m of motes) {
+              m.phase += m.speed;
+              if (m.y < topFloor) m.y = topFloor + Math.random() * (ch - topFloor);
+              const alpha = 0.2 + 0.36 * (0.5 + 0.5 * Math.sin(m.phase));
+              ctx.beginPath();
+              ctx.arc(m.x + Math.sin(m.phase * 0.7) * 8, m.y + Math.cos(m.phase * 0.5) * 6, m.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 241, 184, ${alpha.toFixed(3)})`;
+              ctx.fill();
+            }
+            // Gliding valley egrets over misty peaks
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+            ctx.lineWidth = 1.45;
+            ctx.lineCap = 'round';
+            for (const b of birds) {
+              b.x += b.vx;
+              b.wing += 0.055;
+              if (b.x > cw + 40) b.x = -40;
+              const by = Math.max(topFloor + 18, b.y);
+              const flap = Math.sin(b.wing) * 4.2 * b.scale;
+              const span = 8.5 * b.scale;
+              ctx.beginPath();
+              ctx.moveTo(b.x - span, by + flap);
+              ctx.quadraticCurveTo(b.x - span * 0.45, by - 2.6 * b.scale, b.x, by);
+              ctx.quadraticCurveTo(b.x + span * 0.45, by - 2.6 * b.scale, b.x + span, by + flap);
+              ctx.stroke();
+            }
+            // Drifting frangipani petals
+            for (const p of petals) {
+              p.x += p.vx + Math.sin(p.rot) * 0.24;
+              p.y += p.vy;
+              p.rot += p.vr;
+              if (p.x > cw + 20) p.x = -20;
+              if (p.y > ch + 20 || p.y < topFloor) {
+                p.y = topFloor + Math.random() * (ch * 0.14);
+                p.x = Math.random() * cw;
+              }
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.r * 1.45, p.r * 0.72, 0, 0, Math.PI * 2);
+              ctx.fillStyle = p.gold ? 'rgba(252, 224, 139, 0.82)' : 'rgba(255, 252, 242, 0.86)';
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+          requestAnimationFrame(tickHeroAtmosphere);
+        };
+        requestAnimationFrame(tickHeroAtmosphere);
+      }
+
+      // ================================================================
+      // 3) INTERACTIVE ECOSYSTEM CONSTELLATION MAP
+      // ================================================================
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svgEl = document.getElementById('constellationSvg');
+      const inspectorEl = document.getElementById('nodeInspector');
+      const hintEl = document.getElementById('constellationHint');
+
+      let activePathway = 'all';
+      let selectedNodeId = 'kai-adventures';
+
+      function makeSvg(tag, attrs) {
+        const el = document.createElementNS(svgNS, tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        return el;
+      }
+
+      function compactLang(lang) {
+        if (lang === 'JavaScript') return 'JS';
+        if (lang === 'TypeScript') return 'TS';
+        if (lang === 'Jupyter Notebook') return 'Colab';
+        if (lang === 'Real-World Anchor') return 'Penang Anchor';
+        return lang;
+      }
+
+      function computeEdgePath(from, to) {
+        const key = `${from.id}->${to.id}`;
+        if (key === 'swift-cut->kindness-city') {
+          return `M ${from.x} ${from.y + 22} C ${from.x + 56} 454, ${to.x - 90} 454, ${to.x - 36} ${to.y + 22}`;
+        }
+        if (key === 'swift-cut->kai-adventures') {
+          return `M ${from.x} ${from.y - 22} C ${from.x - 52} 206, ${from.x - 168} 206, ${to.x} ${to.y + 22}`;
+        }
+        if (key === 'agent-steward->kai-dashboard') {
+          return `M ${from.x + 74} ${from.y} C 640 278, 638 176, ${to.x} ${to.y + 22}`;
+        }
+        if (key === 'kai-dashboard->spin-wheel') {
+          return `M ${from.x + 28} ${from.y + 22} C 668 202, 720 202, ${to.x} ${to.y - 22}`;
+        }
+        const dx = to.x - from.x;
+        const dy = to.y - from.y;
+        const cx1 = from.x + dx * 0.48;
+        const cy1 = from.y + dy * 0.12;
+        const cx2 = from.x + dx * 0.52;
+        const cy2 = to.y - dy * 0.12;
+        return `M ${from.x} ${from.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${to.x} ${to.y}`;
+      }
+
+      function renderConstellation() {
+        svgEl.innerHTML = '';
+
+        // Soft pillar backdrop zones + Title-case headers
+        const zones = [
+          { x: 14, y: 10, w: 852, h: 192, tx: 28, ty: 28, text: 'Pillar 1 · Hero Kai Pythonia (8 repos)' },
+          { x: 14, y: 214, w: 388, h: 208, tx: 28, ty: 234, text: 'Pillar 2 · AvEsLution Media Suite (4)' },
+          { x: 416, y: 214, w: 220, h: 208, tx: 430, ty: 234, text: 'Pillar 3 · AI Continuity OS (3)' },
+          { x: 650, y: 214, w: 216, h: 208, tx: 664, ty: 234, text: 'Pillar 4 · Community & Anchor' }
+        ];
+        zones.forEach((z) => {
+          svgEl.appendChild(makeSvg('rect', {
+            x: z.x, y: z.y, width: z.w, height: z.h, rx: 16, class: 'map-zone'
+          }));
+          const t = makeSvg('text', { x: z.tx, y: z.ty, class: 'map-cluster-title' });
+          t.textContent = z.text;
+          svgEl.appendChild(t);
+        });
+
+        const edgesGroup = makeSvg('g');
+        const nodesGroup = makeSvg('g');
+        svgEl.appendChild(edgesGroup);
+        svgEl.appendChild(nodesGroup);
+
+        // Build curved obstacle-free edges
+        ALL_NODES.forEach((from) => {
+          (from.linksTo || []).forEach((targetId) => {
+            const to = NODE_BY_ID[targetId];
+            if (!to) return;
+            const d = computeEdgePath(from, to);
+
+            const edgeInPathway = activePathway === 'all'
+              ? (from.id === selectedNodeId || to.id === selectedNodeId)
+              : (from.pathway.includes(activePathway) && to.pathway.includes(activePathway));
+
+            const edgeDim = activePathway !== 'all' && !edgeInPathway;
+
+            const path = makeSvg('path', {
+              d,
+              class: 'map-edge' + (edgeInPathway ? ' is-lit' : '') + (edgeDim ? ' is-dim' : '')
+            });
+            edgesGroup.appendChild(path);
+          });
+        });
+
+        // Build nodes (wider 148x44 boxes, crisp compact metadata)
+        ALL_NODES.forEach((node) => {
+          const inPathway = activePathway === 'all' || node.pathway.includes(activePathway);
+          const isSelected = node.id === selectedNodeId;
+          const isAnchor = node.id === 'tgl-orcid';
+          const statusClass = isAnchor
+            ? 'is-anchor'
+            : (node.status === 'Live' || node.status === 'Google Colab')
+              ? 'is-live'
+              : node.status === 'Local / CLI'
+                ? 'is-cli'
+                : 'is-next';
+
+          const g = makeSvg('g', {
+            class: `map-node ${statusClass}${isSelected ? ' is-selected' : ''}${!inPathway ? ' is-dim' : ''}`,
+            tabindex: '0',
+            role: 'button',
+            'aria-label': `${node.name} — ${node.status}`
+          });
+
+          const boxW = 148;
+          const boxH = 44;
+          const rect = makeSvg('rect', {
+            x: node.x - boxW / 2,
+            y: node.y - boxH / 2,
+            width: boxW,
+            height: boxH,
+            rx: 12,
+            class: 'map-node-ring'
+          });
+
+          const dot = makeSvg('rect', {
+            x: node.x - boxW / 2 + 10,
+            y: node.y - 4,
+            width: 8,
+            height: 8,
+            rx: 2.5,
+            class: 'map-node-dot'
+          });
+
+          const title = makeSvg('text', {
+            x: node.x - boxW / 2 + 24,
+            y: node.y - 2,
+            class: 'map-node-label'
+          });
+          title.textContent = node.short;
+
+          const sub = makeSvg('text', {
+            x: node.x - boxW / 2 + 24,
+            y: node.y + 11.5,
+            class: 'map-node-sub'
+          });
+          sub.textContent = `${compactLang(node.language)} · ${node.status}`;
+
+          g.appendChild(rect);
+          g.appendChild(dot);
+          g.appendChild(title);
+          g.appendChild(sub);
+
+          const selectNode = () => {
+            selectedNodeId = node.id;
+            renderConstellation();
+            renderInspector();
+          };
+          g.addEventListener('click', selectNode);
+          g.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectNode();
+            }
+          });
+
+          nodesGroup.appendChild(g);
+        });
+      }
+
+      function renderInspector() {
+        const node = NODE_BY_ID[selectedNodeId] || ECOSYSTEM_REGISTRY.repos[0];
+        const pillar = ECOSYSTEM_REGISTRY.pillars[node.pillar];
+        const primaryPathCode = activePathway !== 'all' && node.pathway.includes(activePathway)
+          ? activePathway
+          : node.pathway[0];
+        const pathObj = ECOSYSTEM_REGISTRY.pathways[primaryPathCode];
+
+        const connectedIds = new Set(node.linksTo || []);
+        ALL_NODES.forEach((other) => {
+          if ((other.linksTo || []).includes(node.id)) connectedIds.add(other.id);
+        });
+        const connected = Array.from(connectedIds).slice(0, 3).map((id) => NODE_BY_ID[id]).filter(Boolean);
+
+        const isAnchor = node.id === 'tgl-orcid';
+
+        inspectorEl.innerHTML = `
+          <div class="inspector-top">
+            <div class="inspector-meta">
+              <span>${pillar.short}</span>
+              <span aria-hidden="true">·</span>
+              <span>${node.language}</span>
+              <span aria-hidden="true">·</span>
+              <span style="color:${node.status === 'Live' ? 'var(--olive)' : 'inherit'};font-weight:${node.status === 'Live' ? '600' : '500'}">${node.status}</span>
+              ${node.pinned ? '<span aria-hidden="true">·</span><span>Pinned</span>' : ''}
+            </div>
+            <h3 class="inspector-title">${node.name}</h3>
+            <p class="inspector-role">${node.role}</p>
+
+            <div class="inspector-pathway">
+              <span class="inspector-pathway-label">${pathObj.name}</span>
+              <p class="inspector-pathway-text">${pathObj.summary}</p>
+              ${connected.length ? `
+                <div class="inspector-related">
+                  ${connected.map((c) => `
+                    <button class="related-link" type="button" data-jump-node="${c.id}">
+                      <span>${c.short}</span>
+                      <span style="color:var(--ink-muted);font-size:11.5px">${c.status} →</span>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="inspector-actions">
+            ${node.liveUrl ? `<a class="btn" href="${node.liveUrl}" target="_blank" rel="noopener noreferrer">${isAnchor ? 'Visit TGL Environmental ↗' : `Launch ${node.liveLabel} ↗`}</a>` : ''}
+            <a class="${node.liveUrl ? 'btn-ghost' : 'btn'}" href="${node.github}" target="_blank" rel="noopener noreferrer">${isAnchor ? 'View ORCID Record ↗' : 'Open GitHub Repository ↗'}</a>
+          </div>
+        `;
+
+        inspectorEl.querySelectorAll('[data-jump-node]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedNodeId = btn.dataset.jumpNode;
+            renderConstellation();
+            renderInspector();
+          });
+        });
+      }
+
+      document.querySelectorAll('.pathway-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePathway = btn.dataset.pathway;
+          document.querySelectorAll('.pathway-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          if (activePathway !== 'all') {
+            const firstInPath = ALL_NODES.find((n) => n.pathway.includes(activePathway));
+            if (firstInPath) selectedNodeId = firstInPath.id;
+            hintEl.textContent = ECOSYSTEM_REGISTRY.pathways[activePathway].name;
+          } else {
+            hintEl.textContent = 'Click any node to inspect or launch';
+          }
+          renderConstellation();
+          renderInspector();
+        });
+      });
+
+      renderConstellation();
+      renderInspector();
+
+      // ================================================================
+      // 4) COMPLETE 17-REPOSITORY ATLAS (FILTER + SEARCH + TOGGLES)
+      // ================================================================
+      const repoGrid = document.getElementById('repoGrid');
+      const repoCountText = document.getElementById('repoCountText');
+      const repoSearch = document.getElementById('repoSearch');
+      const filterLiveBtn = document.getElementById('filterLiveBtn');
+      const filterPinnedBtn = document.getElementById('filterPinnedBtn');
+
+      let atlasPillar = 'all';
+      let atlasQuery = '';
+      let atlasLiveOnly = false;
+      let atlasPinnedOnly = false;
+
+      function renderAtlas() {
+        const q = atlasQuery.trim().toLowerCase();
+        const matches = ECOSYSTEM_REGISTRY.repos.filter((repo) => {
+          if (atlasPillar !== 'all' && String(repo.pillar) !== atlasPillar) return false;
+          if (atlasLiveOnly && !repo.liveUrl) return false;
+          if (atlasPinnedOnly && !repo.pinned) return false;
+          if (q) {
+            const hay = `${repo.name} ${repo.role} ${repo.language} ${ECOSYSTEM_REGISTRY.pillars[repo.pillar].name}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        repoCountText.textContent = `Showing ${matches.length} of ${ECOSYSTEM_REGISTRY.repos.length} verified repositories`;
+
+        if (!matches.length) {
+          repoGrid.innerHTML = `<div class="repo-empty">No repositories match "${atlasQuery.replace(/</g, '&lt;')}" with the active filters. Reset a filter to view all 17 repositories.</div>`;
+          return;
+        }
+
+        repoGrid.innerHTML = matches.map((repo) => {
+          const pillar = ECOSYSTEM_REGISTRY.pillars[repo.pillar];
+          return `
+            <article class="repo-card${repo.liveUrl ? ' is-live-card' : ''}">
+              <div class="repo-card-top">
+                <div class="repo-meta-line">
+                  <span>${pillar.short}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>${repo.language}</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="${repo.liveUrl ? 'repo-meta-live' : ''}">${repo.status}</span>
+                  ${repo.pinned ? '<span aria-hidden="true">·</span><span>Pinned</span>' : ''}
+                </div>
+                <h3 class="repo-title">${repo.name}</h3>
+                <p class="repo-desc">${repo.role}</p>
+              </div>
+
+              <div class="repo-actions">
+                ${repo.liveUrl
+                  ? `<a class="repo-link-primary" href="${repo.liveUrl}" target="_blank" rel="noopener noreferrer">Launch ${repo.liveLabel} ↗</a>
+                     <a class="repo-link-secondary" href="${repo.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+                  : `<a class="repo-link-primary" href="${repo.github}" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
+                     <button class="repo-link-secondary" type="button" data-map-focus="${repo.id}" style="border:0;background:none;cursor:pointer;font-size:12.5px">Trace on Map →</button>`
+                }
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        repoGrid.querySelectorAll('[data-map-focus]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedNodeId = btn.dataset.mapFocus;
+            activePathway = 'all';
+            document.querySelectorAll('.pathway-btn').forEach((b) => {
+              const active = b.dataset.pathway === 'all';
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            renderConstellation();
+            renderInspector();
+            lenis.scrollTo('#constellation', { duration: 1.2 });
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          atlasPillar = tab.dataset.pillar;
+          document.querySelectorAll('.filter-tab').forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderAtlas();
+        });
+      });
+
+      repoSearch.addEventListener('input', (e) => {
+        atlasQuery = e.target.value;
+        renderAtlas();
+      });
+
+      filterLiveBtn.addEventListener('click', () => {
+        atlasLiveOnly = !atlasLiveOnly;
+        filterLiveBtn.classList.toggle('is-active', atlasLiveOnly);
+        filterLiveBtn.setAttribute('aria-pressed', atlasLiveOnly ? 'true' : 'false');
+        renderAtlas();
+      });
+
+      filterPinnedBtn.addEventListener('click', () => {
+        atlasPinnedOnly = !atlasPinnedOnly;
+        filterPinnedBtn.classList.toggle('is-active', atlasPinnedOnly);
+        filterPinnedBtn.setAttribute('aria-pressed', atlasPinnedOnly ? 'true' : 'false');
+        renderAtlas();
+      });
+
+      renderAtlas();
+
+      // ================================================================
+      // 5) 3-LAYER ARCHITECTURE ARTIFACT CONSOLE + COPY TO CLIPBOARD
+      // ================================================================
+      const ARTIFACTS = {
+        netlify: `# Layer 1 — Pretty Ecosystem Redirects (netlify.toml)
+[[redirects]]
+  from = "/kai"
+  to = "https://kaipy.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/studio"
+  to = "https://kaipystudio.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/dashboard"
+  to = "https://kaidash1.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/kindness"
+  to = "https://kindnesscity.netlify.app/"
+  status = 301
+
+[[redirects]]
+  from = "/github"
+  to = "https://github.com/avescheong?tab=repositories"
+  status = 302`,
+        switcher: `<!-- Layer 2 — Embed in any live Netlify app -->
+<script src="https://avescheong.github.io/hub-switcher.js" defer><\/script>
+
+/* hub-switcher.js fetches ecosystem-registry.json and mounts
+   a lightweight 1-click switcher bar connecting:
+   - Hero Kai Pythonia (kaipy.netlify.app)
+   - PYGameStudio (kaipystudio.netlify.app)
+   - Mission Dashboard (kaidash1.netlify.app)
+   - Kindness City (kindnesscity.netlify.app)
+   - All 17 GitHub Repositories (github.com/avescheong) */`,
+        registry: JSON.stringify({
+          owner: ECOSYSTEM_REGISTRY.owner,
+          auditDate: ECOSYSTEM_REGISTRY.auditDate,
+          totalRepositories: ECOSYSTEM_REGISTRY.repos.length,
+          liveApps: ECOSYSTEM_REGISTRY.repos.filter((r) => r.liveUrl).map((r) => ({
+            repo: r.name,
+            url: r.liveUrl
+          })),
+          governedBy: 'Agent_Continuity_Steward'
+        }, null, 2)
+      };
+
+      const artifactCode = document.getElementById('artifactCode');
+      const copyArtifactBtn = document.getElementById('copyArtifactBtn');
+      let currentArtifact = 'netlify';
+
+      function highlightCode(raw) {
+        const esc = raw
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        const tokenRe = /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|^\s*#[^\n]*)|("[^"\n]*")(\s*:)|("[^"\n]*")|\b(301|302|17)\b/gm;
+        return esc.replace(tokenRe, (m, com, key, colon, str, num) => {
+          if (com) return `<span class="tok-com">${com}</span>`;
+          if (key) return `<span class="tok-key">${key}</span>${colon}`;
+          if (str) return `<span class="tok-str">${str}</span>`;
+          if (num) return `<span class="tok-num">${num}</span>`;
+          return m;
+        });
+      }
+
+      function setArtifact(key) {
+        currentArtifact = key;
+        artifactCode.innerHTML = highlightCode(ARTIFACTS[key]);
+        document.querySelectorAll('[data-artifact]').forEach((el) => {
+          const active = el.dataset.artifact === key;
+          el.classList.toggle('is-active', active);
+          if (el.getAttribute('role') === 'tab') {
+            el.setAttribute('aria-selected', active ? 'true' : 'false');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-artifact]').forEach((el) => {
+        el.addEventListener('click', () => setArtifact(el.dataset.artifact));
+      });
+
+      copyArtifactBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(ARTIFACTS[currentArtifact]);
+          copyArtifactBtn.textContent = 'Copied!';
+        } catch (_) {
+          copyArtifactBtn.textContent = 'Selected';
+        }
+        setTimeout(() => {
+          copyArtifactBtn.textContent = 'Copy snippet';
+        }, 1600);
+      });
+
+      setArtifact('netlify');
+
+      // ================================================================
+      // 6) LIVE LAYER-2 CROSS-APP SWITCHER MODAL
+      // ================================================================
+      const switcherFab = document.getElementById('switcherFab');
+      const switcherModal = document.getElementById('switcherModal');
+      const switcherInput = document.getElementById('switcherInput');
+      const switcherClose = document.getElementById('switcherClose');
+      const switcherBody = document.getElementById('switcherBody');
+
+      function renderSwitcherList(query = '') {
+        const q = query.trim().toLowerCase();
+        const liveApps = ECOSYSTEM_REGISTRY.repos.filter((r) => r.liveUrl);
+        const anchors = [
+          { name: 'GitHub Profile (All 17 Repos)', sub: 'github.com/avescheong', url: 'https://github.com/avescheong?tab=repositories', dest: 'GitHub ↗' },
+          { name: 'TGL Environmental Sdn. Bhd.', sub: 'Environmental practice anchor', url: 'https://tglenvironment.com/', dest: 'Visit ↗' },
+          { name: 'ORCID 0000-0002-2785-7384', sub: 'Research & publication record', url: 'https://orcid.org/0000-0002-2785-7384', dest: 'ORCID ↗' },
+          { name: 'Google Drive Workspace', sub: 'GitHub_Landing_Page folder', url: ECOSYSTEM_REGISTRY.driveWorkspace, dest: 'Drive ↗' }
+        ];
+
+        const match = (str) => !q || str.toLowerCase().includes(q);
+        const fLive = liveApps.filter((r) => match(`${r.name} ${r.role} ${r.liveLabel}`));
+        const fOther = ECOSYSTEM_REGISTRY.repos.filter((r) => !r.liveUrl && match(`${r.name} ${r.role} ${r.language}`));
+        const fAnchors = anchors.filter((a) => match(`${a.name} ${a.sub}`));
+
+        let html = '';
+        if (fLive.length) {
+          html += `<div class="switcher-group-label">Live Netlify Deployments (${fLive.length})</div>`;
+          html += fLive.map((r) => `
+            <a class="switcher-row" href="${r.liveUrl}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="switcher-row-name">${r.name}</div>
+                <div class="switcher-row-sub">${r.role}</div>
+              </div>
+              <span class="switcher-row-dest">${r.liveLabel} ↗</span>
+            </a>
+          `).join('');
+        }
+        if (fAnchors.length) {
+          html += `<div class="switcher-group-label">Profile &amp; Real-World Anchors</div>`;
+          html += fAnchors.map((a) => `
+            <a class="switcher-row" href="${a.url}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="switcher-row-name">${a.name}</div>
+                <div class="switcher-row-sub">${a.sub}</div>
+              </div>
+              <span class="switcher-row-dest">${a.dest}</span>
+            </a>
+          `).join('');
+        }
+        if (fOther.length) {
+          html += `<div class="switcher-group-label">GitHub Repositories (${fOther.length})</div>`;
+          html += fOther.map((r) => `
+            <a class="switcher-row" href="${r.github}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="switcher-row-name">${r.name}</div>
+                <div class="switcher-row-sub">${r.language} · ${r.status}</div>
+              </div>
+              <span class="switcher-row-dest">GitHub ↗</span>
+            </a>
+          `).join('');
+        }
+        if (!html) {
+          html = `<div style="padding:24px;text-align:center;color:var(--ink-muted);font-size:13.5px">No matching apps or repositories found.</div>`;
+        }
+        switcherBody.innerHTML = html;
+      }
+
+      function openSwitcher() {
+        switcherModal.classList.add('is-open');
+        switcherInput.value = '';
+        renderSwitcherList('');
+        setTimeout(() => switcherInput.focus(), 20);
+      }
+
+      function closeSwitcher() {
+        switcherModal.classList.remove('is-open');
+      }
+
+      switcherFab.addEventListener('click', openSwitcher);
+      switcherClose.addEventListener('click', closeSwitcher);
+      switcherModal.addEventListener('click', (e) => {
+        if (e.target === switcherModal) closeSwitcher();
+      });
+      switcherInput.addEventListener('input', (e) => renderSwitcherList(e.target.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (switcherModal.classList.contains('is-open')) closeSwitcher();
+          else openSwitcher();
+        } else if (e.key === 'Escape' && switcherModal.classList.contains('is-open')) {
+          closeSwitcher();
+        }
+      });
+
+      // ================================================================
+      // 7) LENIS SMOOTH SCROLL + HERO VIDEO
+      // ================================================================
+      const lenis = new Lenis({
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const id = link.getAttribute('href');
+          if (id && id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            lenis.scrollTo(id, { duration: 1.4 });
+          }
+        });
+      });
+
+      // Hero scenery uses custom Penang watercolor asset + live ambient canvas atmosphere
+
+      // ================================================================
+      // 8) SCROLLTRIGGERS & TIMELINES
+      // ================================================================
+      function setupScroll() {
+        // Hero parallax
+        gsap.to('.hero-head', {
+          yPercent: -45,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+        });
+
+        document.querySelectorAll('.hero [data-par]').forEach((el) => {
+          const par = parseFloat(el.dataset.par || '0');
+          gsap.to(el, {
+            y: par * 2,
+            ease: 'none',
+            scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+          });
+        });
+
+        gsap.to('.hero-media', {
+          yPercent: 8,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+        });
+
+        gsap.utils.toArray('.reveal').forEach((el) => {
+          gsap.from(el, {
+            opacity: 0,
+            y: 16,
+            duration: 0.75,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+          });
+        });
+
+        document.querySelectorAll('#stats .split, #constellation .split, #loop .split, #atlas .split, #architecture .split, #cta .split').forEach((el) => {
+          gsap.from(el.querySelectorAll('.w'), {
+            opacity: 0,
+            y: 20,
+            filter: 'blur(8px)',
+            duration: 0.85,
+            stagger: 0.05,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 82%', once: true }
+          });
+        });
+
+        const counterEls = Array.from(document.querySelectorAll('.card b[data-to]'));
+        function setCounters(p) {
+          counterEls.forEach((b) => {
+            const to = parseFloat(b.dataset.to);
+            const dec = parseInt(b.dataset.dec, 10) || 0;
+            const suf = b.dataset.suf || '';
+            b.textContent = (to * p).toFixed(dec) + suf;
+          });
+        }
+
+        const mm = gsap.matchMedia();
+
+        // Stats desktop pin
+        mm.add('(min-width: 901px)', () => {
+          gsap.from('.card', {
+            y: 40,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '#stats', start: 'top 70%', once: true }
+          });
+
+          const proxy = { p: 0 };
+          const statsTl = gsap.timeline({
+            scrollTrigger: { trigger: '#stats', start: 'top top', end: '+=105%', pin: true, scrub: 0.75 }
+          });
+          statsTl.to(proxy, { p: 1, ease: 'none', duration: 0.82, onUpdate: () => setCounters(proxy.p) }, 0);
+          statsTl.fromTo('#tree', { yPercent: 34 }, { yPercent: -10, ease: 'none', duration: 0.92 }, 0);
+        });
+
+        // Stats mobile/tablet
+        mm.add('(max-width: 900px)', () => {
+          gsap.from('.card', {
+            y: 30,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '.cards', start: 'top 85%', once: true }
+          });
+
+          const proxy = { p: 0 };
+          gsap.to(proxy, {
+            p: 1,
+            duration: 1.8,
+            ease: 'power2.out',
+            onUpdate: () => setCounters(proxy.p),
+            scrollTrigger: { trigger: '.cards', start: 'top 80%', once: true }
+          });
+
+          gsap.fromTo('#tree', { yPercent: 40 }, {
+            yPercent: 0,
+            ease: 'none',
+            scrollTrigger: { trigger: '#stats', start: 'top bottom', end: 'bottom bottom', scrub: true }
+          });
+        });
+
+        // 4-panel Pathways hover accordion (desktop)
+        mm.add('(min-width: 761px)', () => {
+          const panels = Array.from(document.querySelectorAll('.panel'));
+          const activate = (target) => {
+            panels.forEach((p) => {
+              const active = p === target;
+              p.classList.toggle('is-active', active);
+              p.setAttribute('aria-expanded', active ? 'true' : 'false');
+            });
+          };
+
+          const cleanups = [];
+          panels.forEach((panel) => {
+            const onAct = () => activate(panel);
+            const onKey = (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activate(panel);
+              }
+            };
+            panel.addEventListener('mouseenter', onAct);
+            panel.addEventListener('focus', onAct);
+            panel.addEventListener('click', onAct);
+            panel.addEventListener('keydown', onKey);
+            cleanups.push(() => {
+              panel.removeEventListener('mouseenter', onAct);
+              panel.removeEventListener('focus', onAct);
+              panel.removeEventListener('click', onAct);
+              panel.removeEventListener('keydown', onKey);
+            });
+          });
+
+          gsap.from('.panel-in', {
+            y: 110,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '#loop', start: 'top 60%', once: true }
+          });
+
+          gsap.to('.loop-cloud', {
+            x: 60,
+            ease: 'none',
+            scrollTrigger: { trigger: '#loop', start: 'top bottom', end: 'bottom top', scrub: true }
+          });
+
+          return () => cleanups.forEach((fn) => fn());
+        });
+
+        // Mobile stacked pathways
+        mm.add('(max-width: 760px)', () => {
+          document.querySelectorAll('.panel').forEach((panel) => {
+            gsap.from(panel.querySelectorAll('.panel-in > *'), {
+              y: 36,
+              opacity: 0,
+              duration: 0.8,
+              stagger: 0.1,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: panel, start: 'top 86%', once: true }
+            });
+          });
+        });
+
+        // CTA
+        gsap.fromTo('#ctaImg', { yPercent: -12 }, {
+          yPercent: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: '#cta', start: 'top bottom', end: 'bottom bottom', scrub: true }
+        });
+
+        gsap.from('#ctaCard', {
+          y: 70,
+          scale: 0.94,
+          opacity: 0,
+          filter: 'blur(10px)',
+          duration: 1.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '#cta', start: 'top 62%', once: true }
+        });
+
+        // Footer logo timeline
+        const dots = document.querySelectorAll('.fdot');
+        const fTl = gsap.timeline({
+          scrollTrigger: { trigger: '#footer', start: 'top 92%', once: true }
+        });
+        fTl
+          .to(dots, { y: -8, duration: 0.25, stagger: 0.08, yoyo: true, repeat: 3, ease: 'sine.inOut' })
+          .to(dots, { attr: { cx: 27, cy: 50 }, duration: 0.45, ease: 'power3.inOut' })
+          .to([dots[1], dots[2]], { opacity: 0, duration: 0.1 })
+          .to('#fMark', { strokeDashoffset: 0, duration: 0.6, ease: 'power3.out' }, '-=0.05')
+          .to(dots[0], { attr: { r: 5.5 }, duration: 0.6, ease: 'back.out(3)' }, '<')
+          .to('#fRing', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, '-=0.3');
+
+        ScrollTrigger.refresh();
+      }
+
+      // ================================================================
+      // 9) ZOOM-OUT INTRO
+      // ================================================================
+      const heroWords = document.querySelectorAll('#heroTitle .w');
+      const finishIntro = () => {
+        document.body.classList.remove('intro');
+        gsap.set('#app', { clearProps: 'all' });
+        const backdrop = document.querySelector('.backdrop');
+        if (backdrop) backdrop.remove();
+        window.scrollTo(0, 0);
+        lenis.scrollTo(0, { immediate: true });
+        lenis.start();
+        resizeHeroCanvas();
+        startGlassFlicker();
+        setupScroll();
+      };
+
+      if (reduce) {
+        finishIntro();
+      } else {
+        lenis.stop();
+        gsap.set(heroWords, { opacity: 0, y: 24, filter: 'blur(10px)' });
+        gsap.set('.nav', { opacity: 0, y: -16 });
+        gsap.set('.hero-byline, .hero-actions', { opacity: 0, y: 14 });
+
+        const introTl = gsap.timeline({ delay: 0.2, onComplete: finishIntro });
+        introTl
+          .fromTo('#app', { scale: 0.9, borderRadius: 28 }, { scale: 1, borderRadius: 0, duration: 1.35, ease: 'expo.inOut' })
+          .to('.nav', { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }, '-=0.5')
+          .to('.hero-byline', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.55')
+          .to(heroWords, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.95, stagger: 0.06, ease: 'power3.out' }, '-=0.55')
+          .to('.hero-actions', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.45')
+          .from('.cloud-l', { x: -120, opacity: 0, duration: 1.5, ease: 'power3.out' }, 0.35)
+          .from('.cloud-r', { x: 120, opacity: 0, duration: 1.5, ease: 'power3.out' }, 0.35)
+          .from('#heroGlass .glass', { opacity: 0, scale: 0.6, duration: 0.6, stagger: { each: 0.045, from: 'random' }, ease: 'back.out(2)' }, '-=1');
+      }
+
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    })();
+  </script>
+</body>
+</html>
