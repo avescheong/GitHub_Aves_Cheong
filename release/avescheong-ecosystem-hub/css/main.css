@@ -3,10 +3,10 @@
    Drop new module stylesheets below `modules.css` to extend the hub cleanly.
    ========================================================================== */
 
-@import './tokens.css';
-@import './layout.css';
-@import './modules.css';
+@import './tokens.css?v=51c6ba1d';
+@import './layout.css?v=51c6ba1d';
+@import './modules.css?v=51c6ba1d';
 /* Future modules can be imported here, e.g.:
-   @import './modules/roadmap-timeline.css';
+   @import './modules/roadmap-timeline.css?v=51c6ba1d';
 */
-@import './responsive.css';
+@import './responsive.css?v=51c6ba1d';

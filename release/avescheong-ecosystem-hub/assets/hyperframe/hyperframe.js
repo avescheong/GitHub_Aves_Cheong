@@ -425,12 +425,17 @@
     mImg.src = MASK_SOURCE;
   }
 
+  let hasSized = false;
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, stageEl.clientWidth || window.innerWidth);
-    const h = Math.max(1, stageEl.clientHeight || window.innerHeight);
+    const rawW = stageEl.clientWidth;
+    const rawH = stageEl.clientHeight;
+    const w = Math.max(1, rawW > 0 ? rawW : window.innerWidth);
+    const h = Math.max(1, (rawH < 200 && window.innerHeight >= 400) ? window.innerHeight : (rawH || window.innerHeight));
     const cw = Math.round(w * dpr);
     const ch = Math.round(h * dpr);
+    if (hasSized && glCanvas.width === cw && glCanvas.height === ch) return;
+    hasSized = true;
     glCanvas.width = cw;
     glCanvas.height = ch;
     fxCanvas.width = cw;
@@ -847,11 +852,18 @@
   const onVisChange = () => { if (!document.hidden && state.inView) scheduleRender(); };
 
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('load', resize, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
   window.addEventListener('wheel', onUnlockManual, { passive: true });
   window.addEventListener('touchmove', onUnlockManual, { passive: true });
   document.addEventListener('visibilitychange', onVisChange);
+
+  let ro = null;
+  if (typeof ResizeObserver !== 'undefined') {
+    ro = new ResizeObserver(() => resize());
+    ro.observe(stageEl);
+  }
 
   let io = null;
   if (typeof IntersectionObserver !== 'undefined') {
@@ -878,8 +890,10 @@
     onStageChange: (cb) => { if (typeof cb === 'function') state.stageListeners.push(cb); },
     destroy: () => {
       if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
+      if (ro) ro.disconnect();
       if (io) io.disconnect();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('load', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('wheel', onUnlockManual);

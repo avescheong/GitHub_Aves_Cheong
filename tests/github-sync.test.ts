@@ -502,3 +502,31 @@ test('Stats anchor .band frosted backdrop stays visible across desktop and respo
   assert.match(layoutCss, /\.band\s*\{[^}]*backdrop-filter:\s*blur\(/s);
   assert.equal(/\.band\s*\{[^}]*display:\s*none/s.test(responsiveCss), false, '.band must stay visible on <=900px viewports');
 });
+
+test('Release HTML and JS modules stamp matching content-hash ?v= cache-busting and ResizeObserver', () => {
+  const root = process.cwd();
+  const stageDir = path.join(root, 'release', 'avescheong-ecosystem-hub');
+  const releaseHtml = fs.readFileSync(path.join(stageDir, 'index.html'), 'utf8');
+
+  const layoutMatch = releaseHtml.match(/href="\.\/css\/layout\.css\?v=([0-9a-f]{8})"/);
+  assert.ok(layoutMatch, 'release index.html must load layout.css with 8-char hex ?v= cache-buster');
+  const rev = layoutMatch[1];
+
+  for (const cssFile of ['tokens.css', 'layout.css', 'modules.css', 'responsive.css']) {
+    assert.equal(
+      releaseHtml.includes(`href="./css/${cssFile}?v=${rev}"`),
+      true,
+      `release index.html must load ./css/${cssFile}?v=${rev}`
+    );
+  }
+  assert.equal(releaseHtml.includes(`./assets/hyperframe/hyperframe.js?v=${rev}`), true);
+  assert.equal(releaseHtml.includes(`./js/app.js?v=${rev}`), true);
+
+  const stageAppJs = fs.readFileSync(path.join(stageDir, 'js', 'app.js'), 'utf8');
+  assert.equal(stageAppJs.includes(`./registry.js?v=${rev}`), true);
+  assert.equal(stageAppJs.includes(`./store.js?v=${rev}`), true);
+
+  const hyperframeJs = fs.readFileSync(path.join(root, 'public', 'assets', 'hyperframe', 'hyperframe.js'), 'utf8');
+  assert.equal(hyperframeJs.includes('new ResizeObserver'), true);
+  assert.equal(hyperframeJs.includes("window.addEventListener('load', resize"), true);
+});

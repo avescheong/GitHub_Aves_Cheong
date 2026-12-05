@@ -5,7 +5,7 @@
 // and automatically appends newly promoted live web apps from GitHub.
 // ============================================================================
 
-import { deriveDeploymentStatus, escapeHtml, sanitizeUrl } from '../github-sync.js';
+import { deriveDeploymentStatus, escapeHtml, sanitizeUrl } from '../github-sync.js?v=51c6ba1d';
 
 export const footerControlsModule = {
   id: 'footer-controls',

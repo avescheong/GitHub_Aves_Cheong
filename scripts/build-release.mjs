@@ -181,6 +181,63 @@ copyFileSafe(
 // Copy Tropical Rainforest Living Sanctuary Hyperframe v4.0 for Section 1 (#hero)
 copyDirSafe('public/assets/hyperframe', 'assets/hyperframe');
 
+// 3b. Compute deterministic 8-char content-hash revision over all CSS/JS assets
+//     and stamp `?v=<rev>` consistently so returning GitHub Pages visitors
+//     never pair fresh HTML with stale cached CSS or JS modules.
+function computeAssetRevision(stageDir) {
+  const hash = crypto.createHash('sha256');
+  const stageFiles = listAllFiles(stageDir).filter((f) => /\.(?:css|js)$/i.test(f.path));
+  for (const f of stageFiles) {
+    hash.update(`${f.path}:${f.sha256}\n`);
+  }
+  return hash.digest('hex').slice(0, 8);
+}
+
+function collectJsFiles(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...collectJsFiles(full));
+    else if (entry.isFile() && entry.name.endsWith('.js')) out.push(full);
+  }
+  return out.sort();
+}
+
+const assetRev = computeAssetRevision(STAGE_DIR);
+
+// Stamp index.html CSS, JS, and embedded shelf iframe URLs
+let stampedIndexHtml = fs.readFileSync(path.join(STAGE_DIR, 'index.html'), 'utf8');
+stampedIndexHtml = stampedIndexHtml
+  .replace(/href="(\.\/css\/[^"?]+\.css)"/g, `href="$1?v=${assetRev}"`)
+  .replace(/src="(\.\/assets\/hyperframe\/hyperframe\.js)"/g, `src="$1?v=${assetRev}"`)
+  .replace(/src="(\.\/js\/app\.js)"/g, `src="$1?v=${assetRev}"`)
+  .replace('src="./assets/shelf/index.html?embed=1"', `src="./assets/shelf/index.html?embed=1&v=${assetRev}"`);
+fs.writeFileSync(path.join(STAGE_DIR, 'index.html'), stampedIndexHtml, 'utf8');
+
+// Stamp css/main.css @import rules (backwards-compatible entry)
+const stageMainCssPath = path.join(STAGE_DIR, 'css', 'main.css');
+if (fs.existsSync(stageMainCssPath)) {
+  const mainCss = fs.readFileSync(stageMainCssPath, 'utf8').replace(
+    /(@import\s+['"]\.\/[^'"?]+\.css)(['"]\s*;)/g,
+    `$1?v=${assetRev}$2`
+  );
+  fs.writeFileSync(stageMainCssPath, mainCss, 'utf8');
+}
+
+// Stamp relative static ES module imports in js/**/*.js with the SAME assetRev
+// so singleton modules (store.js, registry.js, github-sync.js) share one instance
+for (const jsFile of collectJsFiles(path.join(STAGE_DIR, 'js'))) {
+  const src = fs.readFileSync(jsFile, 'utf8');
+  const stamped = src.replace(
+    /(from\s+['"])(\.\.?\/[^'"?]+\.js)(['"])/g,
+    `$1$2?v=${assetRev}$3`
+  );
+  if (stamped !== src) {
+    fs.writeFileSync(jsFile, stamped, 'utf8');
+  }
+}
+
 // 4. Verify zero root-relative broken asset URLs leaked into release index.html
 const indexHtml = fs.readFileSync(path.join(STAGE_DIR, 'index.html'), 'utf8');
 const badRootPaths = indexHtml.match(/(?:src|href)="\/(?:css|js|assets|src)\//g);
@@ -194,6 +251,7 @@ const totalBytes = files.reduce((sum, f) => sum + f.bytes, 0);
 const manifest = {
   package: PACKAGE_NAME,
   version: VERSION,
+  assetRev,
   builtAt: new Date().toISOString(),
   owner: BASELINE_REGISTRY.owner,
   contactEmail: CONTACT_EMAIL,

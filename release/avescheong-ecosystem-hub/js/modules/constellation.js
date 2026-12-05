@@ -4,7 +4,7 @@
 // 35, 50+) automatically expand pillar zones with zero node overlaps.
 // ============================================================================
 
-import { escapeHtml, sanitizeUrl, layoutConstellationNodes } from '../github-sync.js';
+import { escapeHtml, sanitizeUrl, layoutConstellationNodes } from '../github-sync.js?v=51c6ba1d';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
