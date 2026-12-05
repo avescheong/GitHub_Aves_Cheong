@@ -12,6 +12,7 @@ import {
   deriveDeploymentStatus,
   layoutConstellationNodes,
   buildCosmosPayload,
+  buildShelfPayload,
   summarizeLanguages
 } from '../public/js/github-sync.js';
 import { createEcosystemStore } from '../public/js/store.js';
@@ -347,4 +348,90 @@ test('release and 3D Cosmos artifacts have subpath-safe paths, hub-switcher.js, 
   assert.equal(cosmosHtml.includes('San_Jie_Guardians_Website'), true);
   assert.equal(cosmosHtml.includes('/17 Repos'), false);
   assert.equal(cosmosHtml.includes('All 17 Repos'), false);
+});
+
+test('buildShelfPayload maintains 100% repo parity, Kinoframe deduplication, and sanitized URLs', () => {
+  const { registry } = mergeGitHubRepos(BASELINE_REGISTRY, [
+    {
+      name: 'Image_Effects_Animator',
+      html_url: 'https://github.com/avescheong/Image_Effects_Animator',
+      language: 'TypeScript',
+      fork: false,
+      archived: false
+    },
+    {
+      name: 'AvEsLuTion_Documentary_VIdeo_Automation',
+      html_url: 'https://github.com/avescheong/AvEsLuTioN_Documentary_VIdeo_Automation',
+      homepage: '',
+      has_pages: true,
+      language: 'TypeScript',
+      fork: false,
+      archived: false
+    },
+    {
+      name: 'Unsafe_Test_Repo',
+      html_url: 'javascript:alert(1)',
+      homepage: 'javascript:alert(2)',
+      language: 'HTML',
+      fork: false,
+      archived: false
+    }
+  ]);
+
+  const shelf = buildShelfPayload(registry);
+  assert.equal(shelf.total, registry.repos.length);
+  assert.equal(shelf.repositories.length, registry.repos.length);
+
+  assert.equal(
+    shelf.repositories.some((r: { repo: string }) => r.repo === 'AvEsLuTioN_Kinoframe'),
+    true,
+    'Canonical Kinoframe must be present in Circular Glide Dial payload'
+  );
+  assert.equal(
+    shelf.repositories.some((r: { repo: string }) => r.repo === 'Image_Effects_Animator'),
+    false,
+    'Legacy alias Image_Effects_Animator must not duplicate in Circular Glide Dial payload'
+  );
+
+  const sanjieWeb = shelf.repositories.find((r: { repo: string }) => r.repo === 'San_Jie_Guardians_Website');
+  assert.ok(sanjieWeb);
+  assert.equal(sanjieWeb.liveUrl, 'https://sanjie26.netlify.app/');
+
+  const docAuto = shelf.repositories.find((r: { repo: string }) => r.repo === 'AvEsLuTion_Documentary_VIdeo_Automation');
+  assert.ok(docAuto);
+  assert.equal(docAuto.pillar, 'aveslution');
+  assert.equal(docAuto.archetype, 'media');
+  assert.equal(
+    docAuto.liveUrl,
+    'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/'
+  );
+
+  const unsafeRepo = shelf.repositories.find((r: { repo: string }) => r.repo === 'Unsafe_Test_Repo');
+  assert.ok(unsafeRepo);
+  assert.equal(unsafeRepo.liveUrl, null);
+});
+
+test('Circular Glide Dial shelf artifact is packaged cleanly without viewport locks or stale alias', () => {
+  const root = process.cwd();
+  const publicShelfPath = path.join(root, 'public', 'assets', 'shelf', 'index.html');
+  const releaseShelfPath = path.join(root, 'release', 'avescheong-ecosystem-hub', 'assets', 'shelf', 'index.html');
+  assert.equal(fs.existsSync(publicShelfPath), true);
+  assert.equal(fs.existsSync(releaseShelfPath), true);
+
+  const shelfHtml = fs.readFileSync(publicShelfPath, 'utf8');
+  assert.equal(shelfHtml.includes('window.ShelfDialApp'), true);
+  assert.equal(shelfHtml.includes('user-scalable=no'), false);
+  assert.equal(shelfHtml.includes("repo: 'Image_Effects_Animator'"), false);
+  assert.equal(shelfHtml.includes('sanjie26.netlify.app'), true);
+  assert.equal(/\.artifact\s*\{[^}]*will-change:\s*transform,\s*opacity/.test(shelfHtml), false, 'will-change: opacity on .artifact flattens preserve-3d in Chromium');
+  assert.equal(shelfHtml.includes('a-front-inner'), true);
+  assert.equal(shelfHtml.includes('a-core-back'), true);
+  assert.equal(shelfHtml.includes('a-back-inner'), true);
+
+  const releaseShelfHtml = fs.readFileSync(releaseShelfPath, 'utf8');
+  assert.equal(releaseShelfHtml.includes('a-core-back'), true);
+  assert.equal(/\.artifact\s*\{[^}]*will-change:\s*transform,\s*opacity/.test(releaseShelfHtml), false);
+
+  const releaseHtml = fs.readFileSync(path.join(root, 'release', 'avescheong-ecosystem-hub', 'index.html'), 'utf8');
+  assert.equal(releaseHtml.includes('./assets/shelf/index.html?embed=1'), true);
 });

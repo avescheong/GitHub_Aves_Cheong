@@ -25,6 +25,10 @@
     height: clamp(360px, 54vh, 460px);
   }
 
+  .atlas-dial-viewport {
+    height: clamp(580px, 72vh, 660px);
+  }
+
   .stage-warp-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -177,6 +181,11 @@
   .repo-grid.is-motion {
     height: 492px;
     border-radius: 20px;
+  }
+
+  .atlas-dial-viewport {
+    height: 580px;
+    border-radius: 18px;
   }
 
   .repo-grid.is-motion .repo-card {

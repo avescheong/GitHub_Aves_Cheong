@@ -173,6 +173,11 @@ copyFileSafe(
   'public/assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html',
   'assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html'
 );
+// Copy AvEsLuTion Circular Glide Dial UI for Section 5 (#atlas)
+copyFileSafe(
+  'public/assets/shelf/index.html',
+  'assets/shelf/index.html'
+);
 
 // 4. Verify zero root-relative broken asset URLs leaked into release index.html
 const indexHtml = fs.readFileSync(path.join(STAGE_DIR, 'index.html'), 'utf8');

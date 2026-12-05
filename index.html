@@ -296,39 +296,18 @@
         </div>
       </section>
 
-      <!-- 5. COMPLETE LIVE-SYNCED REPOSITORY ATLAS -->
+      <!-- 5. COMPLETE LIVE-SYNCED REPOSITORY ATLAS (CIRCULAR GLIDE DIAL) -->
       <section class="atlas" id="atlas">
         <div class="section-shell">
           <div class="section-head">
             <span class="kicker reveal">Live-Tracked GitHub Inventory</span>
-            <h2 class="h2 split">All <span data-bind="repo-count">18</span> public repositories,<br>indexed and ready.</h2>
-            <p class="section-sub reveal">Automatically tracks github.com/avescheong for new repos, descriptions, and live URLs. Filter by pillar, interact with each motion playground, or flip any card for its full dossier.</p>
+            <h2 class="h2 split">All <span data-bind="repo-count">18</span> public repositories,<br>indexed on the dial.</h2>
+            <p class="section-sub reveal">Automatically tracks github.com/avescheong for new repos, descriptions, and live URLs. Spin the AvEsLuTion Circular Glide Dial or switch to Helix, filter by pillar, and click any hardware artifact to spin, flip, and explode its 3D core.</p>
           </div>
 
-          <div class="atlas-controls">
-            <div class="filter-tabs" role="tablist" aria-label="Filter repositories by pillar">
-              <button class="filter-tab is-active" role="tab" aria-selected="true" data-pillar="all" type="button">All (18)</button>
-              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="1" type="button">Hero Kai (9)</button>
-              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="2" type="button">AvEsLution (4)</button>
-              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="3" type="button">AI Continuity (3)</button>
-              <button class="filter-tab" role="tab" aria-selected="false" data-pillar="4" type="button">Community (2)</button>
-            </div>
-
-            <div class="atlas-search-group">
-              <label class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input id="repoSearch" class="search-input" type="search" placeholder="Search 18 repos..." aria-label="Search repositories">
-              </label>
-              <button id="filterLiveBtn" class="toggle-btn" type="button" aria-pressed="false">Live Now</button>
-              <button id="filterPinnedBtn" class="toggle-btn" type="button" aria-pressed="false">Pinned</button>
-              <button id="filterNewBtn" class="toggle-btn toggle-btn-new is-hidden" type="button" aria-pressed="false">New (0)</button>
-              <button id="sortLatestBtn" class="toggle-btn" type="button" aria-pressed="false">Latest</button>
-            </div>
-          </div>
-
-          <div class="atlas-summary">
+          <div class="atlas-dial-bar">
             <div class="atlas-summary-left">
-              <span id="repoCountText">Showing 18 of 18 repositories</span>
+              <span id="repoCountText">18 repositories · Circular Glide Dial</span>
               <span id="githubSyncStatus" class="sync-status" aria-live="polite">Checking github.com/avescheong…</span>
               <button id="githubSyncBtn" class="sync-btn" type="button" aria-label="Sync repositories live from GitHub">
                 <span class="sync-btn-icon" aria-hidden="true">↻</span>
@@ -336,27 +315,30 @@
               </button>
             </div>
             <div class="atlas-summary-right">
-              <div class="atlas-mode-switch" role="group" aria-label="Repository display mode">
-                <button id="atlasModeMotion" class="atlas-mode-btn is-active" type="button" aria-pressed="true">Motion Stage</button>
-                <button id="atlasModeGrid" class="atlas-mode-btn" type="button" aria-pressed="false">Grid View</button>
-              </div>
-              <a href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer" style="color:var(--olive);font-weight:600">View full list on GitHub ↗</a>
+              <button id="atlasExpandBtn" class="stage-action-btn atlas-stage-btn" type="button" aria-label="Expand Circular Glide Dial to fullscreen">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                <span>Fullscreen</span>
+              </button>
+              <a class="stage-action-btn atlas-stage-btn" href="./assets/shelf/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Circular Glide Dial in new tab">
+                <span>New Tab ↗</span>
+              </a>
+              <a class="atlas-github-link" href="https://github.com/avescheong?tab=repositories" target="_blank" rel="noopener noreferrer">View full list on GitHub ↗</a>
             </div>
           </div>
 
-          <div class="repo-grid is-motion" id="repoGrid" data-testid="repo-grid" data-active-pillar="1" tabindex="0" aria-label="Interactive 3D repository showcase. Use left and right arrow keys or drag to browse.">
-            <!-- Populated dynamically by js/modules/atlas-stage.js -->
-          </div>
-
-          <div class="atlas-deck-nav" id="atlasDeckNav" aria-label="Motion stage playback controls">
-            <div class="deck-arrows">
-              <button id="deckPrevBtn" class="deck-arrow-btn" type="button" aria-label="Previous repository">←</button>
-              <button id="deckNextBtn" class="deck-arrow-btn" type="button" aria-label="Next repository">→</button>
+          <div class="atlas-dial-shell" id="atlasDialShell">
+            <div class="atlas-dial-viewport" id="atlasDialViewport" data-testid="atlas-dial-viewport">
+              <iframe
+                id="atlasDialIframe"
+                class="atlas-dial-iframe"
+                src="./assets/shelf/index.html?embed=1"
+                title="AvEsLuTion Circular Glide Dial — Interactive 3D Repository Showcase"
+                loading="lazy"
+              ></iframe>
             </div>
-            <div class="deck-scrubber" id="deckScrubber" role="tablist" aria-label="Jump to repository"></div>
-            <div class="deck-right">
-              <span class="deck-counter" id="deckCounter">01 / 18</span>
-              <button id="deckPlayBtn" class="deck-play-btn" type="button" aria-pressed="true">Pause Motion</button>
+            <div class="atlas-dial-caption">
+              <span>Drag horizontally, use &larr; &rarr; keys, or click any hardware artifact to spin, flip, and explode its 3D core</span>
+              <span class="atlas-dial-badge" id="atlasDialBadge">4 Pillars · Live Store Sync</span>
             </div>
           </div>
         </div>
@@ -631,6 +613,23 @@
         </div>
       </div>
       <div id="cosmosModalStage" class="cosmos-modal-stage"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen AvEsLuTion Circular Glide Dial Theater Modal -->
+  <div id="shelfModal" class="cosmos-modal shelf-modal" role="dialog" aria-modal="true" aria-label="AvEsLuTion Circular Glide Dial fullscreen view">
+    <div class="cosmos-modal-dialog">
+      <div class="cosmos-modal-head">
+        <div class="cosmos-modal-title">
+          <span class="stage-mode-dot" aria-hidden="true"></span>
+          <span>avescheong · AvEsLuTion Circular Glide Dial</span>
+        </div>
+        <div class="cosmos-modal-actions">
+          <a class="stage-action-btn" href="./assets/shelf/index.html" target="_blank" rel="noopener noreferrer">Open Standalone ↗</a>
+          <button id="shelfModalClose" class="cosmos-modal-close" type="button">Esc · Close</button>
+        </div>
+      </div>
+      <div id="shelfModalStage" class="cosmos-modal-stage"></div>
     </div>
   </div>
 

@@ -1,0 +1,56 @@
+name: Sync GitHub Repositories to ShelfOS SSOT
+
+on:
+  schedule:
+    # Runs every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/curated-overrides.json'
+      - 'scripts/sync_github_repos.py'
+      - '.github/workflows/sync-repos.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-repos-ssot
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run deterministic GitHub repo sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: avescheong
+        run: |
+          python3 scripts/sync_github_repos.py \
+            --user "$GITHUB_USER" \
+            --curated data/curated-overrides.json \
+            --output data/repos-live.json \
+            --fetch-shelf-json
+
+      - name: Commit and push only if data/repos-live.json changed
+        run: |
+          if git diff --quiet data/repos-live.json; then
+            echo "No repository changes detected — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/repos-live.json
+          git commit -m "chore(sync): auto-update data/repos-live.json"
+          git push

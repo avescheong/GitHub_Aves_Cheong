@@ -428,6 +428,450 @@ export function buildCosmosPayload(registry) {
   };
 }
 
+const SHELF_PILLARS = [
+  { id: 'hero-kai', name: 'Hero Kai', color: '#10b981' },
+  { id: 'aveslution', name: 'AvEsLution', color: '#f59e0b' },
+  { id: 'ai-os', name: 'AI OS', color: '#8b5cf6' },
+  { id: 'community', name: 'Community', color: '#0ea5e9' }
+];
+
+const SHELF_PILLAR_META = {
+  1: { id: 'hero-kai', name: 'Hero Kai', prefix: 'HK', defaultColor: '#10b981' },
+  2: { id: 'aveslution', name: 'AvEsLution', prefix: 'AV', defaultColor: '#f59e0b' },
+  3: { id: 'ai-os', name: 'AI OS', prefix: 'AI', defaultColor: '#8b5cf6' },
+  4: { id: 'community', name: 'Community', prefix: 'CM', defaultColor: '#0ea5e9' }
+};
+
+const SHELF_CURATED_META = {
+  herokaipythoniaadventures: {
+    serial: 'HK-01',
+    motif: 'storybook',
+    badge: 'EN · 繁中',
+    title: 'Pythonia Adventures',
+    archetype: 'book',
+    color: '#0f766e',
+    highlights: [
+      'Zero-anxiety narrative entry point for first-time coders',
+      'Paired bilingual EN / ZH_TW comics & interactive labs',
+      'Published live on Netlify for classroom and home learning'
+    ],
+    neighbors: ['Hero_Kai_Mini_Project_PYGameStudio', 'Hero_Kai_Mini_Project_Dashboard']
+  },
+  herokaiminiprojectpygamestudio: {
+    serial: 'HK-02',
+    motif: 'gamepad',
+    badge: 'IDE',
+    title: 'PYGameStudio',
+    archetype: 'game',
+    color: '#10b981',
+    highlights: [
+      'Instant visual feedback from real Python-style logic blocks',
+      'Built-in character sprites, tile maps, and mission templates',
+      'Zero-install browser runtime deployed on Netlify'
+    ],
+    neighbors: ['Hero-Kai-Pythonia-Adventures', 'Hero_Kai_Capybara_GO']
+  },
+  herokaiminiprojectdashboard: {
+    serial: 'HK-03',
+    motif: 'missions',
+    badge: 'HUB',
+    title: 'Mission Dashboard',
+    archetype: 'app',
+    color: '#059669',
+    highlights: [
+      'Unified launcher connecting all Hero Kai coding mini-labs',
+      'Tracks student mission completion and facilitator progress',
+      'Optimized for workshop tablets and desktop browsers'
+    ],
+    neighbors: ['Hero-Kai-Pythonia-Adventures', 'Advance-Py-Ice-Cream-Machine']
+  },
+  herokaicapybarago: {
+    serial: 'HK-04',
+    motif: 'sprite4x4',
+    badge: '16 FPS',
+    title: 'Capybara GO',
+    archetype: 'game',
+    color: '#065f46',
+    highlights: [
+      '16-FPS ACVE-verified sprite pipeline and companion creator',
+      'Portable modular HTML5 Canvas engine with offline support',
+      'Locked creative guardrails for gentle youth storytelling'
+    ],
+    neighbors: ['Hero_Kai_Mini_Project_PYGameStudio']
+  },
+  sanjieguardianscoreassetswithcomics: {
+    serial: 'HK-05',
+    motif: 'guardians',
+    badge: '17+18 CAST',
+    title: 'San Jie Comics',
+    archetype: 'book',
+    color: '#14b8a6',
+    highlights: [
+      '17 locked student turnarounds + 18 stage-locked evolving pets',
+      'Bilingual EN / ZH_TW Webtoon & <=6.35 MB mobile PDFs',
+      'Powers Gift Hub, Guardian-Dex, and Flip Gallery'
+    ],
+    neighbors: ['San_Jie_Guardians_Website', 'Hero-Kai-Pythonia-Adventures']
+  },
+  advancepyicecreammachine: {
+    serial: 'HK-06',
+    motif: 'forloop',
+    badge: 'FOR LOOP',
+    title: 'Ice Cream Lab',
+    archetype: 'game',
+    color: '#047857',
+    highlights: [
+      'Turns abstract Python for-loops into tangible visual orders',
+      'Instant step-by-step execution trace for young learners',
+      'Plug-in lab linked from Hero Kai Mission Dashboard'
+    ],
+    neighbors: ['Hero_Kai_Mini_Project_Dashboard']
+  },
+  advancepytrafficlight: {
+    serial: 'HK-07',
+    motif: 'traffic',
+    badge: 'IF / ELIF',
+    title: 'Traffic Light Lab',
+    archetype: 'game',
+    color: '#0d9488',
+    highlights: [
+      'Visualizes Python conditional branching in real time',
+      'Prepares students for native Python Google Colab notebooks',
+      'Zero-setup HTML/JS classroom interactive module'
+    ],
+    neighbors: ['Python-Google-Colab---Hero-Kai']
+  },
+  pythongooglecolabherokai: {
+    serial: 'HK-08',
+    motif: 'colab',
+    badge: 'NOTEBOOK',
+    title: 'Colab Track',
+    archetype: 'book',
+    color: '#0f766e',
+    highlights: [
+      'Guided cloud notebooks requiring zero local Python installation',
+      'Directly extends Hero Kai story chapters into real code cells',
+      'Classroom-ready exercises with self-checking prompts'
+    ],
+    neighbors: ['Hero-Kai-Pythonia-Adventures']
+  },
+  sanjieguardianswebsite: {
+    serial: 'HK-09',
+    motif: 'guardians',
+    badge: 'LIVE CLASS',
+    title: 'San Jie Guardians',
+    archetype: 'app',
+    color: '#0d9488',
+    highlights: [
+      'Live web showcase unifying 17 student guardians & evolving pets',
+      'Links lessons directly with San Jie Comics at sanjie26.netlify.app',
+      'Zero-drift classroom portal with interactive gallery states'
+    ],
+    neighbors: ['San_Jie_Guardians_Core_Assets_With_Comics', 'Hero-Kai-Pythonia-Adventures']
+  },
+  aveslutionvoice: {
+    serial: 'AV-01',
+    stage: 1,
+    motif: 'waveform',
+    badge: 'TTS AUDIO',
+    title: 'AvEsLution Voice',
+    archetype: 'media',
+    color: '#d97706',
+    highlights: [
+      'Clean narration export tuned for video and storybook timelines',
+      'First stage of the AvEsLution TypeScript media suite',
+      'Pairs directly with Swift Cut Pro and Motion Studio'
+    ],
+    neighbors: ['Swift_Cut_Pro']
+  },
+  aveslutionkinoframe: {
+    serial: 'AV-02',
+    stage: 2,
+    motif: 'prism',
+    badge: 'FX ENGINE',
+    title: 'Kinoframe FX',
+    archetype: 'media',
+    color: '#f59e0b',
+    highlights: [
+      'Adds kinetic lighting, particles, and motion FX to static art',
+      'Exports browser-ready assets for Hyperframe and video cuts',
+      'Built in 100% TypeScript with beginner-simple presets'
+    ],
+    neighbors: ['AvESLuTion_Hyperframe', 'Swift_Cut_Pro']
+  },
+  imageeffectsanimator: {
+    serial: 'AV-02',
+    stage: 2,
+    motif: 'prism',
+    badge: 'FX ENGINE',
+    title: 'Kinoframe FX',
+    archetype: 'media',
+    color: '#f59e0b',
+    highlights: [
+      'Adds kinetic lighting, particles, and motion FX to static art',
+      'Exports browser-ready assets for Hyperframe and video cuts',
+      'Built in 100% TypeScript with beginner-simple presets'
+    ],
+    neighbors: ['AvESLuTion_Hyperframe', 'Swift_Cut_Pro']
+  },
+  aveslutionhyperframe: {
+    serial: 'AV-03',
+    stage: 3,
+    motif: 'keyframes',
+    badge: 'KF1–KF4',
+    title: 'Hyperframe',
+    archetype: 'media',
+    color: '#ea580c',
+    highlights: [
+      'Zero-drift 4-keyframe and 358-frame scroll-scrubbed stages',
+      'Generates portable split-asset WebP + Netlify bundles',
+      'Feeds interactive hero sections across the AvEsLution ecosystem'
+    ],
+    neighbors: ['AvEsLution_Motion_Studio', 'AvEsLuTioN_Kinoframe']
+  },
+  swiftcutpro: {
+    serial: 'AV-04',
+    stage: 4,
+    motif: 'timeline',
+    badge: 'CUT NLE',
+    title: 'Swift Cut Pro',
+    archetype: 'media',
+    color: '#b45309',
+    highlights: [
+      'Fast trim, stitch, and timeline assembly without heavy NLE bloat',
+      'Connects Voice, Kinoframe, and Hyperframe outputs cleanly',
+      'Designed for rapid creator publishing workflows'
+    ],
+    neighbors: ['AvEsLuTion_Motion_Studio', 'AvESLuTion_Hyperframe']
+  },
+  aveslutionmotionstudio: {
+    serial: 'AV-05',
+    stage: 5,
+    motif: 'motion-reel',
+    badge: '128 BPM',
+    title: 'Motion Studio',
+    archetype: 'media',
+    color: '#f59e0b',
+    highlights: [
+      '15 modular commercial motion templates synced to 128 BPM',
+      '4 live 3D hardware stages with Batch 5x3 export (16:9, 9:16, 1:1)',
+      '100% offline-first browser studio hosted on GitHub Pages'
+    ],
+    neighbors: ['AvESLuTion_Hyperframe', 'Swift_Cut_Pro']
+  },
+  sessioncontinuitysteward: {
+    serial: 'AI-01',
+    motif: 'chain',
+    badge: '7-FIELD',
+    title: 'Session Steward',
+    archetype: 'tool',
+    color: '#6d28d9',
+    highlights: [
+      'Eliminates context drift across multi-session AI workflows',
+      'Deterministic 13-section handoff contract & 60-point health audit',
+      '100% local, human-governed custody with zero vendor lock-in'
+    ],
+    neighbors: ['Agent_Continuity_Steward', 'Research-Intelligence-Engine']
+  },
+  agentcontinuitysteward: {
+    serial: 'AI-02',
+    motif: 'mesh',
+    badge: 'MULTI-AGENT',
+    title: 'Agent Steward',
+    archetype: 'tool',
+    color: '#8b5cf6',
+    highlights: [
+      'Automates handover updates across federated Drive & GitHub spokes',
+      'Enforces blast-radius checks before multi-file refactors',
+      'Designed for zero-drift multi-agent studio orchestration'
+    ],
+    neighbors: ['Session_Continuity_Steward', 'Research-Intelligence-Engine']
+  },
+  researchintelligenceengine: {
+    serial: 'AI-03',
+    motif: 'graph',
+    badge: 'KNOWLEDGE',
+    title: 'RIE Knowledge OS',
+    archetype: 'tool',
+    color: '#4c1d95',
+    highlights: [
+      'Synthesizes multi-speaker discourse, papers, and technical specs',
+      'Strict privacy-first local graph storage with provenance checks',
+      'Supports environmental engineering and equity research workflows'
+    ],
+    neighbors: ['Agent_Continuity_Steward', 'Session_Continuity_Steward']
+  },
+  kindnesscitywebsite: {
+    serial: 'CM-01',
+    motif: 'lotus',
+    badge: 'TZU CHI',
+    title: 'Kindness City',
+    archetype: 'app',
+    color: '#0284c7',
+    highlights: [
+      'Built for Penang youth outreach and Tzu Chi community events',
+      'Interactive storytelling sections with mobile-safe performance',
+      'Anchored to TGL Environmental stewardship practice'
+    ],
+    neighbors: ['Spin_Wheel']
+  },
+  spinwheel: {
+    serial: 'CM-02',
+    motif: 'wheel',
+    badge: 'WORKSHOP',
+    title: 'Spin Wheel',
+    archetype: 'app',
+    color: '#38bdf8',
+    highlights: [
+      'Clean projector-friendly physics wheel for live classrooms',
+      'Customizable student rosters and coding challenge prompts',
+      'Zero-lag TypeScript build for workshop facilitators'
+    ],
+    neighbors: ['Kindness_City_Website']
+  },
+  githubavescheong: {
+    serial: 'CM-03',
+    motif: 'missions',
+    badge: 'HUB OS',
+    title: 'Ecosystem Hub',
+    archetype: 'app',
+    color: '#0d7c66',
+    highlights: [
+      'Master front-door Ecosystem Hub unifying all repositories',
+      'Single-source-of-truth store powering 2D Atlas & 3D Cosmos',
+      'Published live on GitHub Pages with automated release bundles'
+    ],
+    neighbors: ['Agent_Continuity_Steward', 'Hero-Kai-Pythonia-Adventures']
+  }
+};
+
+function formatShelfTitle(repoName) {
+  const raw = String(repoName || 'Untitled')
+    .replace(/^AvEsLuTioN[_-]/i, '')
+    .replace(/^Hero[_-]Kai[_-]/i, '')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const base = raw || String(repoName || 'Untitled').replace(/[_-]+/g, ' ').trim();
+  return base.length > 26 ? `${base.slice(0, 24).trim()}…` : base;
+}
+
+function inferShelfArchetype(repo, pillarId) {
+  const hay = `${repo.name || ''} ${repo.role || ''} ${(repo.topics || []).join(' ')}`.toLowerCase();
+  if (pillarId === 'aveslution' || /(video|voice|audio|hyperframe|kinoframe|motion|chibi|documentary|rea[_-]?video|cut)/.test(hay)) {
+    return 'media';
+  }
+  if (pillarId === 'ai-os' || /(steward|continuity|engine|cli|mcp|agent|memory|graph)/.test(hay)) {
+    return 'tool';
+  }
+  if (/(game|arcade|rpg|capybara|loop|traffic|ice[_-]?cream|quest|robotics)/.test(hay)) {
+    return 'game';
+  }
+  if (/(comic|story|book|colab|notebook|guide|manga)/.test(hay)) {
+    return 'book';
+  }
+  return 'app';
+}
+
+function inferShelfMotif(repo, archetype) {
+  const hay = `${repo.name || ''} ${repo.role || ''}`.toLowerCase();
+  if (archetype === 'media') {
+    if (/(video|timeline|cut|documentary|rea)/.test(hay)) return 'timeline';
+    if (/(fx|prism|kino|chibi|studio)/.test(hay)) return 'prism';
+    if (/(voice|audio)/.test(hay)) return 'waveform';
+    if (/(keyframe|hyperframe|storyboard)/.test(hay)) return 'keyframes';
+    return 'motion-reel';
+  }
+  if (archetype === 'tool') {
+    if (/(graph|research)/.test(hay)) return 'graph';
+    if (/(mesh|agent)/.test(hay)) return 'mesh';
+    return 'chain';
+  }
+  if (archetype === 'game') return 'gamepad';
+  if (archetype === 'book') return /(colab|notebook)/.test(hay) ? 'colab' : 'storybook';
+  return 'missions';
+}
+
+/**
+ * Pure mapper converting the Hub's authoritative registry into the payload
+ * consumed by the embedded AvEsLuTion Circular Glide Dial (`ShelfDialApp`).
+ */
+export function buildShelfPayload(registry) {
+  const repos = Array.isArray(registry?.repos) ? registry.repos : [];
+  const nameById = new Map(repos.map((r) => [r.id, r.name]));
+  const existingNames = new Set(repos.map((r) => r.name));
+  const serialCounter = { 1: 10, 2: 6, 3: 4, 4: 4 };
+
+  const shelfRepos = repos.map((repo) => {
+    const pNum = SHELF_PILLAR_META[repo.pillar] ? repo.pillar : 4;
+    const pMeta = SHELF_PILLAR_META[pNum];
+    const key = normalizeRepoKey(repo.name);
+    const curated = SHELF_CURATED_META[key] || null;
+    const liveUrl = sanitizeUrl(repo.liveUrl) || null;
+    const githubUrl = sanitizeUrl(repo.github);
+
+    const archetype = curated?.archetype || inferShelfArchetype(repo, pMeta.id);
+    const motif = curated?.motif || inferShelfMotif(repo, archetype);
+    const serial = curated?.serial || `${pMeta.prefix}-${String(serialCounter[pNum]++).padStart(2, '0')}`;
+    const title = curated?.title || formatShelfTitle(repo.name);
+    const badge = curated?.badge || (
+      repo.isSimulatedFuture
+        ? 'PREVIEW'
+        : repo.isNewFromGitHub
+          ? 'NEW SYNC'
+          : (liveUrl ? 'LIVE' : String(repo.language || 'REPO').slice(0, 11).toUpperCase())
+    );
+
+    const linkedNames = (repo.linksTo || [])
+      .map((targetId) => nameById.get(targetId))
+      .filter(Boolean);
+    const curatedNeighbors = (curated?.neighbors || []).filter((n) => existingNames.has(n));
+    const neighbors = Array.from(new Set([...linkedNames, ...curatedNeighbors])).slice(0, 4);
+
+    const highlights = curated?.highlights || [
+      liveUrl ? `Published live at ${extractHostLabel(liveUrl)}` : `Active ${repo.language || 'code'} repository in ${pMeta.name}`,
+      repo.topics?.length ? `Topics: ${repo.topics.slice(0, 4).join(', ')}` : `Auto-classified into ${pMeta.name}`,
+      repo.pushedAt ? `Last updated on GitHub (${repo.pushedAt})` : 'Synced with Hub single-source-of-truth store'
+    ];
+
+    const status = repo.status === 'Live' && liveUrl
+      ? 'Live Web App'
+      : (repo.status || (liveUrl ? 'Live Web App' : 'GitHub Repo'));
+
+    return {
+      repo: repo.name,
+      hubId: repo.id,
+      serial,
+      stage: curated?.stage || null,
+      motif,
+      badge,
+      title,
+      pillar: pMeta.id,
+      pillarName: pMeta.name,
+      archetype,
+      language: repo.language || 'Code',
+      color: curated?.color || pMeta.defaultColor,
+      status,
+      role: repo.role || `Public repository ${repo.name} on GitHub.`,
+      highlights,
+      githubUrl,
+      liveUrl,
+      neighbors,
+      pinned: Boolean(repo.pinned),
+      isNewFromGitHub: Boolean(repo.isNewFromGitHub),
+      isSimulatedFuture: Boolean(repo.isSimulatedFuture)
+    };
+  });
+
+  return {
+    total: shelfRepos.length,
+    liveCount: shelfRepos.filter((r) => Boolean(r.liveUrl)).length,
+    syncedAt: registry?.syncedAt || null,
+    pillars: SHELF_PILLARS,
+    repositories: shelfRepos
+  };
+}
+
 /**
  * Non-destructively merges live GitHub API repositories with the curated
  * baseline registry:
@@ -479,7 +923,10 @@ export function mergeGitHubRepos(baselineRegistry, ghRepos, options = {}) {
     updatedCount += 1;
     const ghHomepage = resolveCanonicalLiveUrl(ghMatch.homepage, baseRepo);
     const ghHtmlUrl = sanitizeUrl(ghMatch.html_url) || baseRepo.github;
-    const liveUrl = ghHomepage || baseRepo.liveUrl || '';
+    const pagesUrl = (!ghHomepage && !baseRepo.liveUrl && ghMatch.has_pages)
+      ? sanitizeUrl(`https://${username}.github.io/${encodeURIComponent(ghMatch.name)}/`)
+      : '';
+    const liveUrl = ghHomepage || baseRepo.liveUrl || pagesUrl || '';
     const wasLive = Boolean(baseRepo.liveUrl);
     if (liveUrl && !wasLive) {
       promotedLiveCount += 1;
@@ -525,7 +972,11 @@ export function mergeGitHubRepos(baselineRegistry, ghRepos, options = {}) {
     if (usedIds.has(id)) id = `${id}-gh`;
     usedIds.add(id);
 
-    const ghHomepage = resolveCanonicalLiveUrl(ghRepo.homepage);
+    const rawHomepage = resolveCanonicalLiveUrl(ghRepo.homepage);
+    const pagesUrl = (!rawHomepage && ghRepo.has_pages)
+      ? sanitizeUrl(`https://${username}.github.io/${encodeURIComponent(ghRepo.name)}/`)
+      : '';
+    const ghHomepage = rawHomepage || pagesUrl;
     const ghHtmlUrl = sanitizeUrl(ghRepo.html_url) || `https://github.com/${username}/${encodeURIComponent(ghRepo.name)}`;
     const liveLabel = ghHomepage ? extractHostLabel(ghHomepage) : (ghRepo.language === 'Python' ? 'Local / CLI' : 'Next deploy');
     const status = ghHomepage

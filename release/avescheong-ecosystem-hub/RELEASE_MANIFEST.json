@@ -1,7 +1,7 @@
 {
   "package": "avescheong-ecosystem-hub",
   "version": "1.0.1",
-  "builtAt": "2026-11-30T23:56:29.475Z",
+  "builtAt": "2026-12-05T10:04:10.472Z",
   "owner": "Cheong Hon Loong (avescheong)",
   "contactEmail": "avescheong@gmail.com",
   "githubProfile": "https://github.com/avescheong",
@@ -10,8 +10,8 @@
     "GitHub Releases (ZIP archive)",
     "Netlify (with netlify.toml pretty redirects)"
   ],
-  "fileCount": 32,
-  "totalUnpackedBytes": 3942030,
+  "fileCount": 33,
+  "totalUnpackedBytes": 4023993,
   "files": [
     {
       "path": ".github/workflows/deploy-pages.yml",
@@ -34,6 +34,11 @@
       "sha256": "041da5d9c416ddb344a03270e5f849c3f19e5ad5549adfb760210a4d37c84c66"
     },
     {
+      "path": "assets/shelf/index.html",
+      "bytes": 111098,
+      "sha256": "14c7e3f30fc1fd1e583c5cea074f651c921ea14a5698bf7e25c0789481f34adc"
+    },
+    {
       "path": "CHANGELOG.md",
       "bytes": 3546,
       "sha256": "e04eb5583f893ce1b3a46efe0fe106d7353c28fe95278b8b4b38bc64c347fad0"
@@ -50,13 +55,13 @@
     },
     {
       "path": "css/modules.css",
-      "bytes": 67865,
-      "sha256": "a70721b53a1dea880f01fb930f092200434fb656baa83407116a5b6ade696fd4"
+      "bytes": 69931,
+      "sha256": "5cbed2a579172bf31a0a95c0bfa5ed5dd25ba077769e7c61d040c5973833d480"
     },
     {
       "path": "css/responsive.css",
-      "bytes": 5273,
-      "sha256": "dd1121bf0dfc62d4ee83aa3046a373f2b42cefb1f1a25c2201e3ed97c887af03"
+      "bytes": 5425,
+      "sha256": "57becd8c433d9e5365e44825d22e9294cb8056795693c3810536988b1087d049"
     },
     {
       "path": "css/tokens.css",
@@ -75,8 +80,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 43455,
-      "sha256": "cc3bf11371a78c6b6d727a6f3904816ad98875246bc97c77e4687cbac30a170c"
+      "bytes": 42721,
+      "sha256": "896b362f21f169568ce1209e247aaf7751a4a7f968776ab8213a5dd9bb3e7169"
     },
     {
       "path": "js/app.js",
@@ -85,8 +90,8 @@
     },
     {
       "path": "js/github-sync.js",
-      "bytes": 24169,
-      "sha256": "899f421d9dca34c4430ad652adf5ef5632bdfa1ac55e375f21be36d1baa42477"
+      "bytes": 40313,
+      "sha256": "def3748fa21be86ffc1b358b72be35c7179389e0fdd0653d3197371d691fad96"
     },
     {
       "path": "js/modules/architecture.js",
@@ -95,8 +100,8 @@
     },
     {
       "path": "js/modules/atlas-stage.js",
-      "bytes": 52988,
-      "sha256": "a3943adba15e1f2a1df7b7f50b91cf1e8358578d8c413f44ccdfe92f3e181f57"
+      "bytes": 6225,
+      "sha256": "4db9a45b487a6373dbc7bc14ad1b078e3a15e341d8a060386fddc08f2a43275b"
     },
     {
       "path": "js/modules/constellation.js",
