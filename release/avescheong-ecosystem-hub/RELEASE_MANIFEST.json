@@ -1,7 +1,7 @@
 {
   "package": "avescheong-ecosystem-hub",
   "version": "1.0.1",
-  "builtAt": "2026-12-05T10:04:10.472Z",
+  "builtAt": "2026-12-05T11:03:31.511Z",
   "owner": "Cheong Hon Loong (avescheong)",
   "contactEmail": "avescheong@gmail.com",
   "githubProfile": "https://github.com/avescheong",
@@ -11,12 +11,12 @@
     "Netlify (with netlify.toml pretty redirects)"
   ],
   "fileCount": 33,
-  "totalUnpackedBytes": 4023993,
+  "totalUnpackedBytes": 4028987,
   "files": [
     {
       "path": ".github/workflows/deploy-pages.yml",
-      "bytes": 1887,
-      "sha256": "784ef63f7e4b15d250e89b55d16f5d4a236796559b591ebefcff0c7a0fa0dc05"
+      "bytes": 1817,
+      "sha256": "07afe281189a04733ea52a2b84f22f79d4dc1829a044f5e721e06f0659f04c90"
     },
     {
       "path": ".nojekyll",
@@ -25,78 +25,78 @@
     },
     {
       "path": "assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html",
-      "bytes": 139408,
-      "sha256": "12bd3e96a5cbe1a59c82f31cc07cad44670f260de6973354b021a20253926edc"
+      "bytes": 136477,
+      "sha256": "788b287c89d1005a1ad2483256ca4fa34365283897994ff77dc5e3a106059bd1"
     },
     {
       "path": "assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg",
-      "bytes": 412,
-      "sha256": "041da5d9c416ddb344a03270e5f849c3f19e5ad5549adfb760210a4d37c84c66"
+      "bytes": 408,
+      "sha256": "dd8bafccb69ba8b95650d1f2a7dc53edab0a7a652c2cce9124deec2c19b4ffdf"
     },
     {
       "path": "assets/shelf/index.html",
-      "bytes": 111098,
-      "sha256": "14c7e3f30fc1fd1e583c5cea074f651c921ea14a5698bf7e25c0789481f34adc"
+      "bytes": 114458,
+      "sha256": "3e571176b920b2e8369067a11e08595cb243e93e0099436d6cbe75e8bfcfa315"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3546,
-      "sha256": "e04eb5583f893ce1b3a46efe0fe106d7353c28fe95278b8b4b38bc64c347fad0"
+      "bytes": 3815,
+      "sha256": "7f53e9fb32462d48b2f02d76404024eb7be3c9251e4d6ae07e58765204469f58"
     },
     {
       "path": "css/layout.css",
-      "bytes": 20378,
-      "sha256": "328a497fd63035c64644703bde21dbfe13d752624534a6090c48bdc675940cf1"
+      "bytes": 19413,
+      "sha256": "eb7d7662075c78d3cdbcd70adfa06dc353376d83039b80c4b98de350ae8cb01a"
     },
     {
       "path": "css/main.css",
-      "bytes": 520,
-      "sha256": "6547de709140caef389ea199cccc5e000a3363149687d5cf42d4a503ba671e4b"
+      "bytes": 508,
+      "sha256": "bd656b462834d6e6cfea932350c6c2cdeda4f865e2c53e525067adfc4c22337f"
     },
     {
       "path": "css/modules.css",
-      "bytes": 69931,
-      "sha256": "5cbed2a579172bf31a0a95c0bfa5ed5dd25ba077769e7c61d040c5973833d480"
+      "bytes": 66592,
+      "sha256": "d58a0ffcd680639cc486d20db109a3a51aeabdcaad611fe4667b9ad89cba0fb8"
     },
     {
       "path": "css/responsive.css",
-      "bytes": 5425,
-      "sha256": "57becd8c433d9e5365e44825d22e9294cb8056795693c3810536988b1087d049"
+      "bytes": 5077,
+      "sha256": "612abf73b42ba43b65f14a15c5ed9dba7fd08231d7e34df9bb0fda763c31fc75"
     },
     {
       "path": "css/tokens.css",
-      "bytes": 5170,
-      "sha256": "1e1c6b8e8f491c26900c11f348d2bd7b48a3bdff3d5cbd8251b762a94f715ff0"
+      "bytes": 4931,
+      "sha256": "85f10f5b5e77f8c42d5adaed2b02cf5a6bde3a01bf92fc7e043668dab57ed852"
     },
     {
       "path": "ecosystem-registry.json",
-      "bytes": 4176,
-      "sha256": "b8e65e7f2d3fcfa299a71e594d40451e0562388d9c7d7fe9e945427839c9c79a"
+      "bytes": 7057,
+      "sha256": "b77ac12d5a9bc118dcd85abf1ed737cb3b780ef8bb899ad14fbf5351c5045454"
     },
     {
       "path": "hub-switcher.js",
-      "bytes": 4708,
-      "sha256": "89f9ea92baa1155dd469f42c2ced1ecf0e03b44c5cf053bf4fb5b9422e741cdd"
+      "bytes": 5123,
+      "sha256": "0ea1cdf16aa5bf6df19073eba367cd910ac3fadbe694607c279cef0c1c9d981f"
     },
     {
       "path": "index.html",
-      "bytes": 42721,
-      "sha256": "896b362f21f169568ce1209e247aaf7751a4a7f968776ab8213a5dd9bb3e7169"
+      "bytes": 42430,
+      "sha256": "1c038fe5e80898d3fccef0ef2d7ca6e7c19dc0d0e42a6126dd2ba903a82c84cb"
     },
     {
       "path": "js/app.js",
-      "bytes": 11118,
-      "sha256": "b7be1b3b45f5e1952f5029f599f37d3c402eaad36b111c84a821fd2d38d465ad"
+      "bytes": 10812,
+      "sha256": "283408ed2b743b09b83b6f3d48550eb22a1ac739d09c67c5bd71b3ad26f84d9a"
     },
     {
       "path": "js/github-sync.js",
-      "bytes": 40313,
-      "sha256": "def3748fa21be86ffc1b358b72be35c7179389e0fdd0653d3197371d691fad96"
+      "bytes": 41039,
+      "sha256": "2e3179f7b0625d69f84cc8c9e2621fdd757935cb51ac06254b6cd66237c3c66e"
     },
     {
       "path": "js/modules/architecture.js",
-      "bytes": 51932,
-      "sha256": "eacc0f72b34c75e9b5cd4f15c29eaee0130e56c0495f9915eba1206442ee0a62"
+      "bytes": 50844,
+      "sha256": "df6d690a6d5308cc05d50f154ae8409d166f402d58285a5a6b062399fcc1cee4"
     },
     {
       "path": "js/modules/atlas-stage.js",
@@ -105,48 +105,48 @@
     },
     {
       "path": "js/modules/constellation.js",
-      "bytes": 11643,
-      "sha256": "e5a428156ce6b830263df93450a64e2e07fa8be3b516a6585a5069f5652c41ea"
+      "bytes": 11430,
+      "sha256": "85e3513e5bfa3b955e0495557d5e8c9a80a66e292d155acdf710a10fc7489afc"
     },
     {
       "path": "js/modules/footer-controls.js",
-      "bytes": 6874,
-      "sha256": "0899e52b1f78a70ae4feb719112feabbcd1e32a1be96bb6be6dd2413eb621b30"
+      "bytes": 6855,
+      "sha256": "83393daa6b0f9595f5b7d3bcd467a0d988aea89c959f5297138d5984e6303772"
     },
     {
       "path": "js/modules/hero-motion.js",
-      "bytes": 26503,
-      "sha256": "e04d189444ca458adfa6511642dd96eb7a9cf28e65f4ebea8f74d164960938f1"
+      "bytes": 25843,
+      "sha256": "f10ee9108f22c1422ed3934e18c28d315baac8766e036db0e7e9b5c308a0d8d8"
     },
     {
       "path": "js/modules/switcher.js",
-      "bytes": 5919,
-      "sha256": "a9bee47a52123ef9d289f4b0234be9fc266ef128aea76eb8c18db26772dba139"
+      "bytes": 5797,
+      "sha256": "ccf20854610b5aee9691efbe0aa6f2a445dfb8d2230554ddff994ec2643ad95b"
     },
     {
       "path": "js/registry.js",
-      "bytes": 16079,
-      "sha256": "fc4226d8713d682dd4b59a342fdbf48c6165d44e15f3761655a41c6b5678298d"
+      "bytes": 21905,
+      "sha256": "ff2903b45ca31d10e4fbfdd22955bb19f0c432fa65cc6f97556a20fe4947f007"
     },
     {
       "path": "js/store.js",
-      "bytes": 3479,
-      "sha256": "fc9090044a025370a9bc8696ae7ab8fa89951e240d0ea3db4047ae08fb0fcacf"
+      "bytes": 3376,
+      "sha256": "cd844a8bba2a4d6ab50e3fb47dbf1d33d85869d94e27f661880be6373060b6bb"
     },
     {
       "path": "LICENSE",
-      "bytes": 1107,
-      "sha256": "3d831bd282d1434455faa90b5ee007f794bc44d484ce5164fe862ebe02a2ae2a"
+      "bytes": 1086,
+      "sha256": "16ae48d11db567ccdc68debbc3b36348a03b6619945ea4d3fe8b507382c6720d"
     },
     {
       "path": "netlify.toml",
-      "bytes": 1016,
-      "sha256": "c1e3aa5db604896358015a6b6c1134d7daf69fd47836038465bd2b5a4503c026"
+      "bytes": 1440,
+      "sha256": "609fa632d7abc54a93eaea6f2e25881d73535af0dc75474c3af56467850af6e3"
     },
     {
       "path": "README.md",
-      "bytes": 25381,
-      "sha256": "40c94947118c9eb85a7f1ba745d4292df2624e7876b22acf7e7b2a16ed623a7c"
+      "bytes": 27205,
+      "sha256": "b3d2f9fff10e6f0cff1391ef84a2b6c05be0e0f9b3096d9a7a50ffd9843723fe"
     },
     {
       "path": "src/assets/images/cloud_left_tropical_1795995864608.jpg",

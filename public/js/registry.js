@@ -14,14 +14,14 @@ export const BASELINE_REGISTRY = {
   githubUsername: GITHUB_USERNAME,
   contactEmail: CONTACT_EMAIL,
   location: 'Penang, Malaysia',
-  auditDate: '2026-11-30',
+  auditDate: '2026-12-05',
   githubProfile: `https://github.com/${GITHUB_USERNAME}`,
   driveWorkspace: 'https://drive.google.com/drive/folders/137dWhJFUNgU3f_9qvy2WzEhhWWjGprcv',
   pillars: {
     1: { id: 1, name: 'Hero Kai Pythonia Learning Universe', short: 'Hero Kai', focus: 'Youth Python Education', pathway: 'A' },
-    2: { id: 2, name: 'AvEsLution Creative & Media Suite', short: 'AvEsLution', focus: '100% TypeScript Media Pipeline', pathway: 'B' },
+    2: { id: 2, name: 'AvEsLution Creative & Media Suite', short: 'AvEsLution', focus: 'TypeScript & Offline Media Pipeline', pathway: 'B' },
     3: { id: 3, name: 'AI Governance, Continuity & Research OS', short: 'AI Continuity OS', focus: '100% Python · All Pinned', pathway: 'C' },
-    4: { id: 4, name: 'Community, Classroom & Environmental Practice', short: 'Community', focus: 'Penang Workshops & Tzu Chi', pathway: 'D' }
+    4: { id: 4, name: 'Community, Classroom & Environmental Practice', short: 'Community', focus: 'Penang Workshops, Hub & Tzu Chi', pathway: 'D' }
   },
   pathways: {
     A: {
@@ -32,7 +32,7 @@ export const BASELINE_REGISTRY = {
     B: {
       code: 'B',
       name: 'Pathway B — Creator Media Pipeline',
-      summary: 'AvEsLution_Voice + AvEsLuTioN_Kinoframe + AvESLuTion_Hyperframe -> Swift_Cut_Pro -> publish assets directly into Hero Kai & Kindness City.'
+      summary: 'AvEsLution_Voice + AvEsLuTioN_Kinoframe + AvESLuTion_Hyperframe + Chibi Studio -> Swift_Cut_Pro, Motion Studio, Documentary Automation & REA Video -> publish into Hero Kai & Kindness City.'
     },
     C: {
       code: 'C',
@@ -42,7 +42,7 @@ export const BASELINE_REGISTRY = {
     D: {
       code: 'D',
       name: 'Pathway D — Community & Environmental Anchor',
-      summary: 'Kindness_City_Website & Spin_Wheel connect Penang youth workshops and Tzu Chi outreach with TGL Environmental Sdn. Bhd. and ORCID research.'
+      summary: 'GitHub_Aves_Cheong, Kindness_City_Website & Spin_Wheel connect Penang youth workshops and Tzu Chi outreach with TGL Environmental Sdn. Bhd. and ORCID research.'
     }
   },
   repos: [
@@ -59,7 +59,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'kaipy.netlify.app',
       github: 'https://github.com/avescheong/Hero-Kai-Pythonia-Adventures',
       pinned: true,
-      role: 'Primary entry point: interactive calming storybook, exercises, and comics introducing Python.',
+      role: 'Hero Kai · Pythonia: The Eleven Spells of Kindness — bilingual EN/ZH interactive calming storybook, comics & hands-on Python exercises teaching kids coding through stories.',
       x: 98, y: 92,
       linksTo: ['ice-cream', 'traffic-light', 'colab']
     },
@@ -75,7 +75,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Next deploy',
       github: 'https://github.com/avescheong/Advance-Py-Ice-Cream-Machine',
       pinned: false,
-      role: 'Interactive HTML Python for-loop learning lab.',
+      role: "CodeCream Python · Customer Bear's Ice Cream Academy — kid-friendly interactive browser lab teaching Python for-loops by coding custom ice cream sundaes.",
       x: 268, y: 56,
       linksTo: ['pygame-studio']
     },
@@ -91,7 +91,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Next deploy',
       github: 'https://github.com/avescheong/Advance-Py-Traffic-Light',
       pinned: false,
-      role: 'Conditional logic and traffic-light state-machine mini-lab.',
+      role: 'Argon Traffic Light Python (Pro Edition) — modular interactive simulator teaching kids & beginners Python conditionals, state machines & autonomous vehicle decision logic.',
       x: 268, y: 110,
       linksTo: ['pygame-studio']
     },
@@ -107,7 +107,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Google Colab',
       github: 'https://github.com/avescheong/Python-Google-Colab---Hero-Kai',
       pinned: false,
-      role: 'Cloud Python notebook track bridging browser labs to native Python.',
+      role: 'Hands-on Google Colab Jupyter Notebook track for Hero Kai Pythonia — bridging browser coding mini-labs to real cloud-hosted Python scripting.',
       x: 268, y: 164,
       linksTo: ['pygame-studio']
     },
@@ -123,7 +123,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'kaipystudio.netlify.app',
       github: 'https://github.com/avescheong/Hero_Kai_Mini_Project_PYGameStudio',
       pinned: true,
-      role: 'Browser game-building studio where kids learn Python by making games.',
+      role: 'Zero-dependency browser Python Game Maker Studio where kids learn Python through instant visual game creation — write code and play your own arcade levels live.',
       x: 442, y: 92,
       linksTo: ['kai-dashboard']
     },
@@ -139,7 +139,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'kaidash1.netlify.app',
       github: 'https://github.com/avescheong/Hero_Kai_Mini_Project_Dashboard',
       pinned: true,
-      role: 'Student mission hub and mini-project progress launcher.',
+      role: 'Botanical-watercolor Python coding adventure & daily habit tracker for kids (ages 8–10) — every line of Python powers a personal dashboard around Love Self, Others & Environment.',
       x: 612, y: 92,
       linksTo: ['capybara', 'sanjie', 'spin-wheel']
     },
@@ -155,7 +155,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Next deploy',
       github: 'https://github.com/avescheong/Hero_Kai_Capybara_GO',
       pinned: false,
-      role: 'Hero Kai and companion image creator.',
+      role: 'Portable autonomous image engine for Hero Kai: Scrolls of Pythonia — locked character DNA, prompt compilation, modular paper-doll compositing & ACVE sprite verification gates.',
       x: 780, y: 62,
       linksTo: []
     },
@@ -172,7 +172,7 @@ export const BASELINE_REGISTRY = {
       supersededLiveUrls: ['https://sanjie01.netlify.app/'],
       github: 'https://github.com/avescheong/San_Jie_Guardians_Core_Assets_With_Comics',
       pinned: false,
-      role: 'San Jie Guardians core visual assets and comics showcase — hosted live on sanjie26.netlify.app.',
+      role: 'Core SSOT production vault for Hero Kai x San Jie Guardians — 17 student turnarounds, 18 evolving pets, 12-chapter bilingual graphic novel, collector posters & zero-drift visual engine.',
       x: 780, y: 122,
       linksTo: ['sanjie-website']
     },
@@ -189,13 +189,13 @@ export const BASELINE_REGISTRY = {
       supersededLiveUrls: ['https://sanjie01.netlify.app/'],
       github: 'https://github.com/avescheong/San_Jie_Guardians_Website',
       pinned: false,
-      role: 'Live website for San Jie Class students — lessons applied in action together with San Jie Comics at sanjie26.netlify.app.',
+      role: 'Hero Kai x San Jie 17 Guardians (v6.0) — 5-act scrollytelling chronicle, bilingual EN/ZH Living Webtoon Studio with 71 runnable Python spells, 6-frame Hyperframe & 17 Guardian pages.',
       x: 106, y: 222,
       autoPlaced: true,
       linksTo: ['sanjie']
     },
 
-    // Pillar 2 (4 Repos)
+    // Pillar 2 (8 Repos)
     {
       id: 'voice',
       name: 'AvEsLution_Voice',
@@ -203,12 +203,12 @@ export const BASELINE_REGISTRY = {
       pillar: 2,
       pathway: ['B'],
       language: 'TypeScript',
-      status: 'Next deploy',
-      liveUrl: '',
-      liveLabel: 'Next deploy',
+      status: 'Live',
+      liveUrl: 'https://avescheong.github.io/AvEsLution_Voice/',
+      liveLabel: 'avescheong.github.io',
       github: 'https://github.com/avescheong/AvEsLution_Voice',
       pinned: false,
-      role: 'Stage 1 (Audio): Text-to-voice converter for narration and voiceovers.',
+      role: 'Bilingual (EN/ZH) Text-to-Audio & Voice Cloning Studio with 14 voices, offline F5-TTS neural synthesis, multi-voice dialogue, 30 performance tags & broadcast vocal mastering DSP.',
       x: 102, y: 268,
       linksTo: ['swift-cut']
     },
@@ -225,7 +225,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Next deploy',
       github: 'https://github.com/avescheong/AvEsLuTioN_Kinoframe',
       pinned: false,
-      role: 'Stage 2 (Kinoframe FX): Creates cinematic animated effects for images and artwork.',
+      role: 'Browser image-to-video animation studio with 26+ real-time HTML5 Canvas VFX layers, procedural Web Audio, cubic-Bezier easing, 1080p WebM export & optional AI video generation.',
       x: 102, y: 326,
       linksTo: ['swift-cut']
     },
@@ -236,12 +236,12 @@ export const BASELINE_REGISTRY = {
       pillar: 2,
       pathway: ['B'],
       language: 'TypeScript',
-      status: 'Next deploy',
-      liveUrl: '',
-      liveLabel: 'Next deploy',
+      status: 'Live',
+      liveUrl: 'https://avescheong.github.io/AvESLuTion_Hyperframe/',
+      liveLabel: 'avescheong.github.io',
       github: 'https://github.com/avescheong/AvESLuTion_Hyperframe',
       pinned: false,
-      role: 'Stage 3 (Interactive Scenes): Tool to create interactive Hyperframe scenes.',
+      role: 'Responsive media & Hyperframe website embed studio — convert photos and videos into fast-loading interactive embeds with batch resizing, compression & real-time preview.',
       x: 102, y: 384,
       linksTo: ['swift-cut']
     },
@@ -257,9 +257,77 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Next deploy',
       github: 'https://github.com/avescheong/Swift_Cut_Pro',
       pinned: false,
-      role: 'Stage 4 (Video Assembly): Simple browser video editing tool for final cuts.',
+      role: 'Browser-based 4K multitrack video editor (FrameCut Studio) with drag-and-drop timeline, precision trimming, custom transitions & hardware-accelerated MP4/MOV export.',
       x: 310, y: 326,
       linksTo: ['kai-adventures', 'kindness-city']
+    },
+    {
+      id: 'motion-studio',
+      name: 'AvEsLuTion_Motion_Studio',
+      short: 'Motion Studio',
+      pillar: 2,
+      pathway: ['B'],
+      language: 'HTML',
+      status: 'Live',
+      liveUrl: 'https://avescheong.github.io/AvEsLuTion_Motion_Studio/',
+      liveLabel: 'avescheong.github.io',
+      github: 'https://github.com/avescheong/AvEsLuTion_Motion_Studio',
+      pinned: false,
+      role: 'Offline-first commercial motion video studio (v6.2.1): beat-locked 16:9, 9:16 & 1:1 kinetic ads, 15 templates, 3D hardware stages & Batch 5x3.',
+      x: 102, y: 442,
+      autoPlaced: true,
+      linksTo: ['swift-cut']
+    },
+    {
+      id: 'doc-video-automation',
+      name: 'AvEsLuTion_Documentary_VIdeo_Automation',
+      short: 'Documentary Studio',
+      pillar: 2,
+      pathway: ['B'],
+      language: 'TypeScript',
+      status: 'Live',
+      liveUrl: 'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/',
+      liveLabel: 'avescheong.github.io',
+      github: 'https://github.com/avescheong/AvEsLuTion_Documentary_VIdeo_Automation',
+      pinned: false,
+      role: 'Documentary video automation studio — scripted scene assembly, narration sync, and automated documentary production workflow.',
+      x: 310, y: 442,
+      autoPlaced: true,
+      linksTo: ['swift-cut']
+    },
+    {
+      id: 'chibi-studio',
+      name: 'AvEsLution_Chibi_Studio',
+      short: 'Chibi Studio',
+      pillar: 2,
+      pathway: ['B'],
+      language: 'TypeScript',
+      status: 'Next deploy',
+      liveUrl: '',
+      liveLabel: 'Next deploy',
+      github: 'https://github.com/avescheong/AvEsLution_Chibi_Studio',
+      pinned: false,
+      role: 'Chibi character & stylized illustration creation studio for the AvEsLution creative suite.',
+      x: 102, y: 498,
+      autoPlaced: true,
+      linksTo: ['swift-cut']
+    },
+    {
+      id: 'rea-video',
+      name: 'AvEsLuTion_REA_Video',
+      short: 'REA Video',
+      pillar: 2,
+      pathway: ['B'],
+      language: 'TypeScript',
+      status: 'Next deploy',
+      liveUrl: '',
+      liveLabel: 'Next deploy',
+      github: 'https://github.com/avescheong/AvEsLuTion_REA_Video',
+      pinned: false,
+      role: 'REA Video production toolkit extending the AvEsLution creator video pipeline.',
+      x: 310, y: 498,
+      autoPlaced: true,
+      linksTo: ['swift-cut']
     },
 
     // Pillar 3 (3 Repos)
@@ -275,7 +343,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Local / CLI',
       github: 'https://github.com/avescheong/Session_Continuity_Steward',
       pinned: true,
-      role: 'Foundation: human-governed AI session continuity, context preservation, and knowledge custody.',
+      role: 'Human-governed local-first AI session continuity & knowledge custody engine (SCS-HUD) with SQLite WAL storage and Windows WebView2 companion HUD.',
       x: 526, y: 268,
       linksTo: ['agent-steward']
     },
@@ -291,7 +359,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Local / CLI',
       github: 'https://github.com/avescheong/Agent_Continuity_Steward',
       pinned: true,
-      role: 'Automation: automated multi-agent evolution built from Session_Continuity_Steward.',
+      role: 'Evidence-first AI development continuity engine (SCS_AG_v2) with zero-daemon forensic sealing, zero external dependencies & human custody boundaries across multi-agent workflows.',
       x: 526, y: 326,
       linksTo: ['research-engine', 'kai-dashboard']
     },
@@ -307,12 +375,12 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Local / CLI',
       github: 'https://github.com/avescheong/Research-Intelligence-Engine',
       pinned: true,
-      role: 'Intelligence OS: local, privacy-first deep knowledge graph extractor, validator, and query engine.',
+      role: 'Local, privacy-first sovereign intelligence OS (RIE) to extract, synthesize, validate & query deep knowledge graphs from research papers, discourse & technical transcripts.',
       x: 526, y: 384,
       linksTo: ['tgl-orcid']
     },
 
-    // Pillar 4 (2 Repos)
+    // Pillar 4 (3 Repos)
     {
       id: 'spin-wheel',
       name: 'Spin_Wheel',
@@ -325,7 +393,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'Next deploy',
       github: 'https://github.com/avescheong/Spin_Wheel',
       pinned: false,
-      role: 'Interactive classroom wheel tool for live youth workshops.',
+      role: 'Customizable random name picker & interactive classroom decision wheel with realistic physics, weighted entries, sound effects & saved wheels for live youth workshops.',
       x: 757, y: 268,
       linksTo: ['kindness-city']
     },
@@ -341,9 +409,26 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'kindnesscity.netlify.app',
       github: 'https://github.com/avescheong/Kindness_City_Website',
       pinned: false,
-      role: 'Tzu Chi interactive community landing page.',
+      role: '善心之城 · Kindness City — hand-inked interactive scrollytelling gateway for Tzu Chi youth learners traveling from the 2,400m Alpine Gate to the 120m Lotus Estuary.',
       x: 757, y: 326,
       linksTo: ['tgl-orcid']
+    },
+    {
+      id: 'ecosystem-hub',
+      name: 'GitHub_Aves_Cheong',
+      short: 'Ecosystem Hub',
+      pillar: 4,
+      pathway: ['C', 'D'],
+      language: 'JavaScript',
+      status: 'Live',
+      liveUrl: 'https://avescheong.github.io/GitHub_Aves_Cheong/',
+      liveLabel: 'avescheong.github.io',
+      github: 'https://github.com/avescheong/GitHub_Aves_Cheong',
+      pinned: false,
+      role: 'Zero-build modular portfolio & live-synced GitHub Ecosystem Hub uniting Hero Kai Pythonia, AvEsLution Media Suite, AI Continuity OS & Community Practice with 2D Map + 3D Cosmos.',
+      x: 757, y: 442,
+      autoPlaced: true,
+      linksTo: ['kindness-city']
     }
   ],
   anchorNode: {
@@ -369,14 +454,18 @@ export const BASE_ROUTES = [
   { id: 'pygame-studio', path: '/studio', label: 'PYGameStudio', repo: 'Hero_Kai_Mini_Project_PYGameStudio', url: 'https://kaipystudio.netlify.app/', host: 'kaipystudio.netlify.app', role: 'Browser game-building studio where kids learn Python by making games', status: 301, live: true },
   { id: 'kai-dashboard', path: '/dashboard', label: 'Dashboard', repo: 'Hero_Kai_Mini_Project_Dashboard', url: 'https://kaidash1.netlify.app/', host: 'kaidash1.netlify.app', role: 'Student mission hub and mini-project progress launcher', status: 301, live: true },
   { id: 'sanjie-website', path: '/sanjie', label: 'San Jie Guardians', repo: 'San_Jie_Guardians_Website', url: 'https://sanjie26.netlify.app/', host: 'sanjie26.netlify.app', role: 'San Jie Guardians class website & comics showcase', status: 301, live: true },
+  { id: 'voice', path: '/voice', label: 'AvEsLution Voice', repo: 'AvEsLution_Voice', url: 'https://avescheong.github.io/AvEsLution_Voice/', host: 'avescheong.github.io', role: 'Bilingual (EN/ZH) Text-to-Audio & Voice Cloning Studio', status: 301, live: true },
+  { id: 'hyperframe', path: '/hyperframe', label: 'Hyperframe', repo: 'AvESLuTion_Hyperframe', url: 'https://avescheong.github.io/AvESLuTion_Hyperframe/', host: 'avescheong.github.io', role: 'Responsive media & Hyperframe website embed studio', status: 301, live: true },
+  { id: 'motion-studio', path: '/motion', label: 'Motion Studio', repo: 'AvEsLuTion_Motion_Studio', url: 'https://avescheong.github.io/AvEsLuTion_Motion_Studio/', host: 'avescheong.github.io', role: 'Offline-first commercial motion video studio with 15 kinetic templates', status: 301, live: true },
+  { id: 'doc-video-automation', path: '/docvideo', label: 'Documentary Studio', repo: 'AvEsLuTion_Documentary_VIdeo_Automation', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/', host: 'avescheong.github.io', role: 'Automated documentary video production studio', status: 301, live: true },
   { id: 'kindness-city', path: '/kindness', label: 'Kindness City', repo: 'Kindness_City_Website', url: 'https://kindnesscity.netlify.app/', host: 'kindnesscity.netlify.app', role: 'Tzu Chi interactive community landing page', status: 301, live: true },
   { id: 'github-all', path: '/github', label: 'All Repos', repo: 'avescheong', url: GITHUB_REPOS_URL, host: 'github.com/avescheong', role: 'Complete verified GitHub repository index', status: 302, live: true, isAnchor: true }
 ];
 
 export const PHASE2_APPS = [
-  { id: 'voice', path: '/voice', label: 'Voice', repo: 'AvEsLution_Voice', url: 'https://aves-voice.netlify.app/', host: 'aves-voice.netlify.app', github: 'https://github.com/avescheong/AvEsLution_Voice', role: 'Stage 1 (Audio): Text-to-voice narration studio' },
-  { id: 'kinoframe', path: '/kinoframe', label: 'Kinoframe', repo: 'AvEsLuTioN_Kinoframe', url: 'https://aves-kinoframe.netlify.app/', host: 'aves-kinoframe.netlify.app', github: 'https://github.com/avescheong/AvEsLuTioN_Kinoframe', role: 'Stage 2 (Kinoframe FX): Cinematic animated image & artwork studio' },
-  { id: 'hyperframe', path: '/hyperframe', label: 'Hyperframe', repo: 'AvESLuTion_Hyperframe', url: 'https://aves-hyperframe.netlify.app/', host: 'aves-hyperframe.netlify.app', github: 'https://github.com/avescheong/AvESLuTion_Hyperframe', role: 'Stage 3 (Interactive Scenes): Scroll-scene authoring tool' },
-  { id: 'swift-cut', path: '/swiftcut', label: 'Swift Cut', repo: 'Swift_Cut_Pro', url: 'https://aves-swiftcut.netlify.app/', host: 'aves-swiftcut.netlify.app', github: 'https://github.com/avescheong/Swift_Cut_Pro', role: 'Stage 4 (Video Assembly): Browser video editor for final cuts' },
-  { id: 'spin-wheel', path: '/wheel', label: 'Spin Wheel', repo: 'Spin_Wheel', url: 'https://aves-wheel.netlify.app/', host: 'aves-wheel.netlify.app', github: 'https://github.com/avescheong/Spin_Wheel', role: 'Interactive classroom wheel for live Penang youth workshops' }
+  { id: 'kinoframe', path: '/kinoframe', label: 'Kinoframe', repo: 'AvEsLuTioN_Kinoframe', url: 'https://avescheong.github.io/AvEsLuTioN_Kinoframe/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/AvEsLuTioN_Kinoframe', role: 'Stage 2 (Kinoframe FX): Browser image-to-video animation studio with 26+ Canvas VFX layers' },
+  { id: 'swift-cut', path: '/swiftcut', label: 'Swift Cut', repo: 'Swift_Cut_Pro', url: 'https://avescheong.github.io/Swift_Cut_Pro/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/Swift_Cut_Pro', role: 'Stage 4 (Video Assembly): Browser-based 4K multitrack video editor' },
+  { id: 'chibi-studio', path: '/chibi', label: 'Chibi Studio', repo: 'AvEsLution_Chibi_Studio', url: 'https://avescheong.github.io/AvEsLution_Chibi_Studio/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/AvEsLution_Chibi_Studio', role: 'Stylized Chibi character & illustration creator for AvEsLution' },
+  { id: 'rea-video', path: '/reavideo', label: 'REA Video', repo: 'AvEsLuTion_REA_Video', url: 'https://avescheong.github.io/AvEsLuTion_REA_Video/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/AvEsLuTion_REA_Video', role: 'REA Video automated creator production toolkit' },
+  { id: 'spin-wheel', path: '/wheel', label: 'Spin Wheel', repo: 'Spin_Wheel', url: 'https://avescheong.github.io/Spin_Wheel/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/Spin_Wheel', role: 'Interactive classroom wheel for live Penang youth workshops' }
 ];

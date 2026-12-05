@@ -22,6 +22,26 @@
   status = 301
 
 [[redirects]]
+  from = "/voice"
+  to = "https://avescheong.github.io/AvEsLution_Voice/"
+  status = 301
+
+[[redirects]]
+  from = "/hyperframe"
+  to = "https://avescheong.github.io/AvESLuTion_Hyperframe/"
+  status = 301
+
+[[redirects]]
+  from = "/motion"
+  to = "https://avescheong.github.io/AvEsLuTion_Motion_Studio/"
+  status = 301
+
+[[redirects]]
+  from = "/docvideo"
+  to = "https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/"
+  status = 301
+
+[[redirects]]
   from = "/kindness"
   to = "https://kindnesscity.netlify.app/"
   status = 301

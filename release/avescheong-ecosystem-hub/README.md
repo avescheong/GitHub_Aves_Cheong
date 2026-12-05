@@ -53,6 +53,10 @@ When hosted on Netlify (using the included `netlify.toml`), clean vanity routes 
 | `/studio` | **Hero Kai PYGameStudio** | [kaipystudio.netlify.app](https://kaipystudio.netlify.app/) | `Hero_Kai_Mini_Project_PYGameStudio` | 🟢 Live |
 | `/dashboard` | **Hero Kai Mission Dashboard** | [kaidash1.netlify.app](https://kaidash1.netlify.app/) | `Hero_Kai_Mini_Project_Dashboard` | 🟢 Live |
 | `/sanjie` | **San Jie Guardians Website & Comics** | [sanjie26.netlify.app](https://sanjie26.netlify.app/) | `San_Jie_Guardians_Website` & `San_Jie_Guardians_Core_Assets_With_Comics` | 🟢 Live |
+| `/voice` | **AvEsLution Voice** | [avescheong.github.io/AvEsLution_Voice](https://avescheong.github.io/AvEsLution_Voice/) | `AvEsLution_Voice` | 🟢 Live |
+| `/hyperframe` | **AvEsLution Hyperframe** | [avescheong.github.io/AvESLuTion_Hyperframe](https://avescheong.github.io/AvESLuTion_Hyperframe/) | `AvESLuTion_Hyperframe` | 🟢 Live |
+| `/motion` | **AvEsLuTion Motion Studio** | [avescheong.github.io/AvEsLuTion_Motion_Studio](https://avescheong.github.io/AvEsLuTion_Motion_Studio/) | `AvEsLuTion_Motion_Studio` | 🟢 Live |
+| `/docvideo` | **Documentary Video Automation** | [avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio](https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/) | `AvEsLuTion_Documentary_VIdeo_Automation` | 🟢 Live |
 | `/kindness` | **Kindness City** | [kindnesscity.netlify.app](https://kindnesscity.netlify.app/) | `Kindness_City_Website` | 🟢 Live |
 | `/github` | **Complete Repository Index** | [github.com/avescheong](https://github.com/avescheong?tab=repositories) | `avescheong` | 🟢 Live |
 
@@ -64,7 +68,7 @@ When hosted on Netlify (using the included `netlify.toml`), clean vanity routes 
 
 ## The Four Pillars & Repository Directory
 
-The portfolio organizes the curated baseline of **18 repositories** (plus any newly published public repositories discovered live on GitHub) into **4 thematic pillars**:
+The portfolio organizes the curated baseline of **23 public repositories** (**11 live web deployments**, plus any newly published public repositories discovered live on GitHub) into **4 thematic pillars**:
 
 ### Pillar 1 — Hero Kai Pythonia Learning Universe (`Youth Python Education`)
 | Repository | Role | Stack | Deployment |
@@ -79,13 +83,17 @@ The portfolio organizes the curated baseline of **18 repositories** (plus any ne
 | [`San_Jie_Guardians_Core_Assets_With_Comics`](https://github.com/avescheong/San_Jie_Guardians_Core_Assets_With_Comics) | San Jie Guardians core visual assets and comics showcase | HTML | [sanjie26.netlify.app](https://sanjie26.netlify.app/) |
 | [`San_Jie_Guardians_Website`](https://github.com/avescheong/San_Jie_Guardians_Website) | Live website for San Jie Class students — lessons applied in action | HTML | [sanjie26.netlify.app](https://sanjie26.netlify.app/) |
 
-### Pillar 2 — AvEsLution Creative & Media Suite (`100% TypeScript Media Pipeline`)
+### Pillar 2 — AvEsLution Creative & Media Suite (`TypeScript & HTML Media Pipeline`)
 | Repository | Stage & Role | Stack | Deployment |
 | :--- | :--- | :--- | :--- |
-| [`AvEsLution_Voice`](https://github.com/avescheong/AvEsLution_Voice) | **Stage 1 (Audio):** Text-to-voice converter for narration and voiceovers | TypeScript | Phase 2 Queue |
+| [`AvEsLution_Voice`](https://github.com/avescheong/AvEsLution_Voice) | **Stage 1 (Audio):** Text-to-voice converter for narration and voiceovers | TypeScript | [GitHub Pages](https://avescheong.github.io/AvEsLution_Voice/) |
 | [`AvEsLuTioN_Kinoframe`](https://github.com/avescheong/AvEsLuTioN_Kinoframe) | **Stage 2 (Kinoframe FX):** Cinematic animated effects for images and artwork | TypeScript | Phase 2 Queue |
-| [`AvESLuTion_Hyperframe`](https://github.com/avescheong/AvESLuTion_Hyperframe) | **Stage 3 (Interactive Scenes):** Authoring tool for interactive Hyperframe scenes | TypeScript | Phase 2 Queue |
+| [`AvESLuTion_Hyperframe`](https://github.com/avescheong/AvESLuTion_Hyperframe) | **Stage 3 (Interactive Scenes):** Authoring tool for scroll-scrubbed Hyperframe scenes | TypeScript | [GitHub Pages](https://avescheong.github.io/AvESLuTion_Hyperframe/) |
 | [`Swift_Cut_Pro`](https://github.com/avescheong/Swift_Cut_Pro) | **Stage 4 (Video Assembly):** Simple browser video editing tool for final cuts | TypeScript | Phase 2 Queue |
+| [`AvEsLuTion_Motion_Studio`](https://github.com/avescheong/AvEsLuTion_Motion_Studio) | **Stage 5 (Kinetic Ads):** Offline 128 BPM beat-synced commercial motion studio with 15 templates | TypeScript | [GitHub Pages](https://avescheong.github.io/AvEsLuTion_Motion_Studio/) |
+| [`AvEsLuTion_Documentary_VIdeo_Automation`](https://github.com/avescheong/AvEsLuTion_Documentary_VIdeo_Automation) | **Stage 6 (Documentary Studio):** Script-to-storyboard documentary video automation browser studio | HTML | [GitHub Pages](https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/) |
+| [`AvEsLution_Chibi_Studio`](https://github.com/avescheong/AvEsLution_Chibi_Studio) | **Stage 7 (Chibi Studio):** Chibi character & sticker creation studio for Hero Kai and San Jie | HTML | Phase 2 Queue |
+| [`AvEsLuTion_REA_Video`](https://github.com/avescheong/AvEsLuTion_REA_Video) | **Stage 8 (REA Video):** TypeScript rapid video creation and scene assembly workspace | TypeScript | Phase 2 Queue |
 
 ### Pillar 3 — AI Governance, Continuity & Research OS (`100% Python · All Pinned`)
 | Repository | Role | Stack | Deployment |
@@ -99,6 +107,7 @@ The portfolio organizes the curated baseline of **18 repositories** (plus any ne
 | :--- | :--- | :--- | :--- |
 | [`Spin_Wheel`](https://github.com/avescheong/Spin_Wheel) | Interactive classroom wheel tool for live youth workshops | TypeScript | Phase 2 Queue |
 | [`Kindness_City_Website`](https://github.com/avescheong/Kindness_City_Website) | Tzu Chi interactive community landing page | HTML | [kindnesscity.netlify.app](https://kindnesscity.netlify.app/) |
+| [`GitHub_Aves_Cheong`](https://github.com/avescheong/GitHub_Aves_Cheong) | Unified Ecosystem Master Hub uniting all repositories across the 4 pillars | HTML | [GitHub Pages](https://avescheong.github.io/GitHub_Aves_Cheong/) |
 | **TGL Environmental + ORCID** | Real-world environmental practice anchor in Penang paired with published ORCID scholarship | Practice Anchor | [tglenvironment.com](https://tglenvironment.com/) |
 
 *(📌 denotes pinned flagship repositories on GitHub.)*
@@ -124,7 +133,7 @@ The hub highlights how projects feed directly into one another rather than sitti
 | **2. Live Ecosystem Stats** | Animated counters bound directly to the live GitHub store (total public repos, live web apps, pinned flagships, primary language breakdown) plus verified anchor badges. |
 | **3. Interactive 2D Constellation Map** | Filterable SVG node graph (`All`, `Pathway A–D`) with a live Node Inspector sidebar showing role, stack, live launch links, and downstream connections. Dynamically recalculates SVG viewBox height and row offsets with **zero node overlap** up to 50+ repos. |
 | **4. Four Pathways Accordion** | Interactive hover/click/keyboard-accessible panels walking visitors through all four cross-pillar flows with quick-launch links. |
-| **5. Kinetic 3D Atlas Motion Stage** | Interactive 3D Coverflow showcase with a toggleable **Grid View**. Supports Pillar tabs, live search, `Live Now`, `Pinned`, `New (N)`, and `Latest` filters, card-flip full dossiers, arrow-key/drag navigation, Play/Pause motion, and an automatic continuous scrubber slider when repos exceed 18. |
+| **5. AvEsLuTion Circular Glide Dial** | Interactive 3D Circular Glide Dial & Helix repository showcase synced directly to the live Hub store (`public/assets/shelf/index.html?embed=1`), with fullscreen theater mode, pillar filtering, live search, and 3D hardware card spin/flip/explode inspection. |
 | **6. Full-Width 3D Elemental Cosmos & 3-Layer Workbench** | Widescreen embedded **3D Elemental Cosmos** synced directly with the Master Hub store (plus a **Fullscreen Theater** modal), paired with a 3-layer architecture explorer, **Phase-2 Deployment Simulator** (preview adding 5 upcoming Netlify apps), **Future Expansion Sandbox** (`+ Test Future Repo` / `Reset`), and live **Copy / Download** generators for `netlify.toml`, `hub-switcher.js`, and `ecosystem-registry.json`. |
 | **7. Moonlit Straits Lagoon CTA & Smart Footer** | Night-time Straits lagoon scene with fireflies, direct `avescheong@gmail.com` contact link, animated footer crest, one-click **`Sync`** button, and **hover deployment status tooltips** (`Live`, `Beta`, `Maintenance`) on every ecosystem link. |
 | **8. Cross-App Quick Switcher (`Ctrl+K` / `⌘K`)** | Global command palette accessible from the floating `Switch App` button or `Ctrl+K` / `⌘K` to jump instantly to any live app, repository, contact action, or anchor node. |
@@ -313,8 +322,8 @@ Drag and drop `release/avescheong-ecosystem-hub/` (or the `.zip` archive) onto [
 ## Phased Rollout Roadmap
 
 - **Phase 1 — Modular Foundation (Complete):** Standalone CSS/JS architecture, live GitHub sync, 2D Constellation auto-scaling, Kinetic 3D Atlas Motion Stage, unified 3D Elemental Cosmos bridge, San Jie Guardians live integration, and GitHub Pages/Netlify release packaging.
-- **Phase 2 — AvEsLution & Classroom Web Deploys (Next):** Deploy the next 5 interactive tools (`AvEsLution_Voice`, `AvEsLuTioN_Kinoframe`, `AvESLuTion_Hyperframe`, `Swift_Cut_Pro`, and `Spin_Wheel`) to Netlify and add their URLs to GitHub so the hub promotes them to Live automatically.
-- **Phase 3 — Ecosystem-Wide Cross-App Integration:** Embed the generated `hub-switcher.js` across `kaipy`, `kaipystudio`, `kaidash1`, `sanjie26`, `kindnesscity`, and all Phase-2 deployments, and pin the Master Hub URL directly to the GitHub profile bio.
+- **Phase 2 — AvEsLution & Classroom Web Deploys (In Progress):** `AvEsLution_Voice`, `AvESLuTion_Hyperframe`, `AvEsLuTion_Motion_Studio`, and `AvEsLuTion_Documentary_VIdeo_Automation` are now live on GitHub Pages — next up are `AvEsLuTioN_Kinoframe`, `Swift_Cut_Pro`, `AvEsLution_Chibi_Studio`, `AvEsLuTion_REA_Video`, and `Spin_Wheel`.
+- **Phase 3 — Ecosystem-Wide Cross-App Integration:** Embed `hub-switcher.js` across `kaipy`, `kaipystudio`, `kaidash1`, `sanjie26`, `kindnesscity`, and the live AvEsLution GitHub Pages suite, linking back to the Master Hub.
 
 ---
 

@@ -164,11 +164,17 @@ def classify_pillar(
       Tier 3: Multi-signal keyword scoring -> fallback to `labs` (never misfiled!)
     Returns (pillar_id, classification_tier).
     """
+    numeric_pillar_aliases = {
+        "1": "hero-kai",
+        "2": "aveslution",
+        "3": "ai-os",
+        "4": "community",
+    }
     # Tier 1: Explicit GitHub topic `pillar-<slug>`
     for t in topics:
         tl = t.lower().strip()
         if tl.startswith("pillar-") and len(tl) > 7:
-            slug = tl[7:]
+            slug = numeric_pillar_aliases.get(tl[7:], tl[7:])
             if slug not in pillars_by_id:
                 color = det_color_from_palette(slug, dynamic_palette)
                 pillars_by_id[slug] = {
@@ -313,7 +319,13 @@ def build_live_payload(
                 branch = str(raw.get("default_branch") or "main")
                 shelf_cfg = fetch_optional_shelf_json(user, repo_name, branch, token)
 
-            description = str(raw.get("description") or "").strip()
+            raw_description = str(raw.get("description") or "").strip()
+            description = re.sub(
+                r"\s*(?:[·|—–-]\s*)?Hub:\s*https?://avescheong\.github\.io/GitHub_Aves_Cheong/?\s*$",
+                "",
+                raw_description,
+                flags=re.IGNORECASE,
+            ).strip()
             pillar_id, tier = classify_pillar(
                 repo_name, description, topics, curated_entry, shelf_cfg, pillars_by_id, dynamic_palette
             )
@@ -361,10 +373,11 @@ def build_live_payload(
                 or (curated_entry or {}).get("status")
                 or ("Live Web App" if live_url else "GitHub Repo")
             )
+            curated_role = (curated_entry or {}).get("role")
             role = (
                 (shelf_cfg or {}).get("role")
-                or description
-                or (curated_entry or {}).get("role")
+                or (description if (len(description) >= 24 or not curated_role) else curated_role)
+                or curated_role
                 or f"Public repository {repo_name} on GitHub."
             )
 

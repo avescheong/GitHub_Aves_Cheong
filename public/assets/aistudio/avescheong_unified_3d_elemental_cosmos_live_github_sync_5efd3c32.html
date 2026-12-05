@@ -3495,12 +3495,21 @@ body.tour-active .top-hud:hover {
     return 'Updated ' + new Date(isoStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
+  function cleanDescription(raw) {
+    return String(raw || '').replace(/\s*(?:·|\||—|-)?\s*Hub:\s*https?:\/\/\S+\s*$/i, '').trim();
+  }
+
   function classifyPillar(ghRepo) {
-    const hay = ((ghRepo.name || '') + ' ' + (ghRepo.description || '') + ' ' + ((ghRepo.topics || []).join(' '))).toLowerCase();
+    const topics = Array.isArray(ghRepo.topics) ? ghRepo.topics.map(function (t) { return String(t).toLowerCase(); }) : [];
+    if (topics.indexOf('pillar-1') !== -1 || topics.indexOf('hero-kai') !== -1) return 'hero-kai';
+    if (topics.indexOf('pillar-2') !== -1 || topics.indexOf('aveslution') !== -1) return 'aveslution';
+    if (topics.indexOf('pillar-3') !== -1 || topics.indexOf('ai-os') !== -1 || topics.indexOf('ai-continuity') !== -1) return 'ai-os';
+    if (topics.indexOf('pillar-4') !== -1 || topics.indexOf('community') !== -1) return 'community';
+    const hay = ((ghRepo.name || '') + ' ' + (ghRepo.description || '') + ' ' + (topics.join(' '))).toLowerCase();
     if (/(hero[_-]?kai|python|pygamestudio|san[_-]?jie|capybara|colab|traffic[_-]?light|ice[_-]?cream)/.test(hay)) {
       return 'hero-kai';
     }
-    if (/(aveslution|hyperframe|swift[_-]?cut|voice|image[_-]?effects|video|audio|animator|media)/.test(hay)) {
+    if (/(aveslution|kinoframe|hyperframe|swift[_-]?cut|voice|image[_-]?effects|video|audio|animator|media|chibi|motion|documentary)/.test(hay)) {
       return 'aveslution';
     }
     if (/(steward|continuity|research|intelligence|agent|ai[_-]?os|governance|graft|knowledge)/.test(hay)) {
@@ -3542,6 +3551,11 @@ body.tour-active .top-hud:hover {
       if (liveHomepage && /sanjie01\.netlify\.app/i.test(liveHomepage)) {
         liveHomepage = 'https://sanjie26.netlify.app/';
       }
+      const pagesUrl = (!liveHomepage && gh.has_pages)
+        ? ('https://' + GITHUB_USER + '.github.io/' + encodeURIComponent(gh.name) + '/')
+        : '';
+      const resolvedLive = liveHomepage || pagesUrl;
+      const cleanedDesc = cleanDescription(gh.description);
       const relUpdated = formatRelativeTime(gh.pushed_at || gh.updated_at);
 
       if (byId[key]) {
@@ -3549,9 +3563,11 @@ body.tour-active .top-hud:hover {
         ex.updated = relUpdated;
         ex.stars = gh.stargazers_count || 0;
         if (gh.language) ex.language = gh.language;
-        if (gh.description) ex.description = gh.description;
-        if (liveHomepage && (!ex.liveUrl || !/sanjie01\.netlify\.app/i.test(liveHomepage))) {
+        if (cleanedDesc && cleanedDesc.length >= 24) ex.description = cleanedDesc;
+        if (liveHomepage && !/sanjie01\.netlify\.app/i.test(liveHomepage)) {
           ex.liveUrl = liveHomepage;
+        } else if (resolvedLive && !ex.liveUrl) {
+          ex.liveUrl = resolvedLive;
         }
         if (gh.html_url && rawKey !== 'image_effects_animator') ex.githubUrl = gh.html_url;
         updated++;
@@ -3562,13 +3578,13 @@ body.tour-active .top-hud:hover {
           name: gh.name,
           pillar: pillarId,
           language: gh.language || 'Code',
-          liveUrl: liveHomepage,
+          liveUrl: resolvedLive,
           githubUrl: gh.html_url || ('https://github.com/' + GITHUB_USER + '/' + gh.name),
           pinned: false,
           stars: gh.stargazers_count || 0,
           updated: relUpdated,
-          description: gh.description || 'Public repository synced live from GitHub.',
-          role: gh.description || ('Auto-synced GitHub repository in ' + pillarId + '.'),
+          description: cleanedDesc || 'Public repository synced live from GitHub.',
+          role: cleanedDesc || ('Auto-synced GitHub repository in ' + pillarId + '.'),
           neighbors: []
         };
         DATA.repositories.push(newRepo);

@@ -111,6 +111,17 @@ export function formatRelativeDate(isoDate) {
 }
 
 /**
+ * Strips self-referential "Hub: https://avescheong.github.io/GitHub_Aves_Cheong/"
+ * footers appended to GitHub repo descriptions so cards inside the hub stay crisp.
+ */
+export function cleanGitHubDescription(rawDesc) {
+  if (typeof rawDesc !== 'string') return '';
+  return rawDesc
+    .replace(/\s*(?:[·|—–-]\s*)?Hub:\s*https?:\/\/avescheong\.github\.io\/GitHub_Aves_Cheong\/?\s*$/i, '')
+    .trim();
+}
+
+/**
  * Summarizes the top primary programming languages present in the ecosystem.
  */
 export function summarizeLanguages(repos) {
@@ -220,7 +231,7 @@ export function classifyPillar(ghRepo) {
   const hay = `${name} ${desc} ${topics}`;
 
   // 2) Pillar 2: AvEsLution Creative & Media Suite
-  if (/(aveslution|kinoframe|hyperframe|swift[_-]?cut|voice|video|audio|animator|shader|motion|media|studio[_-]?fx)/.test(hay)) {
+  if (/(aveslution|kinoframe|hyperframe|swift[_-]?cut|voice|video|audio|animator|shader|motion|media|studio[_-]?fx|chibi|documentary|rea[_-]?video)/.test(hay)) {
     return { pillar: 2, pathway: ['B'], anchorLink: 'swift-cut' };
   }
 
@@ -659,6 +670,51 @@ const SHELF_CURATED_META = {
     ],
     neighbors: ['AvESLuTion_Hyperframe', 'Swift_Cut_Pro']
   },
+  aveslutiondocumentaryvideoautomation: {
+    serial: 'AV-06',
+    stage: 6,
+    motif: 'timeline',
+    badge: 'DOC STUDIO',
+    title: 'Documentary Auto',
+    archetype: 'media',
+    color: '#d97706',
+    highlights: [
+      'Automated documentary scene assembly & script-to-timeline workflow',
+      'Published live on GitHub Pages under /studio/',
+      'Pairs with AvEsLution Voice narration & Swift Cut Pro'
+    ],
+    neighbors: ['AvEsLution_Voice', 'Swift_Cut_Pro']
+  },
+  aveslutionchibistudio: {
+    serial: 'AV-07',
+    stage: 7,
+    motif: 'prism',
+    badge: 'CHIBI FX',
+    title: 'Chibi Studio',
+    archetype: 'media',
+    color: '#fbbf24',
+    highlights: [
+      'Stylized Chibi character & illustration authoring tool',
+      'Built in TypeScript as part of the AvEsLution Creative Suite',
+      'Feeds mascot & character artwork into Hero Kai & media reels'
+    ],
+    neighbors: ['AvEsLuTioN_Kinoframe', 'Hero_Kai_Capybara_GO']
+  },
+  aveslutionreavideo: {
+    serial: 'AV-08',
+    stage: 8,
+    motif: 'motion-reel',
+    badge: 'REA VIDEO',
+    title: 'REA Video',
+    archetype: 'media',
+    color: '#c2410c',
+    highlights: [
+      'Automated video production toolkit for creator publishing',
+      'Built in TypeScript for rapid repeatable video generation',
+      'Integrates into the AvEsLution creative media pipeline'
+    ],
+    neighbors: ['AvEsLuTion_Motion_Studio', 'Swift_Cut_Pro']
+  },
   sessioncontinuitysteward: {
     serial: 'AI-01',
     motif: 'chain',
@@ -935,7 +991,7 @@ export function mergeGitHubRepos(baselineRegistry, ghRepos, options = {}) {
 
     const status = liveUrl ? 'Live' : baseRepo.status;
     const liveLabel = liveUrl ? (extractHostLabel(liveUrl) || baseRepo.liveLabel) : baseRepo.liveLabel;
-    const ghDesc = typeof ghMatch.description === 'string' ? ghMatch.description.trim() : '';
+    const ghDesc = cleanGitHubDescription(ghMatch.description);
 
     return {
       ...baseRepo,
@@ -945,7 +1001,7 @@ export function mergeGitHubRepos(baselineRegistry, ghRepos, options = {}) {
         : ghMatch.name,
       github: ghHtmlUrl,
       language: ghMatch.language || baseRepo.language,
-      role: ghDesc || baseRepo.role,
+      role: (ghDesc && ghDesc.length >= 24) ? ghDesc : (baseRepo.role || ghDesc),
       status,
       liveUrl,
       liveLabel,
@@ -987,8 +1043,9 @@ export function mergeGitHubRepos(baselineRegistry, ghRepos, options = {}) {
           ? 'Local / CLI'
           : 'Next deploy');
 
-    const desc = (typeof ghRepo.description === 'string' && ghRepo.description.trim())
-      ? ghRepo.description.trim()
+    const cleanedDesc = cleanGitHubDescription(ghRepo.description);
+    const desc = cleanedDesc
+      ? cleanedDesc
       : `Newly discovered public ${ghRepo.language || 'code'} repository synced live from github.com/${username}.`;
 
     const discovered = {

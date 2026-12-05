@@ -22,11 +22,11 @@ function compactLang(lang) {
   return lang || 'Code';
 }
 
-function computeEdgePath(from, to, lowerOffsetY = 0) {
+function computeEdgePath(from, to, lowerOffsetY = 0, bottomEdgeY = 454) {
   const key = `${from.id}->${to.id}`;
   if (key === 'swift-cut->kindness-city') {
-    const midY = 454 + lowerOffsetY;
-    return `M ${from.x} ${from.y + 22} C ${from.x + 56} ${midY}, ${to.x - 90} ${midY}, ${to.x - 36} ${to.y + 22}`;
+    const midY = Math.max(454 + lowerOffsetY, bottomEdgeY);
+    return `M ${from.x + 74} ${from.y + 8} C ${from.x + 112} ${midY}, ${to.x - 110} ${midY}, ${to.x - 74} ${to.y + 8}`;
   }
   if (key === 'swift-cut->kai-adventures') {
     const midY = 206 + lowerOffsetY;
@@ -99,7 +99,7 @@ export const constellationModule = {
         (from.linksTo || []).forEach((targetId) => {
           const to = posById[targetId];
           if (!to) return;
-          const d = computeEdgePath(from, to, lowerOffsetY);
+          const d = computeEdgePath(from, to, lowerOffsetY, viewBoxHeight - 18);
 
           const edgeInPathway = activePathway === 'all'
             ? (from.id === selectedNodeId || to.id === selectedNodeId)

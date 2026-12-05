@@ -10,11 +10,15 @@
   if (document.getElementById('switcherFab') || document.getElementById('aves-hub-switcher')) return;
 
   const FALLBACK_SITES = [
-    { short: 'Master Hub', url: 'https://avescheong.github.io/' },
+    { short: 'Master Hub', url: 'https://avescheong.github.io/GitHub_Aves_Cheong/' },
     { short: 'Hero Kai', url: 'https://kaipy.netlify.app/' },
     { short: 'PYGameStudio', url: 'https://kaipystudio.netlify.app/' },
     { short: 'Dashboard', url: 'https://kaidash1.netlify.app/' },
     { short: 'San Jie', url: 'https://sanjie26.netlify.app/' },
+    { short: 'AvEsLution Voice', url: 'https://avescheong.github.io/AvEsLution_Voice/' },
+    { short: 'Hyperframe', url: 'https://avescheong.github.io/AvESLuTion_Hyperframe/' },
+    { short: 'Motion Studio', url: 'https://avescheong.github.io/AvEsLuTion_Motion_Studio/' },
+    { short: 'Documentary Studio', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/' },
     { short: 'Kindness City', url: 'https://kindnesscity.netlify.app/' },
     { short: 'All Repos', url: 'https://github.com/avescheong?tab=repositories' }
   ];

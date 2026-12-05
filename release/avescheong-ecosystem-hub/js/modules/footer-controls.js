@@ -32,6 +32,7 @@ export const footerControlsModule = {
 
       const extraLiveRepos = [];
       state.registry.repos.forEach((r) => {
+        if (r.id === 'ecosystem-hub') return;
         const href = sanitizeUrl(r.liveUrl);
         if (!href || existingIds.has(r.id) || existingHrefs.has(href)) return;
         existingHrefs.add(href);
@@ -41,6 +42,7 @@ export const footerControlsModule = {
       extraLiveRepos.slice(0, 4).forEach((repo) => {
         const href = sanitizeUrl(repo.liveUrl);
         if (!href) return;
+        const displayName = String(repo.short || repo.name).replace(/^Stage\s+\d+\s*·\s*/i, '').trim();
         const derived = deriveDeploymentStatus(repo, { state: 'live', label: 'Live', detail: repo.liveLabel });
         const a = document.createElement('a');
         a.className = 'f-link-item';
@@ -48,14 +50,14 @@ export const footerControlsModule = {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.dataset.repoId = repo.id;
-        a.dataset.linkName = repo.short;
+        a.dataset.linkName = displayName;
         a.dataset.deployState = derived.state;
         a.dataset.defaultState = derived.state;
         a.dataset.defaultLabel = derived.label;
         a.dataset.defaultDetail = derived.detail;
         a.dataset.dynamicFooterLink = 'true';
         a.innerHTML = `
-          ${escapeHtml(repo.short)}
+          ${escapeHtml(displayName)}
           <span class="f-link-tooltip" role="tooltip">
             <span class="f-tip-dot" aria-hidden="true"></span>
             <strong class="f-tip-state">${escapeHtml(derived.label)}</strong>

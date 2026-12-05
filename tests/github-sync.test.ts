@@ -7,6 +7,7 @@ import { BASELINE_REGISTRY, BASE_ROUTES, CONTACT_EMAIL, PHASE2_APPS } from '../p
 import {
   escapeHtml,
   sanitizeUrl,
+  cleanGitHubDescription,
   classifyPillar,
   mergeGitHubRepos,
   deriveDeploymentStatus,
@@ -124,6 +125,13 @@ test('classifyPillar honors explicit GitHub topic overrides and keyword routing'
 });
 
 test('buildCosmosPayload keeps 100% repo count, pillar count, and Kinoframe parity between Hub and 3D Cosmos', () => {
+  assert.equal(BASELINE_REGISTRY.repos.length, 23, 'Curated baseline should reflect all 23 live public repositories');
+  assert.equal(
+    BASELINE_REGISTRY.repos.filter((r) => r.status === 'Live').length,
+    11,
+    'Curated baseline should reflect all 11 live repositories'
+  );
+
   const { registry } = mergeGitHubRepos(BASELINE_REGISTRY, [
     {
       name: 'Image_Effects_Animator',
@@ -145,12 +153,22 @@ test('buildCosmosPayload keeps 100% repo count, pillar count, and Kinoframe pari
       language: 'HTML',
       fork: false,
       archived: false
+    },
+    {
+      name: 'Future_Cosmos_Probe',
+      html_url: 'https://github.com/avescheong/Future_Cosmos_Probe',
+      description: 'Experimental probe · Hub: https://avescheong.github.io/GitHub_Aves_Cheong/',
+      language: 'TypeScript',
+      has_pages: true,
+      topics: ['pillar-2'],
+      fork: false,
+      archived: false
     }
   ]);
 
   const payload = buildCosmosPayload(registry);
   assert.equal(payload.total, registry.repos.length);
-  assert.equal(payload.repositories.length, 19);
+  assert.equal(payload.repositories.length, 24);
   assert.equal(
     payload.repositories.some((r: { name: string }) => r.name === 'Image_Effects_Animator'),
     false,
@@ -160,6 +178,12 @@ test('buildCosmosPayload keeps 100% repo count, pillar count, and Kinoframe pari
     payload.repositories.some((r: { name: string }) => r.name === 'AvEsLuTioN_Kinoframe'),
     true
   );
+  const probe = payload.repositories.find((r: { name: string }) => r.name === 'Future_Cosmos_Probe');
+  assert.ok(probe);
+  assert.equal(probe.liveUrl, 'https://avescheong.github.io/Future_Cosmos_Probe/');
+  assert.equal(probe.description, 'Experimental probe');
+  assert.equal(cleanGitHubDescription('Hello world · Hub: https://avescheong.github.io/GitHub_Aves_Cheong/'), 'Hello world');
+
   const sumPillars =
     payload.pillarCounts['hero-kai'] +
     payload.pillarCounts.aveslution +
@@ -361,7 +385,16 @@ test('buildShelfPayload maintains 100% repo parity, Kinoframe deduplication, and
     },
     {
       name: 'AvEsLuTion_Documentary_VIdeo_Automation',
-      html_url: 'https://github.com/avescheong/AvEsLuTioN_Documentary_VIdeo_Automation',
+      html_url: 'https://github.com/avescheong/AvEsLuTion_Documentary_VIdeo_Automation',
+      homepage: '',
+      has_pages: true,
+      language: 'HTML',
+      fork: false,
+      archived: false
+    },
+    {
+      name: 'AvEsLuTion_New_Pages_Demo',
+      html_url: 'https://github.com/avescheong/AvEsLuTion_New_Pages_Demo',
       homepage: '',
       has_pages: true,
       language: 'TypeScript',
@@ -403,7 +436,16 @@ test('buildShelfPayload maintains 100% repo parity, Kinoframe deduplication, and
   assert.equal(docAuto.archetype, 'media');
   assert.equal(
     docAuto.liveUrl,
-    'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/'
+    'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/'
+  );
+
+  const newPagesDemo = shelf.repositories.find((r: { repo: string }) => r.repo === 'AvEsLuTion_New_Pages_Demo');
+  assert.ok(newPagesDemo);
+  assert.equal(newPagesDemo.pillar, 'aveslution');
+  assert.equal(newPagesDemo.archetype, 'media');
+  assert.equal(
+    newPagesDemo.liveUrl,
+    'https://avescheong.github.io/AvEsLuTion_New_Pages_Demo/'
   );
 
   const unsafeRepo = shelf.repositories.find((r: { repo: string }) => r.repo === 'Unsafe_Test_Repo');

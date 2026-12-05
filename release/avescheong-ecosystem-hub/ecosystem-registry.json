@@ -4,10 +4,10 @@
   "githubUsername": "avescheong",
   "contactEmail": "avescheong@gmail.com",
   "location": "Penang, Malaysia",
-  "auditDate": "2026-11-30",
+  "auditDate": "2026-12-05",
   "githubSource": "https://api.github.com/users/avescheong/repos",
-  "totalBaselineRepositories": 18,
-  "liveAppCount": 6,
+  "totalBaselineRepositories": 23,
+  "liveAppCount": 11,
   "routes": [
     {
       "id": "kai-adventures",
@@ -50,6 +50,50 @@
       "url": "https://sanjie26.netlify.app/",
       "host": "sanjie26.netlify.app",
       "role": "San Jie Guardians class website & comics showcase",
+      "status": 301,
+      "live": true
+    },
+    {
+      "id": "voice",
+      "path": "/voice",
+      "label": "AvEsLution Voice",
+      "repo": "AvEsLution_Voice",
+      "url": "https://avescheong.github.io/AvEsLution_Voice/",
+      "host": "avescheong.github.io",
+      "role": "Bilingual (EN/ZH) Text-to-Audio & Voice Cloning Studio",
+      "status": 301,
+      "live": true
+    },
+    {
+      "id": "hyperframe",
+      "path": "/hyperframe",
+      "label": "Hyperframe",
+      "repo": "AvESLuTion_Hyperframe",
+      "url": "https://avescheong.github.io/AvESLuTion_Hyperframe/",
+      "host": "avescheong.github.io",
+      "role": "Responsive media & Hyperframe website embed studio",
+      "status": 301,
+      "live": true
+    },
+    {
+      "id": "motion-studio",
+      "path": "/motion",
+      "label": "Motion Studio",
+      "repo": "AvEsLuTion_Motion_Studio",
+      "url": "https://avescheong.github.io/AvEsLuTion_Motion_Studio/",
+      "host": "avescheong.github.io",
+      "role": "Offline-first commercial motion video studio with 15 kinetic templates",
+      "status": 301,
+      "live": true
+    },
+    {
+      "id": "doc-video-automation",
+      "path": "/docvideo",
+      "label": "Documentary Studio",
+      "repo": "AvEsLuTion_Documentary_VIdeo_Automation",
+      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/",
+      "host": "avescheong.github.io",
+      "role": "Automated documentary video production studio",
       "status": 301,
       "live": true
     },
@@ -119,12 +163,52 @@
       "github": "https://github.com/avescheong/San_Jie_Guardians_Website"
     },
     {
+      "id": "voice",
+      "repo": "AvEsLution_Voice",
+      "short": "Stage 1 · Voice",
+      "pillar": 2,
+      "url": "https://avescheong.github.io/AvEsLution_Voice/",
+      "github": "https://github.com/avescheong/AvEsLution_Voice"
+    },
+    {
+      "id": "hyperframe",
+      "repo": "AvESLuTion_Hyperframe",
+      "short": "Stage 3 · Hyperframe",
+      "pillar": 2,
+      "url": "https://avescheong.github.io/AvESLuTion_Hyperframe/",
+      "github": "https://github.com/avescheong/AvESLuTion_Hyperframe"
+    },
+    {
+      "id": "motion-studio",
+      "repo": "AvEsLuTion_Motion_Studio",
+      "short": "Motion Studio",
+      "pillar": 2,
+      "url": "https://avescheong.github.io/AvEsLuTion_Motion_Studio/",
+      "github": "https://github.com/avescheong/AvEsLuTion_Motion_Studio"
+    },
+    {
+      "id": "doc-video-automation",
+      "repo": "AvEsLuTion_Documentary_VIdeo_Automation",
+      "short": "Documentary Studio",
+      "pillar": 2,
+      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/",
+      "github": "https://github.com/avescheong/AvEsLuTion_Documentary_VIdeo_Automation"
+    },
+    {
       "id": "kindness-city",
       "repo": "Kindness_City_Website",
       "short": "Kindness City",
       "pillar": 4,
       "url": "https://kindnesscity.netlify.app/",
       "github": "https://github.com/avescheong/Kindness_City_Website"
+    },
+    {
+      "id": "ecosystem-hub",
+      "repo": "GitHub_Aves_Cheong",
+      "short": "Ecosystem Hub",
+      "pillar": 4,
+      "url": "https://avescheong.github.io/GitHub_Aves_Cheong/",
+      "github": "https://github.com/avescheong/GitHub_Aves_Cheong"
     }
   ],
   "topicRoutingOverrides": [

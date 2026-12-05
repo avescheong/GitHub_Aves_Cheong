@@ -2,14 +2,14 @@
 
 All notable releases for the **avescheong Unified Ecosystem Master Hub** are documented here.
 
-## [1.0.1] — 2026-11-30
+## [1.0.1] — 2026-12-05
 
 ### Fixes & Improvements
-- **Live GitHub Sync & Canonical URLs:** Preserved `https://sanjie26.netlify.app/` for `San_Jie_Guardians_Website` against stale GitHub homepage metadata (`sanjie01.netlify.app`), deduplicated redirect paths in the Architecture Workbench, and kept footer `href`s synced with tooltips.
-- **3D Elemental Cosmos Parity & Security:** Updated baseline data and `PATHWAY_CHAINS` to 18 repos (`AvEsLuTioN_Kinoframe` + `San_Jie_Guardians_Website`), fixed the `/17 Repos` health monitor denominator, added HTML escaping / URL sanitization in inspector & directory modals, and hardened standalone GitHub sync.
-- **Workbench & Drop-in Switcher:** Fixed `highlightLine()` tokenization in `architecture.js`, added runnable `public/hub-switcher.js` (included in `release/`), synced Cosmos warp chips bidirectionally, raised `Ctrl+K` Quick Switcher above Fullscreen Cosmos (`z-index: 85`), and preserved single-layer `Escape` dismissal.
-- **Scroll, Atlas & Build Tooling:** Fixed desktop `#stats` counter scrub-reset in `hero-motion.js`, updated pre-hydration baseline counts in `index.html`, added `data-lenis-prevent` to scrollable modals/console, fixed Atlas `New` filter jump and card text clamping, upgraded `esbuild` to `^0.28.2` + `tsconfig.json` Node types, and made `vite.config.ts` / `build-release.mjs` subpath-safe and cross-platform.
-- **GitHub Pages & Ecosystem Sync:** Enabled GitHub Actions Pages deployment (`https://avescheong.github.io/GitHub_Aves_Cheong/`) and synchronized `README.md` Ecosystem Hub links, About descriptions, and `pillar-1`..`pillar-4` topics across all 19 public repositories.
+- **Full 23-Repo Live Ecosystem Update:** Synchronized curated baseline, Circular Glide Dial, `netlify.toml`, `hub-switcher.js`, `AvesHubMotionCircular`, and `index.html` with all 23 live public repositories on `github.com/avescheong` (11 live web deployments), adding `AvEsLuTion_Motion_Studio`, `AvEsLuTion_Documentary_VIdeo_Automation`, `AvEsLution_Chibi_Studio`, `AvEsLuTion_REA_Video`, and `GitHub_Aves_Cheong`, and promoting `AvEsLution_Voice` and `AvESLuTion_Hyperframe` to Live GitHub Pages.
+- **Live GitHub Sync & Canonical URLs:** Preserved `https://sanjie26.netlify.app/` for `San_Jie_Guardians_Website` against stale GitHub homepage metadata (`sanjie01.netlify.app`), stripped trailing `Hub: https://avescheong.github.io/GitHub_Aves_Cheong/` footers from live GitHub descriptions, auto-derived GitHub Pages URLs (`has_pages`) across Hub, Dial, and 3D Cosmos, and added dynamic bottom-edge clearance in the 2D Constellation SVG for 8+ Pillar 2 repositories.
+- **3D Elemental Cosmos & Circular Glide Dial Parity:** Hardened embedded and standalone sync across both iframes, fixed `/17 Repos` denominator drift, added HTML escaping / URL sanitization in inspector & directory modals, and synchronized `AvesHubMotionCircular/data/repos-live.json` live from GitHub.
+- **Workbench & Drop-in Switcher:** Fixed `highlightLine()` tokenization in `architecture.js`, updated `public/hub-switcher.js` with all live AvEsLution Pages apps, synced Cosmos warp chips bidirectionally, raised `Ctrl+K` Quick Switcher above Fullscreen modals (`z-index: 85`), and preserved single-layer `Escape` dismissal.
+- **Scroll, Build & Packaging:** Fixed desktop `#stats` counter scrub-reset in `hero-motion.js`, added `data-lenis-prevent` to scrollable modals/console, upgraded `esbuild` to `^0.28.2` + `tsconfig.json` Node types, and made `vite.config.ts` / `build-release.mjs` subpath-safe and cross-platform.
 
 ## [1.0.0] — 2026-11-30
 

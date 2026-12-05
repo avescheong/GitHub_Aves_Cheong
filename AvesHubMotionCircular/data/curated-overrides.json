@@ -80,7 +80,7 @@
       "id": "creator",
       "label": "Creator Media Pipeline",
       "pillars": ["aveslution", "hero-kai", "community"],
-      "summary": "AvEsLution_Voice (audio) + Image_Effects_Animator (FX) + AvESLuTion_Hyperframe (scroll scenes) -> Swift_Cut_Pro (video) + AvEsLuTion_Motion_Studio (kinetic ads)."
+      "summary": "AvEsLution_Voice (audio) + AvEsLuTioN_Kinoframe (FX) + AvESLuTion_Hyperframe (scroll scenes) -> Swift_Cut_Pro (video) + AvEsLuTion_Motion_Studio (kinetic ads) + AvEsLuTion_Documentary_VIdeo_Automation."
     },
     {
       "id": "ai-os",
@@ -199,22 +199,37 @@
       "featured": true,
       "pathway": "student",
       "role": "Hero Kai and companion image creator and interactive RPG studio.",
-      "neighbors": ["Hero_Kai_Mini_Project_PYGameStudio", "San_Jie_Guardians_Core_Assets_With_Comics", "Image_Effects_Animator"]
+      "neighbors": ["Hero_Kai_Mini_Project_PYGameStudio", "San_Jie_Guardians_Core_Assets_With_Comics", "AvEsLuTioN_Kinoframe"]
     },
     "San_Jie_Guardians_Core_Assets_With_Comics": {
       "title": "San Jie Guardians Assets & Comics",
-      "shortTitle": "San Jie Guardians",
+      "shortTitle": "San Jie Comics",
       "pillar": "hero-kai",
       "archetype": "book",
       "language": "HTML",
       "color": "#34d399",
-      "liveUrl": null,
-      "status": "Studio Source",
+      "liveUrl": "https://sanjie26.netlify.app/",
+      "status": "Live Web App",
       "pinned": false,
       "featured": true,
       "pathway": "student",
-      "role": "San Jie Guardians core visual assets and bilingual comics showcase.",
-      "neighbors": ["Hero-Kai-Pythonia-Adventures", "Hero_Kai_Capybara_GO", "Kindness_City_Website"]
+      "role": "San Jie Guardians core visual assets and bilingual comics showcase live at sanjie26.netlify.app.",
+      "neighbors": ["San_Jie_Guardians_Website", "Hero-Kai-Pythonia-Adventures", "Hero_Kai_Capybara_GO", "Kindness_City_Website"]
+    },
+    "San_Jie_Guardians_Website": {
+      "title": "San Jie Guardians Website",
+      "shortTitle": "San Jie Guardians",
+      "pillar": "hero-kai",
+      "archetype": "app",
+      "language": "HTML",
+      "color": "#0d9488",
+      "liveUrl": "https://sanjie26.netlify.app/",
+      "status": "Live Web App",
+      "pinned": false,
+      "featured": true,
+      "pathway": "student",
+      "role": "Live website for San Jie Class students — lessons applied in action together with San Jie Comics at sanjie26.netlify.app.",
+      "neighbors": ["San_Jie_Guardians_Core_Assets_With_Comics", "Hero-Kai-Pythonia-Adventures", "Kindness_City_Website"]
     },
     "AvEsLution_Voice": {
       "title": "AvEsLution Voice",
@@ -223,27 +238,27 @@
       "archetype": "media",
       "language": "TypeScript",
       "color": "#d97706",
-      "liveUrl": null,
-      "status": "Stage 1 · Audio",
+      "liveUrl": "https://avescheong.github.io/AvEsLution_Voice/",
+      "status": "Live Web App",
       "pinned": false,
-      "featured": false,
+      "featured": true,
       "pathway": "creator",
       "role": "Stage 1 (Audio): Text-to-voice converter for narration and voiceovers.",
-      "neighbors": ["Swift_Cut_Pro", "Hero-Kai-Pythonia-Adventures", "Kindness_City_Website"]
+      "neighbors": ["Swift_Cut_Pro", "AvEsLuTion_Documentary_VIdeo_Automation", "Hero-Kai-Pythonia-Adventures"]
     },
-    "Image_Effects_Animator": {
-      "title": "Image Effects Animator",
-      "shortTitle": "Image FX Animator",
+    "AvEsLuTioN_Kinoframe": {
+      "title": "AvEsLuTioN Kinoframe",
+      "shortTitle": "Kinoframe FX",
       "pillar": "aveslution",
       "archetype": "media",
       "language": "TypeScript",
       "color": "#f59e0b",
       "liveUrl": null,
-      "status": "Stage 2 · Visual FX",
+      "status": "Stage 2 · Kinoframe",
       "pinned": false,
       "featured": false,
       "pathway": "creator",
-      "role": "Stage 2 (Visual FX): Creates animated effects for images and artwork.",
+      "role": "Stage 2 (Kinoframe FX): Creates animated motion effects for images and artwork.",
       "neighbors": ["AvESLuTion_Hyperframe", "Swift_Cut_Pro", "Hero_Kai_Capybara_GO"]
     },
     "AvESLuTion_Hyperframe": {
@@ -253,13 +268,13 @@
       "archetype": "media",
       "language": "TypeScript",
       "color": "#ea580c",
-      "liveUrl": null,
-      "status": "Stage 3 · Scenes",
+      "liveUrl": "https://avescheong.github.io/AvESLuTion_Hyperframe/",
+      "status": "Live Web App",
       "pinned": false,
       "featured": true,
       "pathway": "creator",
       "role": "Stage 3 (Interactive Scenes): Tool to create scroll-scrubbed Hyperframe scenes.",
-      "neighbors": ["Image_Effects_Animator", "Swift_Cut_Pro", "Hero_Kai_Mini_Project_PYGameStudio", "Kindness_City_Website"]
+      "neighbors": ["AvEsLuTioN_Kinoframe", "Swift_Cut_Pro", "Hero_Kai_Mini_Project_PYGameStudio", "Kindness_City_Website"]
     },
     "Swift_Cut_Pro": {
       "title": "Swift Cut Pro",
@@ -274,7 +289,7 @@
       "featured": false,
       "pathway": "creator",
       "role": "Stage 4 (Video Assembly): Simple browser video editing tool for rapid final cuts.",
-      "neighbors": ["AvEsLution_Voice", "Image_Effects_Animator", "AvESLuTion_Hyperframe"]
+      "neighbors": ["AvEsLution_Voice", "AvEsLuTioN_Kinoframe", "AvESLuTion_Hyperframe"]
     },
     "AvEsLuTion_Motion_Studio": {
       "title": "AvEsLuTion Motion Studio",
@@ -289,7 +304,52 @@
       "featured": true,
       "pathway": "creator",
       "role": "Stage 5 (Kinetic Commercial Studio): Offline 128 BPM beat-synced motion ad studio with 15 commercial templates.",
-      "neighbors": ["AvESLuTion_Hyperframe", "Swift_Cut_Pro", "Image_Effects_Animator"]
+      "neighbors": ["AvESLuTion_Hyperframe", "Swift_Cut_Pro", "AvEsLuTioN_Kinoframe"]
+    },
+    "AvEsLuTion_Documentary_VIdeo_Automation": {
+      "title": "AvEsLuTion Documentary Automation",
+      "shortTitle": "Documentary Studio",
+      "pillar": "aveslution",
+      "archetype": "media",
+      "language": "HTML",
+      "color": "#ea580c",
+      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/",
+      "status": "Live Web App",
+      "pinned": false,
+      "featured": true,
+      "pathway": "creator",
+      "role": "Stage 6 (Documentary Automation): Script-to-storyboard documentary video automation browser studio.",
+      "neighbors": ["AvEsLution_Voice", "AvEsLuTion_Motion_Studio", "Swift_Cut_Pro"]
+    },
+    "AvEsLution_Chibi_Studio": {
+      "title": "AvEsLution Chibi Studio",
+      "shortTitle": "Chibi Studio",
+      "pillar": "aveslution",
+      "archetype": "media",
+      "language": "HTML",
+      "color": "#f59e0b",
+      "liveUrl": null,
+      "status": "Stage 7 · Chibi FX",
+      "pinned": false,
+      "featured": false,
+      "pathway": "creator",
+      "role": "Stage 7 (Chibi Studio): Chibi character & sticker creation studio for Hero Kai and San Jie storytelling.",
+      "neighbors": ["AvEsLuTioN_Kinoframe", "Hero_Kai_Capybara_GO"]
+    },
+    "AvEsLuTion_REA_Video": {
+      "title": "AvEsLuTion REA Video",
+      "shortTitle": "REA Video",
+      "pillar": "aveslution",
+      "archetype": "media",
+      "language": "TypeScript",
+      "color": "#d97706",
+      "liveUrl": null,
+      "status": "Stage 8 · REA Video",
+      "pinned": false,
+      "featured": false,
+      "pathway": "creator",
+      "role": "Stage 8 (REA Video): TypeScript rapid video creation and scene assembly workspace.",
+      "neighbors": ["AvEsLuTion_Motion_Studio", "Swift_Cut_Pro"]
     },
     "Session_Continuity_Steward": {
       "title": "Session Continuity Steward",

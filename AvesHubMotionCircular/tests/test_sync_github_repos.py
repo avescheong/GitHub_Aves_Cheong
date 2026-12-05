@@ -31,8 +31,8 @@ def test_offline_curated_baseline():
     assert "[SYNC SUCCESS]" in res.stderr
 
     data = json.loads(LIVE_OUT.read_text(encoding="utf-8"))
-    assert data["stats"]["totalRepos"] == 18, f"Expected 18 curated repos, got {data['stats']['totalRepos']}"
-    assert data["stats"]["liveApps"] == 5, f"Expected 5 live apps, got {data['stats']['liveApps']}"
+    assert data["stats"]["totalRepos"] == 22, f"Expected 22 curated repos, got {data['stats']['totalRepos']}"
+    assert data["stats"]["liveApps"] == 10, f"Expected 10 live apps, got {data['stats']['liveApps']}"
     pillar_ids = {p["id"] for p in data["pillars"]}
     assert {"hero-kai", "aveslution", "ai-os", "community"}.issubset(pillar_ids)
 
@@ -48,12 +48,12 @@ def test_future_repo_3tier_classification():
         # 1. Existing curated repo updated with stars
         {
             "name": "Hero-Kai-Pythonia-Adventures",
-            "description": "Interactive Python storybook",
+            "description": "Interactive Python storybook · Hub: https://avescheong.github.io/GitHub_Aves_Cheong/",
             "html_url": "https://github.com/avescheong/Hero-Kai-Pythonia-Adventures",
             "homepage": "https://kaipy.netlify.app/",
             "has_pages": False,
             "language": "HTML",
-            "topics": ["pillar-hero-kai", "shelf-book", "shelf-featured"],
+            "topics": ["pillar-1", "shelf-book", "shelf-featured"],
             "stargazers_count": 7,
             "fork": False,
             "archived": False,

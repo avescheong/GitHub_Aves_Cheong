@@ -618,6 +618,7 @@ export const architectureModule = {
       const seenPaths = new Set(BASE_ROUTES.map((r) => r.path));
       const extraLive = [];
       state.registry.repos.forEach((r) => {
+        if (r.id === 'ecosystem-hub') return;
         const cleanUrl = sanitizeUrl(r.liveUrl);
         if (!cleanUrl || baseIds.has(r.id) || seenUrls.has(cleanUrl)) return;
         seenUrls.add(cleanUrl);
