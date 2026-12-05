@@ -128,9 +128,14 @@ test('buildCosmosPayload keeps 100% repo count, pillar count, and Kinoframe pari
   assert.equal(BASELINE_REGISTRY.repos.length, 23, 'Curated baseline should reflect all 23 live public repositories');
   assert.equal(
     BASELINE_REGISTRY.repos.filter((r) => r.status === 'Live').length,
-    11,
-    'Curated baseline should reflect all 11 live repositories'
+    12,
+    'Curated baseline should reflect all 12 live repositories'
   );
+  const chibi = BASELINE_REGISTRY.repos.find((r) => r.id === 'chibi-studio');
+  assert.ok(chibi, 'chibi-studio should exist in baseline registry');
+  assert.equal(chibi.status, 'Live');
+  assert.equal(chibi.liveUrl, 'https://avescheong.github.io/AvEsLution_Chibi_Studio/');
+  assert.ok(BASE_ROUTES.some((r) => r.id === 'chibi-studio' && r.path === '/chibi'));
 
   const { registry } = mergeGitHubRepos(BASELINE_REGISTRY, [
     {
@@ -529,4 +534,6 @@ test('Release HTML and JS modules stamp matching content-hash ?v= cache-busting 
   const hyperframeJs = fs.readFileSync(path.join(root, 'public', 'assets', 'hyperframe', 'hyperframe.js'), 'utf8');
   assert.equal(hyperframeJs.includes('new ResizeObserver'), true);
   assert.equal(hyperframeJs.includes("window.addEventListener('load', resize"), true);
+  assert.equal(hyperframeJs.includes('isSoftwareGl'), true, 'hyperframe.js must detect software WebGL renderers');
+  assert.equal(hyperframeJs.includes("fxCtx.filter = 'blur("), false, 'hyperframe.js must not invoke per-leaf Gaussian fxCtx.filter blur each frame');
 });

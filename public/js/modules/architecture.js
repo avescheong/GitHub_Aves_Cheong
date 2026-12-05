@@ -1065,8 +1065,10 @@ export const architectureModule = {
 
     if (simToggleAllBtn) {
       simToggleAllBtn.addEventListener('click', () => {
-        const available = getAvailableSimApps(store.getState());
-        if (simulatedPhase2.size === available.length) {
+        const state = store.getState();
+        const available = getAvailableSimApps(state);
+        const activeCount = getActiveSimApps(state).length;
+        if (activeCount === available.length) {
           simulatedPhase2.clear();
           activeRoutePath = '/kai';
           activeMiniSiteId = 'kai-adventures';

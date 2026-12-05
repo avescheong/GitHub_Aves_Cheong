@@ -38,6 +38,7 @@
     images: [],
     maskImg: null,
     useWebGL: false,
+    isSoftwareGl: false,
     gl: null,
     glProg: null,
     glLocs: {},
@@ -50,6 +51,8 @@
     manualLockUntil: 0,
     lastStageIdx: -1,
     rafId: 0,
+    lastDrawMs: 0,
+    dirty: true,
     inView: true,
     mouseX: 0,
     mouseY: 0,
@@ -245,6 +248,15 @@
     try {
       const gl = glCanvas.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'high-performance' });
       if (!gl) return false;
+      try {
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        const rendererStr = String(
+          (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '') || gl.getParameter(gl.RENDERER) || ''
+        );
+        state.isSoftwareGl = /swiftshader|llvmpipe|software|mesa offscreen|microsoft basic/i.test(rendererStr);
+      } catch (_) {
+        state.isSoftwareGl = false;
+      }
       const compile = (type, src) => {
         const sh = gl.createShader(type);
         gl.shaderSource(sh, src);
@@ -413,6 +425,8 @@
       img.onload = () => {
         state.images[idx] = img;
         uploadTexture(idx, state.glTextures[idx], img);
+        state.dirty = true;
+        scheduleRender();
       };
       img.src = src;
     });
@@ -421,13 +435,16 @@
     mImg.onload = () => {
       state.maskImg = mImg;
       uploadTexture(4, state.maskTex, mImg);
+      state.dirty = true;
+      scheduleRender();
     };
     mImg.src = MASK_SOURCE;
   }
 
   let hasSized = false;
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rawDpr = window.devicePixelRatio || 1;
+    const dpr = state.isSoftwareGl ? Math.min(rawDpr, 0.75) : Math.min(rawDpr, 2);
     const rawW = stageEl.clientWidth;
     const rawH = stageEl.clientHeight;
     const w = Math.max(1, rawW > 0 ? rawW : window.innerWidth);
@@ -436,6 +453,7 @@
     const ch = Math.round(h * dpr);
     if (hasSized && glCanvas.width === cw && glCanvas.height === ch) return;
     hasSized = true;
+    state.dirty = true;
     glCanvas.width = cw;
     glCanvas.height = ch;
     fxCanvas.width = cw;
@@ -732,12 +750,19 @@
       fxCtx.translate(x, y);
       fxCtx.rotate(lf.rot);
       fxCtx.scale(1, flipScale);
-      if (lf.isSoft) fxCtx.filter = 'blur(1.4px)';
 
+      const leafAlpha = lf.isSoft ? lf.alpha * 0.72 : lf.alpha;
       const grad = fxCtx.createLinearGradient(-s, -s * 0.45, s, s * 0.45);
-      grad.addColorStop(0, `rgba(${darkRGB[0]},${darkRGB[1]},${darkRGB[2]},${lf.alpha.toFixed(3)})`);
-      grad.addColorStop(0.55, `rgba(${topTone[0]},${topTone[1]},${topTone[2]},${lf.alpha.toFixed(3)})`);
-      grad.addColorStop(1, `rgba(${darkRGB[0]},${darkRGB[1]},${darkRGB[2]},${(lf.alpha * 0.9).toFixed(3)})`);
+      grad.addColorStop(0, `rgba(${darkRGB[0]},${darkRGB[1]},${darkRGB[2]},${leafAlpha.toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(${topTone[0]},${topTone[1]},${topTone[2]},${leafAlpha.toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${darkRGB[0]},${darkRGB[1]},${darkRGB[2]},${(leafAlpha * 0.88).toFixed(3)})`);
+
+      if (lf.isSoft) {
+        fxCtx.fillStyle = `rgba(${topTone[0]},${topTone[1]},${topTone[2]},${(leafAlpha * 0.24).toFixed(3)})`;
+        fxCtx.beginPath();
+        fxCtx.ellipse(0, 0, s * 1.18, s * 0.62, 0, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
 
       fxCtx.fillStyle = grad;
       fxCtx.beginPath();
@@ -805,6 +830,8 @@
     const nowSec = performance.now() * 0.001;
     const uv = screenToArtUv(e.clientX, e.clientY);
     spawnRipple(uv.nx, uv.ny, 1.25, nowSec);
+    state.dirty = true;
+    scheduleRender();
   }
 
   function scheduleRender() {
@@ -817,15 +844,27 @@
     state.rafId = 0;
     if (!state.inView || document.hidden) return;
 
-    const t = now * 0.001;
+    const prevTarget = state.targetProgress;
     pollScrollProgress(now);
+    const scrollChanged = Math.abs(state.targetProgress - prevTarget) > 0.0005 ||
+      Math.abs(state.targetProgress - state.currentProgress) > 0.002;
+
+    if (state.isSoftwareGl && !state.dirty && !scrollChanged && (now - state.lastDrawMs) < 150) {
+      scheduleRender();
+      return;
+    }
+    state.lastDrawMs = now;
+    state.dirty = false;
+
+    const t = now * 0.001;
 
     if (!reducedMotion && t >= state.nextAmbientRippleTime) {
       spawnRipple(0.36 + Math.random() * 0.28, 0.67 + Math.random() * 0.12, 0.58, t);
       state.nextAmbientRippleTime = t + 2.6 + Math.random() * 2.4;
     }
 
-    state.currentProgress += (state.targetProgress - state.currentProgress) * 0.13;
+    const lerpRate = state.isSoftwareGl ? 0.38 : 0.13;
+    state.currentProgress += (state.targetProgress - state.currentProgress) * lerpRate;
     state.smoothMouseX += (state.mouseX - state.smoothMouseX) * 0.06;
     state.smoothMouseY += (state.mouseY - state.smoothMouseY) * 0.06;
 
@@ -884,9 +923,14 @@
     setProgress: (p, lockMs) => {
       state.targetProgress = clamp(Number(p) || 0, 0, 1);
       state.manualLockUntil = performance.now() + (lockMs || 2500);
+      state.dirty = true;
       scheduleRender();
     },
-    triggerRipple: (nx, ny, strength) => spawnRipple(nx, ny, strength || 1.0, performance.now() * 0.001),
+    triggerRipple: (nx, ny, strength) => {
+      spawnRipple(nx, ny, strength || 1.0, performance.now() * 0.001);
+      state.dirty = true;
+      scheduleRender();
+    },
     onStageChange: (cb) => { if (typeof cb === 'function') state.stageListeners.push(cb); },
     destroy: () => {
       if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }

@@ -328,10 +328,10 @@
       "archetype": "media",
       "language": "HTML",
       "color": "#f59e0b",
-      "liveUrl": null,
-      "status": "Stage 7 · Chibi FX",
+      "liveUrl": "https://avescheong.github.io/AvEsLution_Chibi_Studio/",
+      "status": "Live Web App",
       "pinned": false,
-      "featured": false,
+      "featured": true,
       "pathway": "creator",
       "role": "Stage 7 (Chibi Studio): Chibi character & sticker creation studio for Hero Kai and San Jie storytelling.",
       "neighbors": ["AvEsLuTioN_Kinoframe", "Hero_Kai_Capybara_GO"]

@@ -6,7 +6,7 @@
 // smooth Lenis page scroll.
 // ============================================================================
 
-import { buildShelfPayload } from '../github-sync.js?v=51c6ba1d';
+import { buildShelfPayload } from '../github-sync.js?v=aa3b5e4a';
 
 export const atlasStageModule = {
   id: 'atlas-stage',

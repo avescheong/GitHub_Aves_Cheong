@@ -19,6 +19,7 @@
     { short: 'Hyperframe', url: 'https://avescheong.github.io/AvESLuTion_Hyperframe/' },
     { short: 'Motion Studio', url: 'https://avescheong.github.io/AvEsLuTion_Motion_Studio/' },
     { short: 'Documentary Studio', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/' },
+    { short: 'Chibi Studio', url: 'https://avescheong.github.io/AvEsLution_Chibi_Studio/' },
     { short: 'Kindness City', url: 'https://kindnesscity.netlify.app/' },
     { short: 'All Repos', url: 'https://github.com/avescheong?tab=repositories' }
   ];

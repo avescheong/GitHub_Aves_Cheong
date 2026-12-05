@@ -5,7 +5,7 @@
 // and automatically appends newly promoted live web apps from GitHub.
 // ============================================================================
 
-import { deriveDeploymentStatus, escapeHtml, sanitizeUrl } from '../github-sync.js?v=51c6ba1d';
+import { deriveDeploymentStatus, escapeHtml, sanitizeUrl } from '../github-sync.js?v=aa3b5e4a';
 
 export const footerControlsModule = {
   id: 'footer-controls',
@@ -39,7 +39,7 @@ export const footerControlsModule = {
         extraLiveRepos.push(r);
       });
 
-      extraLiveRepos.slice(0, 4).forEach((repo) => {
+      extraLiveRepos.slice(0, 8).forEach((repo) => {
         const href = sanitizeUrl(repo.liveUrl);
         if (!href) return;
         const displayName = String(repo.short || repo.name).replace(/^Stage\s+\d+\s*·\s*/i, '').trim();

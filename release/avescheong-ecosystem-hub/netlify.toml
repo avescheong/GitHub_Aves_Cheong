@@ -42,6 +42,11 @@
   status = 301
 
 [[redirects]]
+  from = "/chibi"
+  to = "https://avescheong.github.io/AvEsLution_Chibi_Studio/"
+  status = 301
+
+[[redirects]]
   from = "/kindness"
   to = "https://kindnesscity.netlify.app/"
   status = 301

@@ -7,7 +7,7 @@
   "auditDate": "2026-12-05",
   "githubSource": "https://api.github.com/users/avescheong/repos",
   "totalBaselineRepositories": 23,
-  "liveAppCount": 11,
+  "liveAppCount": 12,
   "routes": [
     {
       "id": "kai-adventures",
@@ -94,6 +94,17 @@
       "url": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
       "host": "avescheong.github.io",
       "role": "Automated documentary video production studio",
+      "status": 301,
+      "live": true
+    },
+    {
+      "id": "chibi-studio",
+      "path": "/chibi",
+      "label": "Chibi Studio",
+      "repo": "AvEsLution_Chibi_Studio",
+      "url": "https://avescheong.github.io/AvEsLution_Chibi_Studio/",
+      "host": "avescheong.github.io",
+      "role": "Stylized Chibi character & illustration creator for AvEsLution",
       "status": 301,
       "live": true
     },
@@ -193,6 +204,14 @@
       "pillar": 2,
       "url": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
       "github": "https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation"
+    },
+    {
+      "id": "chibi-studio",
+      "repo": "AvEsLution_Chibi_Studio",
+      "short": "Chibi Studio",
+      "pillar": 2,
+      "url": "https://avescheong.github.io/AvEsLution_Chibi_Studio/",
+      "github": "https://github.com/avescheong/AvEsLution_Chibi_Studio"
     },
     {
       "id": "kindness-city",

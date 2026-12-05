@@ -2,7 +2,7 @@
  * Tropical Rainforest Lake — Living Sanctuary Motion Hyperframe Engine (v4.0)
  * Scroll Progression: Dawn (0.00) -> Noon (0.33) -> Ray (0.67) -> Gold (1.00)
  *
- * Bold Innovation: Interactive Liquid-Mirror Lake Ripple Physics (touch/cursor + falling-leaf
+ * Interactive Liquid-Mirror Lake Ripple Physics (touch/cursor + falling-leaf
  * splash rings in GLSL) + Dynamic Solar Glitter Path + Perspective Water Waves + Horizon Mist
  * + 3-Octave Organic Painted-Grass Wind + Aerodynamic Bird Silhouettes + Hovering Dragonflies.
  */
@@ -23,6 +23,7 @@
   const runway = document.getElementById('rf-hyperframe-runway');
   if (!glCanvas || !fxCanvas || !runway) return;
 
+  const stageEl = document.querySelector('.rf-hyperframe-stage') || runway;
   const fxCtx = fxCanvas.getContext('2d');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hudButtons = Array.from(document.querySelectorAll('.rf-stage-dot'));
@@ -37,6 +38,7 @@
     images: [],
     maskImg: null,
     useWebGL: false,
+    isSoftwareGl: false,
     gl: null,
     glProg: null,
     glLocs: {},
@@ -48,7 +50,10 @@
     currentProgress: 0.0,
     manualLockUntil: 0,
     lastStageIdx: -1,
-    rafId: null,
+    rafId: 0,
+    lastDrawMs: 0,
+    dirty: true,
+    inView: true,
     mouseX: 0,
     mouseY: 0,
     smoothMouseX: 0,
@@ -85,7 +90,6 @@
   }
 
   function spawnRipple(nx, ny, strength, nowSec) {
-    // Only spawn ripples inside the open central lake region
     if (nx < 0.25 || nx > 0.77 || ny < 0.63 || ny > 0.85) return;
     ripplePool[rippleCursor] = { x: nx, y: ny, start: nowSec, strength: clamp(strength, 0.2, 1.4) };
     rippleCursor = (rippleCursor + 1) % MAX_RIPPLES;
@@ -95,7 +99,6 @@
     return 0.65 + 0.35 * Math.sin(t * 0.42) + 0.22 * Math.sin(t * 1.13 + 1.4) + 0.12 * Math.sin(t * 2.31 + 0.6);
   }
 
-  // --- WebGL v4.0 Living Sanctuary Fragment Shader ---
   const VERT_SRC = `
     attribute vec2 aPos;
     varying vec2 vScreenUv;
@@ -119,7 +122,7 @@
     uniform vec2 uCoverScale;
     uniform vec2 uCoverOffset;
     uniform float uReduced;
-    uniform vec4 uRipples[8]; // xy = center uv, z = start time, w = strength
+    uniform vec4 uRipples[8];
 
     float hash(vec2 p) {
       return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -162,7 +165,6 @@
       float grassMask = m.g;
       float canopyMask = m.b;
 
-      // 1. Perspective-foreshortened multi-octave lake water shimmer (tighter near horizon, broader near foreground)
       float nyW = clamp((uv.y - 0.625) / 0.25, 0.0, 1.0);
       float perspFreq = mix(34.0, 12.0, nyW);
       float perspAmp = mix(0.0007, 0.0021, nyW);
@@ -171,14 +173,12 @@
         sin(nyW * (perspFreq * 1.65) + uTime * 1.45 - uv.x * 13.0) * (perspAmp * 0.42);
       vec2 waterDisp = vec2(waterWave * (0.8 + uWind * 0.35), 0.0);
 
-      // 2. BOLD INNOVATION: Interactive Concentric Lake Ripples (cursor/touch + falling leaf splashes!)
       float rippleHighlight = 0.0;
       if (waterMask > 0.02) {
         for (int i = 0; i < 8; i++) {
           vec4 rp = uRipples[i];
           float age = uTime - rp.z;
           if (age > 0.0 && age < 3.6 && rp.w > 0.01) {
-            // Foreshorten Y distance by 2.6x so rings appear as true perspective ellipses on the flat lake!
             vec2 delta = (uv - rp.xy) * vec2(1.0, 2.75);
             float dist = length(delta);
             float radius = age * 0.095;
@@ -193,7 +193,6 @@
       }
       waterDisp *= waterMask;
 
-      // 3. 3-Octave Non-Repeating Organic Painted-Grass Wind Sway (G channel already root-locked at bottom!)
       float grassWave =
         sin(uTime * 1.32 - uv.x * 4.8) * 0.56 +
         sin(uTime * 2.41 - uv.x * 9.6 + 1.3) * 0.28 +
@@ -201,12 +200,10 @@
       float dxGrass = grassWave * 0.0056 * (0.72 + uWind * 0.48) * grassMask;
       float dyGrass = abs(grassWave) * 0.0013 * grassMask;
 
-      // 4. Subtle Overhanging Side-Canopy Breeze (B channel)
       float dxCanopy = sin(uTime * 1.05 + uv.x * 4.5 + uv.y * 3.0) * 0.0022 * (0.75 + uWind * 0.4) * canopyMask;
 
       vec2 finalUv = clamp(uv + waterDisp + vec2(dxGrass + dxCanopy, dyGrass), vec2(0.001), vec2(0.999));
 
-      // Guard: displaced grass UVs never pull adjacent water pixels
       float destWater = texture2D(uMask, finalUv).r;
       if (grassMask > 0.08 && destWater > 0.15) {
         finalUv = mix(finalUv, uv, clamp(destWater * 2.0, 0.0, 1.0));
@@ -214,7 +211,6 @@
 
       vec4 col = sampleBlended(finalUv);
 
-      // 5. Dynamic Scroll-Driven Solar Glitter Path + Ripple Specular Crest on Lake
       if (waterMask > 0.02) {
         float sunCenterX = mix(0.52, 0.49, uProgress);
         float sunBand = exp(-pow((uv.x - sunCenterX) / 0.14, 2.0));
@@ -226,7 +222,6 @@
         col.rgb += sunTint * (glitterAmt + rippleHighlight * waterMask);
       }
 
-      // 6. Delicate Drifting Horizon Mist along the far lake treeline (peaks at Dawn & softly warms at Ray/Gold, clears at Noon)
       float mistBand = exp(-pow((uv.y - 0.615) / 0.045, 2.0)) * smoothstep(0.18, 0.36, uv.x) * smoothstep(0.82, 0.64, uv.x);
       float dawnMist = 1.0 - smoothstep(0.0, 0.36, uProgress);
       float rayGoldMist = smoothstep(0.45, 0.82, uProgress) * 0.72;
@@ -239,7 +234,6 @@
         col.rgb = mix(col.rgb, mistCol, mistDensity * mistNoise);
       }
 
-      // 7. Sunlit rim highlight on swaying grass tips + subtle cinema micro-vignette
       float sunTip = max(0.0, grassWave) * grassMask * smoothstep(0.30, 1.0, uProgress);
       col.rgb += vec3(0.065, 0.058, 0.016) * sunTip;
 
@@ -254,6 +248,15 @@
     try {
       const gl = glCanvas.getContext('webgl', { alpha: false, antialias: true, powerPreference: 'high-performance' });
       if (!gl) return false;
+      try {
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        const rendererStr = String(
+          (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '') || gl.getParameter(gl.RENDERER) || ''
+        );
+        state.isSoftwareGl = /swiftshader|llvmpipe|software|mesa offscreen|microsoft basic/i.test(rendererStr);
+      } catch (_) {
+        state.isSoftwareGl = false;
+      }
       const compile = (type, src) => {
         const sh = gl.createShader(type);
         gl.shaderSource(sh, src);
@@ -330,9 +333,6 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
   }
 
-  // --- Aerial 2D FX Entities ---
-
-  // 1. Two-tone lit-top / shadowed-base Painterly Cumulus Wisps
   const clouds = Array.from({ length: 7 }, (_, i) => ({
     nx: 0.16 + (i / 7) * 0.72,
     ny: 0.08 + (i % 4) * 0.082 + Math.sin(i * 2.1) * 0.012,
@@ -343,7 +343,6 @@
     puffs: 4 + (i % 2)
   }));
 
-  // 2. Aerodynamic Filled Bird Silhouettes
   const birds = [];
   for (let i = 0; i < 5; i++) {
     birds.push({
@@ -372,7 +371,6 @@
     });
   }
 
-  // 3. Falling Tropical Leaves (with water-landing ripple trigger!)
   const leaves = [];
   function spawnLeaf(isSoft, initialScatter) {
     const fromLeft = Math.random() < 0.5;
@@ -401,7 +399,6 @@
   for (let i = 0; i < 24; i++) leaves.push(spawnLeaf(false, true));
   for (let i = 0; i < 6; i++) leaves.push(spawnLeaf(true, true));
 
-  // 4. Delicate Hover-and-Dart Dragonfly Micro-Ecosystem (along lower lakeside)
   const dragonflies = Array.from({ length: 3 }, (_, i) => ({
     nx: 0.32 + i * 0.18,
     ny: 0.74 + (i % 2) * 0.05,
@@ -412,7 +409,6 @@
     facing: 1
   }));
 
-  // 5. Floating Illuminated Sun Motes
   const motes = Array.from({ length: 32 }, () => ({
     nx: 0.16 + Math.random() * 0.72,
     ny: 0.16 + Math.random() * 0.66,
@@ -429,6 +425,8 @@
       img.onload = () => {
         state.images[idx] = img;
         uploadTexture(idx, state.glTextures[idx], img);
+        state.dirty = true;
+        scheduleRender();
       };
       img.src = src;
     });
@@ -437,16 +435,25 @@
     mImg.onload = () => {
       state.maskImg = mImg;
       uploadTexture(4, state.maskTex, mImg);
+      state.dirty = true;
+      scheduleRender();
     };
     mImg.src = MASK_SOURCE;
   }
 
+  let hasSized = false;
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const rawDpr = window.devicePixelRatio || 1;
+    const dpr = state.isSoftwareGl ? Math.min(rawDpr, 0.75) : Math.min(rawDpr, 2);
+    const rawW = stageEl.clientWidth;
+    const rawH = stageEl.clientHeight;
+    const w = Math.max(1, rawW > 0 ? rawW : window.innerWidth);
+    const h = Math.max(1, (rawH < 200 && window.innerHeight >= 400) ? window.innerHeight : (rawH || window.innerHeight));
     const cw = Math.round(w * dpr);
     const ch = Math.round(h * dpr);
+    if (hasSized && glCanvas.width === cw && glCanvas.height === ch) return;
+    hasSized = true;
+    state.dirty = true;
     glCanvas.width = cw;
     glCanvas.height = ch;
     fxCanvas.width = cw;
@@ -467,7 +474,8 @@
   function pollScrollProgress(now) {
     if (now < state.manualLockUntil) return;
     const rect = runway.getBoundingClientRect();
-    const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
+    const stageH = stageEl.clientHeight || window.innerHeight;
+    const maxScroll = Math.max(1, runway.offsetHeight - stageH);
     state.targetProgress = clamp(-rect.top / maxScroll, 0, 1);
   }
 
@@ -539,7 +547,6 @@
         const r = h * (0.84 + (p % 2) * 0.38);
         const a = c.alpha * edgeFade;
 
-        // Soft underside shadow puff
         const shad = fxCtx.createRadialGradient(pxOff, pyOff + r * 0.25, r * 0.1, pxOff, pyOff + r * 0.2, r * 1.55);
         shad.addColorStop(0, `rgba(${botRGB[0]},${botRGB[1]},${botRGB[2]},${(a * 0.55).toFixed(3)})`);
         shad.addColorStop(1, `rgba(${botRGB[0]},${botRGB[1]},${botRGB[2]},0)`);
@@ -548,7 +555,6 @@
         fxCtx.ellipse(pxOff, pyOff + r * 0.18, r * 1.75, r * 0.72, 0, 0, Math.PI * 2);
         fxCtx.fill();
 
-        // Sunlit top cumulus crest
         const lit = fxCtx.createRadialGradient(pxOff, pyOff - r * 0.28, r * 0.08, pxOff, pyOff - r * 0.1, r * 1.45);
         lit.addColorStop(0, `rgba(${topRGB[0]},${topRGB[1]},${topRGB[2]},${a.toFixed(3)})`);
         lit.addColorStop(0.6, `rgba(${topRGB[0]},${topRGB[1]},${topRGB[2]},${(a * 0.45).toFixed(3)})`);
@@ -588,7 +594,6 @@
 
       fxCtx.fillStyle = `rgba(${birdRGB[0]},${birdRGB[1]},${birdRGB[2]},${(0.86 * b.depth * edgeFade).toFixed(3)})`;
       fxCtx.beginPath();
-      // Filled aerodynamic tapered wings + slender body
       fxCtx.moveTo(x - s * 1.25, y - wingTipY);
       fxCtx.quadraticCurveTo(x - s * 0.55, y + midY - s * 0.12, x, y - s * 0.08);
       fxCtx.quadraticCurveTo(x + s * 0.55, y + midY - s * 0.12, x + s * 1.25, y - wingTipY);
@@ -664,7 +669,6 @@
   }
 
   function drawDragonflies(t, progress, px) {
-    // Active from Noon -> Gold (subtle lakeside micro-life)
     const vis = smoothstep(clamp((progress - 0.08) / 0.35, 0, 1));
     if (vis < 0.05) return;
 
@@ -687,7 +691,6 @@
       fxCtx.translate(x, y);
       fxCtx.scale(d.facing, 1);
 
-      // Shimmering translucent double wings
       const wingBlur = 0.25 + 0.35 * Math.abs(Math.sin(t * 36 + d.phase));
       fxCtx.fillStyle = `rgba(240, 252, 255, ${(wingBlur * vis).toFixed(3)})`;
       fxCtx.beginPath();
@@ -695,7 +698,6 @@
       fxCtx.ellipse(s * 0.3, -s * 0.45, s * 0.9, s * 0.26, 0.25, 0, Math.PI * 2);
       fxCtx.fill();
 
-      // Slender iridescent body
       fxCtx.strokeStyle = `rgba(${bodyCol[0]},${bodyCol[1]},${bodyCol[2]},${(0.82 * vis).toFixed(3)})`;
       fxCtx.lineWidth = Math.max(1.1, ascale(1.2));
       fxCtx.lineCap = 'round';
@@ -722,7 +724,6 @@
       lf.nx += (lf.vx * (0.75 + wind * 0.45) + Math.sin(t * lf.swayFreq + lf.phase) * lf.swayAmp) * 0.016;
       lf.rot += lf.rotSpeed * 0.016;
 
-      // Leaf landing on open lake triggers a delicate concentric WebGL water ripple!
       if (lf.landsOnLake && lf.ny >= lf.landY && lf.nx > 0.30 && lf.nx < 0.70) {
         spawnRipple(lf.nx, lf.ny, 0.52, t);
         leaves[i] = spawnLeaf(lf.isSoft, false);
@@ -749,12 +750,19 @@
       fxCtx.translate(x, y);
       fxCtx.rotate(lf.rot);
       fxCtx.scale(1, flipScale);
-      if (lf.isSoft) fxCtx.filter = 'blur(1.4px)';
 
+      const leafAlpha = lf.isSoft ? lf.alpha * 0.72 : lf.alpha;
       const grad = fxCtx.createLinearGradient(-s, -s * 0.45, s, s * 0.45);
-      grad.addColorStop(0, `rgba(${darkRGB[0]},${darkRGB[1]},${darkRGB[2]},${lf.alpha.toFixed(3)})`);
-      grad.addColorStop(0.55, `rgba(${topTone[0]},${topTone[1]},${topTone[2]},${lf.alpha.toFixed(3)})`);
-      grad.addColorStop(1, `rgba(${darkRGB[0]},${darkRGB[1]},${darkRGB[2]},${(lf.alpha * 0.9).toFixed(3)})`);
+      grad.addColorStop(0, `rgba(${darkRGB[0]},${darkRGB[1]},${darkRGB[2]},${leafAlpha.toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(${topTone[0]},${topTone[1]},${topTone[2]},${leafAlpha.toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${darkRGB[0]},${darkRGB[1]},${darkRGB[2]},${(leafAlpha * 0.88).toFixed(3)})`);
+
+      if (lf.isSoft) {
+        fxCtx.fillStyle = `rgba(${topTone[0]},${topTone[1]},${topTone[2]},${(leafAlpha * 0.24).toFixed(3)})`;
+        fxCtx.beginPath();
+        fxCtx.ellipse(0, 0, s * 1.18, s * 0.62, 0, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
 
       fxCtx.fillStyle = grad;
       fxCtx.beginPath();
@@ -791,14 +799,18 @@
     btn.addEventListener('click', () => {
       state.targetProgress = idx / 3;
       state.manualLockUntil = performance.now() + 1200;
-      const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
+      const stageH = stageEl.clientHeight || window.innerHeight;
+      const maxScroll = Math.max(1, runway.offsetHeight - stageH);
       window.scrollTo({ top: runway.offsetTop + (idx / 3) * maxScroll, behavior: 'smooth' });
     });
   });
 
   function onPointerMove(e) {
-    const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-    const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+    if (!state.inView) return;
+    const w = Math.max(1, stageEl.clientWidth || window.innerWidth);
+    const h = Math.max(1, stageEl.clientHeight || window.innerHeight);
+    const nx = (e.clientX / w) * 2 - 1;
+    const ny = (e.clientY / h) * 2 - 1;
     state.mouseX = clamp(nx, -1, 1);
     state.mouseY = clamp(ny, -1, 1);
 
@@ -814,22 +826,45 @@
   }
 
   function onPointerDown(e) {
+    if (!state.inView) return;
     const nowSec = performance.now() * 0.001;
     const uv = screenToArtUv(e.clientX, e.clientY);
     spawnRipple(uv.nx, uv.ny, 1.25, nowSec);
+    state.dirty = true;
+    scheduleRender();
+  }
+
+  function scheduleRender() {
+    if (!state.rafId && state.inView && !document.hidden) {
+      state.rafId = requestAnimationFrame(render);
+    }
   }
 
   function render(now) {
-    const t = now * 0.001;
-    pollScrollProgress(now);
+    state.rafId = 0;
+    if (!state.inView || document.hidden) return;
 
-    // Gentle ambient lake droplet every ~3.2s so water stays organically alive even without cursor
+    const prevTarget = state.targetProgress;
+    pollScrollProgress(now);
+    const scrollChanged = Math.abs(state.targetProgress - prevTarget) > 0.0005 ||
+      Math.abs(state.targetProgress - state.currentProgress) > 0.002;
+
+    if (state.isSoftwareGl && !state.dirty && !scrollChanged && (now - state.lastDrawMs) < 150) {
+      scheduleRender();
+      return;
+    }
+    state.lastDrawMs = now;
+    state.dirty = false;
+
+    const t = now * 0.001;
+
     if (!reducedMotion && t >= state.nextAmbientRippleTime) {
       spawnRipple(0.36 + Math.random() * 0.28, 0.67 + Math.random() * 0.12, 0.58, t);
       state.nextAmbientRippleTime = t + 2.6 + Math.random() * 2.4;
     }
 
-    state.currentProgress += (state.targetProgress - state.currentProgress) * 0.13;
+    const lerpRate = state.isSoftwareGl ? 0.38 : 0.13;
+    state.currentProgress += (state.targetProgress - state.currentProgress) * lerpRate;
     state.smoothMouseX += (state.mouseX - state.smoothMouseX) * 0.06;
     state.smoothMouseY += (state.mouseY - state.smoothMouseY) * 0.06;
 
@@ -849,14 +884,38 @@
     }
 
     syncHudAndEvents(state.currentProgress);
-    state.rafId = requestAnimationFrame(render);
+    scheduleRender();
   }
 
+  const onUnlockManual = () => { state.manualLockUntil = 0; };
+  const onVisChange = () => { if (!document.hidden && state.inView) scheduleRender(); };
+
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('load', resize, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
-  window.addEventListener('wheel', () => { state.manualLockUntil = 0; }, { passive: true });
-  window.addEventListener('touchmove', () => { state.manualLockUntil = 0; }, { passive: true });
+  window.addEventListener('wheel', onUnlockManual, { passive: true });
+  window.addEventListener('touchmove', onUnlockManual, { passive: true });
+  document.addEventListener('visibilitychange', onVisChange);
+
+  let ro = null;
+  if (typeof ResizeObserver !== 'undefined') {
+    ro = new ResizeObserver(() => resize());
+    ro.observe(stageEl);
+  }
+
+  let io = null;
+  if (typeof IntersectionObserver !== 'undefined') {
+    io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        state.inView = visible;
+        if (visible) scheduleRender();
+      },
+      { rootMargin: '200px 0px' }
+    );
+    io.observe(runway);
+  }
 
   window.RainforestHyperframe = {
     getProgress: () => state.currentProgress,
@@ -864,19 +923,31 @@
     setProgress: (p, lockMs) => {
       state.targetProgress = clamp(Number(p) || 0, 0, 1);
       state.manualLockUntil = performance.now() + (lockMs || 2500);
+      state.dirty = true;
+      scheduleRender();
     },
-    triggerRipple: (nx, ny, strength) => spawnRipple(nx, ny, strength || 1.0, performance.now() * 0.001),
+    triggerRipple: (nx, ny, strength) => {
+      spawnRipple(nx, ny, strength || 1.0, performance.now() * 0.001);
+      state.dirty = true;
+      scheduleRender();
+    },
     onStageChange: (cb) => { if (typeof cb === 'function') state.stageListeners.push(cb); },
     destroy: () => {
-      if (state.rafId) cancelAnimationFrame(state.rafId);
+      if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
+      if (ro) ro.disconnect();
+      if (io) io.disconnect();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('load', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('wheel', onUnlockManual);
+      window.removeEventListener('touchmove', onUnlockManual);
+      document.removeEventListener('visibilitychange', onVisChange);
     }
   };
 
   initWebGL();
   resize();
   loadAssets();
-  state.rafId = requestAnimationFrame(render);
+  scheduleRender();
 })();

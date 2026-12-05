@@ -302,9 +302,9 @@ export const BASELINE_REGISTRY = {
       pillar: 2,
       pathway: ['B'],
       language: 'TypeScript',
-      status: 'Next deploy',
-      liveUrl: '',
-      liveLabel: 'Next deploy',
+      status: 'Live',
+      liveUrl: 'https://avescheong.github.io/AvEsLution_Chibi_Studio/',
+      liveLabel: 'avescheong.github.io',
       github: 'https://github.com/avescheong/AvEsLution_Chibi_Studio',
       pinned: false,
       role: 'Chibi character & stylized illustration creation studio for the AvEsLution creative suite.',
@@ -458,6 +458,7 @@ export const BASE_ROUTES = [
   { id: 'hyperframe', path: '/hyperframe', label: 'Hyperframe', repo: 'AvESLuTion_Hyperframe', url: 'https://avescheong.github.io/AvESLuTion_Hyperframe/', host: 'avescheong.github.io', role: 'Responsive media & Hyperframe website embed studio', status: 301, live: true },
   { id: 'motion-studio', path: '/motion', label: 'Motion Studio', repo: 'AvEsLuTion_Motion_Studio', url: 'https://avescheong.github.io/AvEsLuTion_Motion_Studio/', host: 'avescheong.github.io', role: 'Offline-first commercial motion video studio with 15 kinetic templates', status: 301, live: true },
   { id: 'doc-video-automation', path: '/docvideo', label: 'Documentary Studio', repo: 'AvEsLuTion_Documentary_Video_Automation', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/', host: 'avescheong.github.io', role: 'Automated documentary video production studio', status: 301, live: true },
+  { id: 'chibi-studio', path: '/chibi', label: 'Chibi Studio', repo: 'AvEsLution_Chibi_Studio', url: 'https://avescheong.github.io/AvEsLution_Chibi_Studio/', host: 'avescheong.github.io', role: 'Stylized Chibi character & illustration creator for AvEsLution', status: 301, live: true },
   { id: 'kindness-city', path: '/kindness', label: 'Kindness City', repo: 'Kindness_City_Website', url: 'https://kindnesscity.netlify.app/', host: 'kindnesscity.netlify.app', role: 'Tzu Chi interactive community landing page', status: 301, live: true },
   { id: 'github-all', path: '/github', label: 'All Repos', repo: 'avescheong', url: GITHUB_REPOS_URL, host: 'github.com/avescheong', role: 'Complete verified GitHub repository index', status: 302, live: true, isAnchor: true }
 ];
@@ -465,7 +466,6 @@ export const BASE_ROUTES = [
 export const PHASE2_APPS = [
   { id: 'kinoframe', path: '/kinoframe', label: 'Kinoframe', repo: 'AvEsLuTioN_Kinoframe', url: 'https://avescheong.github.io/AvEsLuTioN_Kinoframe/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/AvEsLuTioN_Kinoframe', role: 'Stage 2 (Kinoframe FX): Browser image-to-video animation studio with 26+ Canvas VFX layers' },
   { id: 'swift-cut', path: '/swiftcut', label: 'Swift Cut', repo: 'Swift_Cut_Pro', url: 'https://avescheong.github.io/Swift_Cut_Pro/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/Swift_Cut_Pro', role: 'Stage 4 (Video Assembly): Browser-based 4K multitrack video editor' },
-  { id: 'chibi-studio', path: '/chibi', label: 'Chibi Studio', repo: 'AvEsLution_Chibi_Studio', url: 'https://avescheong.github.io/AvEsLution_Chibi_Studio/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/AvEsLution_Chibi_Studio', role: 'Stylized Chibi character & illustration creator for AvEsLution' },
   { id: 'rea-video', path: '/reavideo', label: 'REA Video', repo: 'AvEsLuTion_REA_Video', url: 'https://avescheong.github.io/AvEsLuTion_REA_Video/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/AvEsLuTion_REA_Video', role: 'REA Video automated creator production toolkit' },
   { id: 'spin-wheel', path: '/wheel', label: 'Spin Wheel', repo: 'Spin_Wheel', url: 'https://avescheong.github.io/Spin_Wheel/', host: 'avescheong.github.io', github: 'https://github.com/avescheong/Spin_Wheel', role: 'Interactive classroom wheel for live Penang youth workshops' }
 ];

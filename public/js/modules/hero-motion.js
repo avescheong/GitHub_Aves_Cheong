@@ -665,5 +665,20 @@ export const heroMotionModule = {
     window.addEventListener('load', () => {
       if (ScrollTrigger) ScrollTrigger.refresh();
     });
+
+    let stResizeTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(stResizeTimer);
+      stResizeTimer = window.setTimeout(() => {
+        if (window.innerWidth <= 900) {
+          const statsEl = document.getElementById('stats');
+          if (statsEl) {
+            statsEl.style.width = '';
+            statsEl.style.maxWidth = '';
+          }
+        }
+        if (ScrollTrigger) ScrollTrigger.refresh(true);
+      }, 160);
+    }, { passive: true });
   }
 };

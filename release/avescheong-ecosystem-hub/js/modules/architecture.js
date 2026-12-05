@@ -7,13 +7,13 @@
 //   Expansion Simulator) aligned beside the Live Spec Ribbon + Code Console.
 // ============================================================================
 
-import { BASE_ROUTES, PHASE2_APPS } from '../registry.js?v=51c6ba1d';
+import { BASE_ROUTES, PHASE2_APPS } from '../registry.js?v=aa3b5e4a';
 import {
   escapeHtml,
   extractHostLabel,
   sanitizeUrl,
   buildCosmosPayload
-} from '../github-sync.js?v=51c6ba1d';
+} from '../github-sync.js?v=aa3b5e4a';
 
 const COSMOS_SRC = './assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html';
 
@@ -1065,8 +1065,10 @@ export const architectureModule = {
 
     if (simToggleAllBtn) {
       simToggleAllBtn.addEventListener('click', () => {
-        const available = getAvailableSimApps(store.getState());
-        if (simulatedPhase2.size === available.length) {
+        const state = store.getState();
+        const available = getAvailableSimApps(state);
+        const activeCount = getActiveSimApps(state).length;
+        if (activeCount === available.length) {
           simulatedPhase2.clear();
           activeRoutePath = '/kai';
           activeMiniSiteId = 'kai-adventures';
