@@ -56,7 +56,7 @@ When hosted on Netlify (using the included `netlify.toml`), clean vanity routes 
 | `/voice` | **AvEsLution Voice** | [avescheong.github.io/AvEsLution_Voice](https://avescheong.github.io/AvEsLution_Voice/) | `AvEsLution_Voice` | 🟢 Live |
 | `/hyperframe` | **AvEsLution Hyperframe** | [avescheong.github.io/AvESLuTion_Hyperframe](https://avescheong.github.io/AvESLuTion_Hyperframe/) | `AvESLuTion_Hyperframe` | 🟢 Live |
 | `/motion` | **AvEsLuTion Motion Studio** | [avescheong.github.io/AvEsLuTion_Motion_Studio](https://avescheong.github.io/AvEsLuTion_Motion_Studio/) | `AvEsLuTion_Motion_Studio` | 🟢 Live |
-| `/docvideo` | **Documentary Video Automation** | [avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio](https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/) | `AvEsLuTion_Documentary_VIdeo_Automation` | 🟢 Live |
+| `/docvideo` | **Documentary Video Automation** | [avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio](https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/) | `AvEsLuTion_Documentary_Video_Automation` | 🟢 Live |
 | `/kindness` | **Kindness City** | [kindnesscity.netlify.app](https://kindnesscity.netlify.app/) | `Kindness_City_Website` | 🟢 Live |
 | `/github` | **Complete Repository Index** | [github.com/avescheong](https://github.com/avescheong?tab=repositories) | `avescheong` | 🟢 Live |
 
@@ -91,7 +91,7 @@ The portfolio organizes the curated baseline of **23 public repositories** (**11
 | [`AvESLuTion_Hyperframe`](https://github.com/avescheong/AvESLuTion_Hyperframe) | **Stage 3 (Interactive Scenes):** Authoring tool for scroll-scrubbed Hyperframe scenes | TypeScript | [GitHub Pages](https://avescheong.github.io/AvESLuTion_Hyperframe/) |
 | [`Swift_Cut_Pro`](https://github.com/avescheong/Swift_Cut_Pro) | **Stage 4 (Video Assembly):** Simple browser video editing tool for final cuts | TypeScript | Phase 2 Queue |
 | [`AvEsLuTion_Motion_Studio`](https://github.com/avescheong/AvEsLuTion_Motion_Studio) | **Stage 5 (Kinetic Ads):** Offline 128 BPM beat-synced commercial motion studio with 15 templates | TypeScript | [GitHub Pages](https://avescheong.github.io/AvEsLuTion_Motion_Studio/) |
-| [`AvEsLuTion_Documentary_VIdeo_Automation`](https://github.com/avescheong/AvEsLuTion_Documentary_VIdeo_Automation) | **Stage 6 (Documentary Studio):** Script-to-storyboard documentary video automation browser studio | HTML | [GitHub Pages](https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/) |
+| [`AvEsLuTion_Documentary_Video_Automation`](https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation) | **Stage 6 (Documentary Studio):** Script-to-storyboard documentary video automation browser studio | HTML | [GitHub Pages](https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/) |
 | [`AvEsLution_Chibi_Studio`](https://github.com/avescheong/AvEsLution_Chibi_Studio) | **Stage 7 (Chibi Studio):** Chibi character & sticker creation studio for Hero Kai and San Jie | HTML | Phase 2 Queue |
 | [`AvEsLuTion_REA_Video`](https://github.com/avescheong/AvEsLuTion_REA_Video) | **Stage 8 (REA Video):** TypeScript rapid video creation and scene assembly workspace | TypeScript | Phase 2 Queue |
 
@@ -322,7 +322,7 @@ Drag and drop `release/avescheong-ecosystem-hub/` (or the `.zip` archive) onto [
 ## Phased Rollout Roadmap
 
 - **Phase 1 — Modular Foundation (Complete):** Standalone CSS/JS architecture, live GitHub sync, 2D Constellation auto-scaling, Kinetic 3D Atlas Motion Stage, unified 3D Elemental Cosmos bridge, San Jie Guardians live integration, and GitHub Pages/Netlify release packaging.
-- **Phase 2 — AvEsLution & Classroom Web Deploys (In Progress):** `AvEsLution_Voice`, `AvESLuTion_Hyperframe`, `AvEsLuTion_Motion_Studio`, and `AvEsLuTion_Documentary_VIdeo_Automation` are now live on GitHub Pages — next up are `AvEsLuTioN_Kinoframe`, `Swift_Cut_Pro`, `AvEsLution_Chibi_Studio`, `AvEsLuTion_REA_Video`, and `Spin_Wheel`.
+- **Phase 2 — AvEsLution & Classroom Web Deploys (In Progress):** `AvEsLution_Voice`, `AvESLuTion_Hyperframe`, `AvEsLuTion_Motion_Studio`, and `AvEsLuTion_Documentary_Video_Automation` are now live on GitHub Pages — next up are `AvEsLuTioN_Kinoframe`, `Swift_Cut_Pro`, `AvEsLution_Chibi_Studio`, `AvEsLuTion_REA_Video`, and `Spin_Wheel`.
 - **Phase 3 — Ecosystem-Wide Cross-App Integration:** Embed `hub-switcher.js` across `kaipy`, `kaipystudio`, `kaidash1`, `sanjie26`, `kindnesscity`, and the live AvEsLution GitHub Pages suite, linking back to the Master Hub.
 
 ---

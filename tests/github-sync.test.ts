@@ -384,8 +384,8 @@ test('buildShelfPayload maintains 100% repo parity, Kinoframe deduplication, and
       archived: false
     },
     {
-      name: 'AvEsLuTion_Documentary_VIdeo_Automation',
-      html_url: 'https://github.com/avescheong/AvEsLuTion_Documentary_VIdeo_Automation',
+      name: 'AvEsLuTion_Documentary_Video_Automation',
+      html_url: 'https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation',
       homepage: '',
       has_pages: true,
       language: 'HTML',
@@ -430,13 +430,13 @@ test('buildShelfPayload maintains 100% repo parity, Kinoframe deduplication, and
   assert.ok(sanjieWeb);
   assert.equal(sanjieWeb.liveUrl, 'https://sanjie26.netlify.app/');
 
-  const docAuto = shelf.repositories.find((r: { repo: string }) => r.repo === 'AvEsLuTion_Documentary_VIdeo_Automation');
+  const docAuto = shelf.repositories.find((r: { repo: string }) => r.repo === 'AvEsLuTion_Documentary_Video_Automation');
   assert.ok(docAuto);
   assert.equal(docAuto.pillar, 'aveslution');
   assert.equal(docAuto.archetype, 'media');
   assert.equal(
     docAuto.liveUrl,
-    'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/'
+    'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/'
   );
 
   const newPagesDemo = shelf.repositories.find((r: { repo: string }) => r.repo === 'AvEsLuTion_New_Pages_Demo');

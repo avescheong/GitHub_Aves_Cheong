@@ -80,7 +80,7 @@
       "id": "creator",
       "label": "Creator Media Pipeline",
       "pillars": ["aveslution", "hero-kai", "community"],
-      "summary": "AvEsLution_Voice (audio) + AvEsLuTioN_Kinoframe (FX) + AvESLuTion_Hyperframe (scroll scenes) -> Swift_Cut_Pro (video) + AvEsLuTion_Motion_Studio (kinetic ads) + AvEsLuTion_Documentary_VIdeo_Automation."
+      "summary": "AvEsLution_Voice (audio) + AvEsLuTioN_Kinoframe (FX) + AvESLuTion_Hyperframe (scroll scenes) -> Swift_Cut_Pro (video) + AvEsLuTion_Motion_Studio (kinetic ads) + AvEsLuTion_Documentary_Video_Automation."
     },
     {
       "id": "ai-os",
@@ -244,7 +244,7 @@
       "featured": true,
       "pathway": "creator",
       "role": "Stage 1 (Audio): Text-to-voice converter for narration and voiceovers.",
-      "neighbors": ["Swift_Cut_Pro", "AvEsLuTion_Documentary_VIdeo_Automation", "Hero-Kai-Pythonia-Adventures"]
+      "neighbors": ["Swift_Cut_Pro", "AvEsLuTion_Documentary_Video_Automation", "Hero-Kai-Pythonia-Adventures"]
     },
     "AvEsLuTioN_Kinoframe": {
       "title": "AvEsLuTioN Kinoframe",
@@ -306,14 +306,14 @@
       "role": "Stage 5 (Kinetic Commercial Studio): Offline 128 BPM beat-synced motion ad studio with 15 commercial templates.",
       "neighbors": ["AvESLuTion_Hyperframe", "Swift_Cut_Pro", "AvEsLuTioN_Kinoframe"]
     },
-    "AvEsLuTion_Documentary_VIdeo_Automation": {
+    "AvEsLuTion_Documentary_Video_Automation": {
       "title": "AvEsLuTion Documentary Automation",
       "shortTitle": "Documentary Studio",
       "pillar": "aveslution",
       "archetype": "media",
       "language": "HTML",
       "color": "#ea580c",
-      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/",
+      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
       "status": "Live Web App",
       "pinned": false,
       "featured": true,

@@ -90,8 +90,8 @@
       "id": "doc-video-automation",
       "path": "/docvideo",
       "label": "Documentary Studio",
-      "repo": "AvEsLuTion_Documentary_VIdeo_Automation",
-      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/",
+      "repo": "AvEsLuTion_Documentary_Video_Automation",
+      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
       "host": "avescheong.github.io",
       "role": "Automated documentary video production studio",
       "status": 301,
@@ -188,11 +188,11 @@
     },
     {
       "id": "doc-video-automation",
-      "repo": "AvEsLuTion_Documentary_VIdeo_Automation",
+      "repo": "AvEsLuTion_Documentary_Video_Automation",
       "short": "Documentary Studio",
       "pillar": 2,
-      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/",
-      "github": "https://github.com/avescheong/AvEsLuTion_Documentary_VIdeo_Automation"
+      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
+      "github": "https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation"
     },
     {
       "id": "kindness-city",

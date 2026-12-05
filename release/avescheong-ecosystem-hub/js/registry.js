@@ -280,15 +280,15 @@ export const BASELINE_REGISTRY = {
     },
     {
       id: 'doc-video-automation',
-      name: 'AvEsLuTion_Documentary_VIdeo_Automation',
+      name: 'AvEsLuTion_Documentary_Video_Automation',
       short: 'Documentary Studio',
       pillar: 2,
       pathway: ['B'],
       language: 'TypeScript',
       status: 'Live',
-      liveUrl: 'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/',
+      liveUrl: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/',
       liveLabel: 'avescheong.github.io',
-      github: 'https://github.com/avescheong/AvEsLuTion_Documentary_VIdeo_Automation',
+      github: 'https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation',
       pinned: false,
       role: 'Documentary video automation studio — scripted scene assembly, narration sync, and automated documentary production workflow.',
       x: 310, y: 442,
@@ -457,7 +457,7 @@ export const BASE_ROUTES = [
   { id: 'voice', path: '/voice', label: 'AvEsLution Voice', repo: 'AvEsLution_Voice', url: 'https://avescheong.github.io/AvEsLution_Voice/', host: 'avescheong.github.io', role: 'Bilingual (EN/ZH) Text-to-Audio & Voice Cloning Studio', status: 301, live: true },
   { id: 'hyperframe', path: '/hyperframe', label: 'Hyperframe', repo: 'AvESLuTion_Hyperframe', url: 'https://avescheong.github.io/AvESLuTion_Hyperframe/', host: 'avescheong.github.io', role: 'Responsive media & Hyperframe website embed studio', status: 301, live: true },
   { id: 'motion-studio', path: '/motion', label: 'Motion Studio', repo: 'AvEsLuTion_Motion_Studio', url: 'https://avescheong.github.io/AvEsLuTion_Motion_Studio/', host: 'avescheong.github.io', role: 'Offline-first commercial motion video studio with 15 kinetic templates', status: 301, live: true },
-  { id: 'doc-video-automation', path: '/docvideo', label: 'Documentary Studio', repo: 'AvEsLuTion_Documentary_VIdeo_Automation', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_VIdeo_Automation/studio/', host: 'avescheong.github.io', role: 'Automated documentary video production studio', status: 301, live: true },
+  { id: 'doc-video-automation', path: '/docvideo', label: 'Documentary Studio', repo: 'AvEsLuTion_Documentary_Video_Automation', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/', host: 'avescheong.github.io', role: 'Automated documentary video production studio', status: 301, live: true },
   { id: 'kindness-city', path: '/kindness', label: 'Kindness City', repo: 'Kindness_City_Website', url: 'https://kindnesscity.netlify.app/', host: 'kindnesscity.netlify.app', role: 'Tzu Chi interactive community landing page', status: 301, live: true },
   { id: 'github-all', path: '/github', label: 'All Repos', repo: 'avescheong', url: GITHUB_REPOS_URL, host: 'github.com/avescheong', role: 'Complete verified GitHub repository index', status: 302, live: true, isAnchor: true }
 ];
