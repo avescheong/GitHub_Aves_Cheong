@@ -89,14 +89,26 @@
   }
 
   .band {
-    display: none;
+    display: block;
+    top: -8px;
+    bottom: -8px;
+    width: min(760px, 96vw);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .80);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
 }
 
 @media (max-width: 760px) {
   .hero {
-    height: 100svh;
-    min-height: 600px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .rf-hyperframe-runway {
+    height: 220vh;
+    min-height: 1200px;
   }
 
   .hero-head {

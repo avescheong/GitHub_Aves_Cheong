@@ -1,0 +1,165 @@
+/* Tropical Rainforest Lake — Scroll-Driven Living Sanctuary Hyperframe (v4.0)
+ * Progression: Dawn (0%) -> Noon (33%) -> Ray (67%) -> Gold (100%)
+ * GPU WebGL Multi-Channel Pixel-Mask Shader + Interactive Liquid-Mirror Lake Ripples
+ * + Perspective Water Caustics + Horizon Mist + 3-Octave Painted Grass Wind + Dragonfly Micro-Life
+ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: #0b1c14;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rf-hyperframe-runway {
+  position: relative;
+  width: 100%;
+  height: 400vh;
+}
+
+.rf-hyperframe-stage {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #14364a;
+}
+
+#rf-gl-canvas,
+#rf-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#rf-fx-canvas {
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Empty content slot layered cleanly above the canvas for your website's navbar & hero text */
+.rf-hero-slot {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rf-hero-slot > * {
+  pointer-events: auto;
+}
+
+/* Optional preview stage HUD (top-center, hidden in production via data-show-indicator="false") */
+.rf-stage-hud {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px 7px;
+  border-radius: 16px;
+  background: rgba(10, 26, 18, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  pointer-events: auto;
+  user-select: none;
+}
+
+.rf-hyperframe-runway[data-show-indicator="false"] .rf-stage-hud,
+.rf-hyperframe-runway[data-show-indicator="false"] .rf-scroll-cue {
+  display: none;
+}
+
+.rf-stage-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rf-stage-dot {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.rf-stage-dot:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rf-stage-dot.active {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0e2418;
+}
+
+.rf-progress-track {
+  width: 100%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.rf-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7dd3fc 0%, #fef08a 65%, #fbbf24 100%);
+  transition: width 0.06s linear;
+}
+
+.rf-scroll-cue {
+  position: absolute;
+  left: 50%;
+  top: 72px;
+  transform: translateX(-50%);
+  z-index: 20;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.45s ease;
+  animation: rf-bob 2.2s ease-in-out infinite;
+}
+
+.rf-scroll-cue.faded {
+  opacity: 0;
+}
+
+@keyframes rf-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-scroll-cue { animation: none; }
+}

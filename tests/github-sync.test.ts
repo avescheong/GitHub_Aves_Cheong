@@ -477,3 +477,28 @@ test('Circular Glide Dial shelf artifact is packaged cleanly without viewport lo
   const releaseHtml = fs.readFileSync(path.join(root, 'release', 'avescheong-ecosystem-hub', 'index.html'), 'utf8');
   assert.equal(releaseHtml.includes('./assets/shelf/index.html?embed=1'), true);
 });
+
+test('Tropical Rainforest Hyperframe v4 hero assets are packaged and wired into Hub release', () => {
+  const root = process.cwd();
+  const required = ['kf1_dawn.webp', 'kf2_noon.webp', 'kf3_ray.webp', 'kf4_gold.webp', 'motion_mask.png', 'hyperframe.js'];
+  for (const name of required) {
+    assert.equal(fs.existsSync(path.join(root, 'public', 'assets', 'hyperframe', name)), true, `Missing public hyperframe file: ${name}`);
+    assert.equal(fs.existsSync(path.join(root, 'release', 'avescheong-ecosystem-hub', 'assets', 'hyperframe', name)), true, `Missing release hyperframe file: ${name}`);
+  }
+
+  const releaseHtml = fs.readFileSync(path.join(root, 'release', 'avescheong-ecosystem-hub', 'index.html'), 'utf8');
+  assert.equal(releaseHtml.includes('id="rf-hyperframe-runway"'), true);
+  assert.equal(releaseHtml.includes('data-show-indicator="false"'), true);
+  assert.equal(releaseHtml.includes('./assets/hyperframe/hyperframe.js'), true);
+  assert.equal(releaseHtml.includes('id="heroScenery"'), false);
+  assert.equal(releaseHtml.includes('id="heroGlass"'), false);
+});
+
+test('Stats anchor .band frosted backdrop stays visible across desktop and responsive CSS', () => {
+  const root = process.cwd();
+  const layoutCss = fs.readFileSync(path.join(root, 'public', 'css', 'layout.css'), 'utf8');
+  const responsiveCss = fs.readFileSync(path.join(root, 'public', 'css', 'responsive.css'), 'utf8');
+
+  assert.match(layoutCss, /\.band\s*\{[^}]*backdrop-filter:\s*blur\(/s);
+  assert.equal(/\.band\s*\{[^}]*display:\s*none/s.test(responsiveCss), false, '.band must stay visible on <=900px viewports');
+});

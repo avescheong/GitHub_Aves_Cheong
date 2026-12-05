@@ -7,7 +7,7 @@
   position: fixed;
   inset: -40px;
   z-index: 0;
-  background: url("../src/assets/images/hero_penang_sanctuary_1795995863442.jpg") center 72%/cover no-repeat;
+  background: url("../assets/hyperframe/kf1_dawn.webp") center 60%/cover no-repeat;
   filter: blur(18px) saturate(1.12);
   transform: scale(1.3);
   pointer-events: none;
@@ -30,13 +30,57 @@ body.intro #app {
   border-radius: 28px;
 }
 
-/* 1. HERO */
+/* 1. HERO + TROPICAL RAINFOREST HYPERFRAME RUNWAY */
 .hero {
   position: relative;
+  overflow: clip;
+  background: #0b1c14;
+}
+
+.rf-hyperframe-runway {
+  position: relative;
+  width: 100%;
+  height: 260vh;
+  min-height: 1560px;
+}
+
+.rf-hyperframe-stage {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: 100vh;
-  min-height: 680px;
+  height: 100svh;
+  min-height: 620px;
   overflow: hidden;
-  background: var(--bg);
+  background: #14364a;
+}
+
+#rf-gl-canvas,
+#rf-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#rf-fx-canvas {
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rf-hero-slot {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rf-hyperframe-runway[data-show-indicator="false"] .rf-stage-hud,
+.rf-hyperframe-runway[data-show-indicator="false"] .rf-scroll-cue {
+  display: none;
 }
 
 /* Top Bar Contract: 3 zones (Brand | 4 single-line links | 1 primary CTA) */
@@ -222,16 +266,22 @@ body.intro #app {
 .hero-head {
   position: absolute;
   z-index: 6;
-  top: 13.8%;
+  top: 14.5%;
   left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 11px;
-  padding: 12px 20px 22px;
+  padding: 14px 20px 26px;
   text-align: center;
-  background: radial-gradient(ellipse 56% 68% at 50% 48%, rgba(255, 255, 255, .74) 0%, rgba(255, 255, 255, 0) 76%);
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 72% at 50% 48%, rgba(248, 252, 250, .86) 0%, rgba(248, 252, 250, .52) 45%, rgba(248, 252, 250, 0) 78%);
+}
+
+.hero-head button,
+.hero-head a {
+  pointer-events: auto;
 }
 
 .hero-crest {
@@ -278,6 +328,7 @@ body.intro #app {
   font-weight: 500;
   color: var(--ink-soft);
   letter-spacing: -.005em;
+  text-shadow: 0 1px 14px rgba(255, 255, 255, .55);
 }
 
 #heroTitle {
@@ -287,6 +338,7 @@ body.intro #app {
   letter-spacing: -.04em;
   line-height: 1.04;
   text-wrap: balance;
+  text-shadow: 0 1px 14px rgba(255, 255, 255, .55);
 }
 
 #heroTitle em {
@@ -304,6 +356,10 @@ body.intro #app {
   gap: 10px;
   margin-top: 6px;
   flex-wrap: wrap;
+}
+
+.hero-actions .btn-link {
+  background: rgba(255, 255, 255, .88);
 }
 
 .hero-media {
@@ -465,14 +521,15 @@ body.intro #app {
   left: 50%;
   transform: translateX(-50%);
   top: -7px;
-  width: min(640px, 84vw);
-  height: 58px;
+  bottom: -7px;
+  width: min(680px, 88vw);
+  min-height: 58px;
   border-radius: 999px;
   -webkit-backdrop-filter: blur(18px) saturate(1.15);
   backdrop-filter: blur(18px) saturate(1.15);
-  background: rgba(255, 255, 255, .72);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  background: rgba(255, 255, 255, .76);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   pointer-events: none;
 }
 

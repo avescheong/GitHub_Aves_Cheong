@@ -375,9 +375,10 @@ export const heroMotionModule = {
       if (!gsap || !ScrollTrigger) return;
 
       gsap.to('.hero-head', {
-        yPercent: -45,
+        yPercent: -18,
+        opacity: 0.35,
         ease: 'none',
-        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+        scrollTrigger: { trigger: '#hero', start: '68% top', end: 'bottom top', scrub: true }
       });
 
       document.querySelectorAll('.hero [data-par]').forEach((el) => {
@@ -389,11 +390,13 @@ export const heroMotionModule = {
         });
       });
 
-      gsap.to('.hero-media', {
-        yPercent: 8,
-        ease: 'none',
-        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
-      });
+      if (document.querySelector('.hero-media')) {
+        gsap.to('.hero-media', {
+          yPercent: 8,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+        });
+      }
 
       gsap.utils.toArray('.reveal').forEach((el) => {
         gsap.from(el, {
@@ -647,10 +650,16 @@ export const heroMotionModule = {
         .to('#heroLogoWave', { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2.3)' }, 1.12)
         .to('.hero-byline', { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 1.05)
         .to(heroWords, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.055, ease: 'power3.out' }, 1.1)
-        .to('.hero-actions', { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 1.45)
-        .from('.cloud-l', { x: -120, opacity: 0, duration: 1.4, ease: 'power3.out' }, 0.35)
-        .from('.cloud-r', { x: 120, opacity: 0, duration: 1.4, ease: 'power3.out' }, 0.35)
-        .from('#heroGlass .glass', { opacity: 0, scale: 0.6, duration: 0.6, stagger: { each: 0.04, from: 'random' }, ease: 'back.out(2)' }, 1.35);
+        .to('.hero-actions', { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 1.45);
+      if (document.querySelector('.cloud-l')) {
+        introTl.from('.cloud-l', { x: -120, opacity: 0, duration: 1.4, ease: 'power3.out' }, 0.35);
+      }
+      if (document.querySelector('.cloud-r')) {
+        introTl.from('.cloud-r', { x: 120, opacity: 0, duration: 1.4, ease: 'power3.out' }, 0.35);
+      }
+      if (document.querySelector('#heroGlass .glass')) {
+        introTl.from('#heroGlass .glass', { opacity: 0, scale: 0.6, duration: 0.6, stagger: { each: 0.04, from: 'random' }, ease: 'back.out(2)' }, 1.35);
+      }
     }
 
     window.addEventListener('load', () => {

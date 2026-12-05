@@ -178,6 +178,8 @@ copyFileSafe(
   'public/assets/shelf/index.html',
   'assets/shelf/index.html'
 );
+// Copy Tropical Rainforest Living Sanctuary Hyperframe v4.0 for Section 1 (#hero)
+copyDirSafe('public/assets/hyperframe', 'assets/hyperframe');
 
 // 4. Verify zero root-relative broken asset URLs leaked into release index.html
 const indexHtml = fs.readFileSync(path.join(STAGE_DIR, 'index.html'), 'utf8');

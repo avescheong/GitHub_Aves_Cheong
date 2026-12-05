@@ -1,7 +1,7 @@
 {
   "package": "avescheong-ecosystem-hub",
   "version": "1.0.1",
-  "builtAt": "2026-12-05T11:58:13.875Z",
+  "builtAt": "2026-12-05T14:51:37.040Z",
   "owner": "Cheong Hon Loong (avescheong)",
   "contactEmail": "avescheong@gmail.com",
   "githubProfile": "https://github.com/avescheong",
@@ -10,8 +10,8 @@
     "GitHub Releases (ZIP archive)",
     "Netlify (with netlify.toml pretty redirects)"
   ],
-  "fileCount": 33,
-  "totalUnpackedBytes": 4045942,
+  "fileCount": 39,
+  "totalUnpackedBytes": 4789169,
   "files": [
     {
       "path": ".github/workflows/deploy-pages.yml",
@@ -34,6 +34,36 @@
       "sha256": "041da5d9c416ddb344a03270e5f849c3f19e5ad5549adfb760210a4d37c84c66"
     },
     {
+      "path": "assets/hyperframe/hyperframe.js",
+      "bytes": 34936,
+      "sha256": "5c7a6a53136f0eca5dd8177763276719e15aaa6d4e8154ebe486831c00a6a36f"
+    },
+    {
+      "path": "assets/hyperframe/kf1_dawn.webp",
+      "bytes": 191178,
+      "sha256": "7dbb6904ccf835d63555c283bacb6ea62b6520bc94273e911cd30e9143a92044"
+    },
+    {
+      "path": "assets/hyperframe/kf2_noon.webp",
+      "bytes": 161332,
+      "sha256": "b198c28bc1c43596b8c11cad904cc56e9fccdb242d475e514b2cb7ed5be1dce8"
+    },
+    {
+      "path": "assets/hyperframe/kf3_ray.webp",
+      "bytes": 165594,
+      "sha256": "d796b64e536db5210893277d7fd4a4a8f9229f91964e568166f9b193197e3071"
+    },
+    {
+      "path": "assets/hyperframe/kf4_gold.webp",
+      "bytes": 165454,
+      "sha256": "286c5499bcdf70c8cf9d6c4e668cc768153d5a2f31dd4114149231cde8576633"
+    },
+    {
+      "path": "assets/hyperframe/motion_mask.png",
+      "bytes": 23164,
+      "sha256": "90e54b42fb51557dbdb793ecdc0b27921160f790394ab4d88684d777764287b6"
+    },
+    {
       "path": "assets/shelf/index.html",
       "bytes": 116740,
       "sha256": "a80dbd0439038300794b61f13a25456a510281b8f70c604e241ff2913da1e4ba"
@@ -45,8 +75,8 @@
     },
     {
       "path": "css/layout.css",
-      "bytes": 20378,
-      "sha256": "328a497fd63035c64644703bde21dbfe13d752624534a6090c48bdc675940cf1"
+      "bytes": 21437,
+      "sha256": "e3b8ca4461e8d64d7df2b585ef040345d9cb499294db601760b947d42041faaa"
     },
     {
       "path": "css/main.css",
@@ -60,13 +90,13 @@
     },
     {
       "path": "css/responsive.css",
-      "bytes": 5425,
-      "sha256": "57becd8c433d9e5365e44825d22e9294cb8056795693c3810536988b1087d049"
+      "bytes": 5813,
+      "sha256": "5ce5cab41d85af723b269fd275546d22219c268595321f5ced70be8fc8b4a4ba"
     },
     {
       "path": "css/tokens.css",
-      "bytes": 5170,
-      "sha256": "1e1c6b8e8f491c26900c11f348d2bd7b48a3bdff3d5cbd8251b762a94f715ff0"
+      "bytes": 5168,
+      "sha256": "e6951355361b8a9e35cf835afddcea3e0c9cc6205e4a5046995a3339ca09de0e"
     },
     {
       "path": "ecosystem-registry.json",
@@ -80,8 +110,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 43072,
-      "sha256": "6aa3fa8a8d4558fcf8414c793567a2fe2bd2f656488cd7c67e88e73a42faec8f"
+      "bytes": 42894,
+      "sha256": "b5b50f7554e6b6db606a080ad4e56a4524f3c13a96faea56927440e7499f0bcb"
     },
     {
       "path": "js/app.js",
@@ -115,8 +145,8 @@
     },
     {
       "path": "js/modules/hero-motion.js",
-      "bytes": 26503,
-      "sha256": "e04d189444ca458adfa6511642dd96eb7a9cf28e65f4ebea8f74d164960938f1"
+      "bytes": 26805,
+      "sha256": "b454824e4e97bb2714918db125c1c439ee17af34f9fa91fa2fb97b001768c25e"
     },
     {
       "path": "js/modules/switcher.js",
