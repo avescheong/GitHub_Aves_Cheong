@@ -2,7 +2,7 @@
 // MODULE: HERO ATMOSPHERE, LENIS SCROLL, GSAP CHOREOGRAPHY & DYNAMIC COUNTS
 // ============================================================================
 
-import { summarizeLanguages, escapeHtml, sanitizeUrl } from '../github-sync.js?v=a6f70f37';
+import { summarizeLanguages, escapeHtml, sanitizeUrl } from '../github-sync.js?v=4c0f0031';
 
 const PATHWAY_META = [
   { code: 'A', pillar: 1, title: 'Pathway A · Pillar 1 (Hero Kai)' },

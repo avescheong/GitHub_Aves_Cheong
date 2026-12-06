@@ -1,8 +1,8 @@
 {
   "package": "avescheong-ecosystem-hub",
   "version": "1.0.1",
-  "assetRev": "a6f70f37",
-  "builtAt": "2026-12-06T09:13:22.571Z",
+  "assetRev": "4c0f0031",
+  "builtAt": "2026-12-06T09:40:30.078Z",
   "owner": "Cheong Hon Loong (avescheong)",
   "contactEmail": "avescheong@gmail.com",
   "githubProfile": "https://github.com/avescheong",
@@ -12,7 +12,7 @@
     "Netlify (with netlify.toml pretty redirects)"
   ],
   "fileCount": 47,
-  "totalUnpackedBytes": 4780302,
+  "totalUnpackedBytes": 4785595,
   "files": [
     {
       "path": ".github/workflows/deploy-pages.yml",
@@ -27,7 +27,7 @@
     {
       "path": "assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html",
       "bytes": 7282,
-      "sha256": "4667af4d247a5f5ad675583118d716fde1cca291c236cbd473300bf776254ea9"
+      "sha256": "77db3adb438f5c0a4f9e588e8b9f4343d84f85626a699783e8ecacd0b5a2ed13"
     },
     {
       "path": "assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg",
@@ -36,8 +36,8 @@
     },
     {
       "path": "assets/aistudio/cosmos/cosmos-core.js",
-      "bytes": 18072,
-      "sha256": "287f71b0a1c00db4e4fa0b176b728d5a0e1fa75a19ca3afa54a32571850d1b9b"
+      "bytes": 22142,
+      "sha256": "ad9d8cc06b3d5f80ba350ffcb9eb3bdc74beda4e8c49642766924f7da48a3d7c"
     },
     {
       "path": "assets/aistudio/cosmos/cosmos-engine.js",
@@ -46,8 +46,8 @@
     },
     {
       "path": "assets/aistudio/cosmos/cosmos-ui.js",
-      "bytes": 37574,
-      "sha256": "75662de4f4595c097079a92e6a4fce99894d8f7cf6469956482bd2e6f61fa643"
+      "bytes": 38797,
+      "sha256": "ec1045006795df7c8e9b585ca0c2025f869c11d5c1c02095d98e7508368ad41a"
     },
     {
       "path": "assets/aistudio/cosmos/cosmos.css",
@@ -87,7 +87,7 @@
     {
       "path": "assets/shelf/index.html",
       "bytes": 6642,
-      "sha256": "f9d037145b1377ce00641b59ca4e26d5fb31fb0f589f9e57005759ae798858f6"
+      "sha256": "4376b795afdf7481c2552c7e5f57d07ca8baa39310d2763f74cdf470c34dac21"
     },
     {
       "path": "assets/shelf/shelf.css",
@@ -112,7 +112,7 @@
     {
       "path": "css/main.css",
       "bytes": 563,
-      "sha256": "a27c5d2f4fa14b277bdc64fd609af49c94ca9390d4cb9b00c2e5f262837bc1fd"
+      "sha256": "81a94256c9d9bc1436f591d8e58e5d103f7b778115a46626d6cbc8da2f3ffdab"
     },
     {
       "path": "css/modules.css",
@@ -142,12 +142,12 @@
     {
       "path": "index.html",
       "bytes": 42630,
-      "sha256": "15d5834484ea9526e355b25f99bd96fc0e9b28a42f9e867bf5796d729005c8f1"
+      "sha256": "878983239e37128f242e884d89318e90149ed4e5a67df365388d6f69d7066b25"
     },
     {
       "path": "js/app.js",
       "bytes": 11173,
-      "sha256": "a692e400e95da83d476486b261f0ecc3fb6b5868f10bbbb2bda69950efefb04f"
+      "sha256": "6982b12c59c2c273d34a57900157e7555ee9e9d0315fd985c23945493e987fb3"
     },
     {
       "path": "js/github-sync.js",
@@ -162,32 +162,32 @@
     {
       "path": "js/modules/architecture.js",
       "bytes": 50946,
-      "sha256": "f6533e91065372216cdc2ece96e53e5a959ef0b972d78f7fb460ad00562166b7"
+      "sha256": "7c9bed136292c6d8fffbed4cfec567f227172f4675cb15371aa5689cb1f4c578"
     },
     {
       "path": "js/modules/atlas-stage.js",
       "bytes": 6236,
-      "sha256": "3e7f609f1aff72f6f05f6f218ebc88379d70ea3b2e42226496dd61e1f7c6fec8"
+      "sha256": "a948c3b7c93b025280c763230e0c976d60847e4a26406be4269df78e828f6275"
     },
     {
       "path": "js/modules/constellation.js",
       "bytes": 11441,
-      "sha256": "b00916b6930809b3272592ab68461ea0b9783a7df4632b1ba5436198bcc95e33"
+      "sha256": "b010253129089830377b948e44b9b79b399047a27c22259d47a8f468a444b384"
     },
     {
       "path": "js/modules/footer-controls.js",
       "bytes": 6866,
-      "sha256": "cc1c7020d8656e8d1ce6a37825f8d75ce941acdae521062c46c53c601c93113c"
+      "sha256": "9a8f46a4e2dc67ed28c03ccc3ec2a862bfc37b3defd4effecb268acc969d1df7"
     },
     {
       "path": "js/modules/hero-motion.js",
       "bytes": 26628,
-      "sha256": "0ffd90eae6b85a0f9dd827c0cecba55c7dfe08bca6bc62ee532676735d2e283d"
+      "sha256": "b43c8eff8a75e974dc57be5922a828bcb4ad167d135c0a825e47ac122e52aa9a"
     },
     {
       "path": "js/modules/switcher.js",
       "bytes": 5819,
-      "sha256": "ebef43270f127063c4a7dd9acecd390cffd3ab27a3755bd6523cf59bbb90251e"
+      "sha256": "fef845dfbf62ffab10e83503a5da433f52eceee70b6e12157673c1be0790e93e"
     },
     {
       "path": "js/plugins/manifest.js",

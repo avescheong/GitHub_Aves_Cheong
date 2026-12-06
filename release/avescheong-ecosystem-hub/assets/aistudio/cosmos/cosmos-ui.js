@@ -38,17 +38,22 @@
       const safeLive = safeUrl(repo.liveUrl);
       const safeGithub = safeUrl(repo.githubUrl);
 
+      const liveBadgeText = safeLive
+        ? (/netlify\.app/i.test(safeLive) ? 'Live Netlify App' : (/github\.io/i.test(safeLive) ? 'Live GitHub Pages' : 'Live Web App'))
+        : 'GitHub Source';
+      const isSelfHub = /^github_aves_cheong$/i.test(String(repo.id || repo.name || '')) || /github_aves_cheong/i.test(safeLive);
+
       titleEl.textContent = repo.name;
       metaEl.innerHTML =
         '<span class="meta-badge">' + esc(repo.language) + '</span>' +
         '<span class="meta-badge">' + esc(pillar ? pillar.name : repo.pillar) + '</span>' +
         (repo.pinned ? '<span class="meta-badge">Pinned Flagship</span>' : '') +
-        (safeLive ? '<span class="meta-badge live">Live Netlify App</span>' : '<span class="meta-badge">GitHub Source</span>');
+        (safeLive ? '<span class="meta-badge live">' + esc(liveBadgeText) + '</span>' : '<span class="meta-badge">GitHub Source</span>');
 
       descEl.textContent = repo.description;
       roleEl.textContent = repo.role;
 
-      if (safeLive) {
+      if (safeLive && !isSelfHub) {
         theaterEl.style.display = 'block';
         theaterEl.innerHTML =
           '<div class="theater-bar"><span>Live App Theater</span><button type="button" id="btn-expand-theater" class="neighbor-chip" style="padding:2px 8px;">Expand ⤢</button></div>' +
@@ -59,6 +64,11 @@
             events.emit('theater:open', repo);
           });
         }
+      } else if (safeLive && isSelfHub) {
+        theaterEl.style.display = 'block';
+        theaterEl.innerHTML =
+          '<div class="theater-bar"><span>Master Ecosystem Hub</span></div>' +
+          '<div style="padding:12px 14px;font-size:12px;line-height:1.5;color:#cbd5e1;">This repository powers the unified Ecosystem Hub you are currently exploring. Use <strong>Open Live App</strong> below to open it in a new tab.</div>';
       } else {
         theaterEl.style.display = 'none';
         theaterEl.innerHTML = '';
@@ -268,12 +278,12 @@
       });
     }
 
-    // Time-Dilation Buttons (0.4x / 1x / 2x)
-    document.querySelectorAll('.speed-btn').forEach(function (btn) {
+    // Time-Dilation Buttons (0.4x / 1x / 2x) — scoped to [data-speed] so pathway bar buttons stay unaffected
+    document.querySelectorAll('.speed-btn[data-speed]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const speed = parseFloat(btn.dataset.speed || '1');
         global.CosmosApp.setState({ timeScale: speed });
-        document.querySelectorAll('.speed-btn').forEach(function (b) {
+        document.querySelectorAll('.speed-btn[data-speed]').forEach(function (b) {
           b.classList.toggle('active', b === btn);
         });
         showToast('Time Dilation: ' + speed + 'x');
@@ -420,6 +430,10 @@
     }
     events.on('theater:open', function (repo) {
       if (!thBackdrop || !repo || !repo.liveUrl) return;
+      if (/^github_aves_cheong$/i.test(String(repo.id || repo.name || '')) || /github_aves_cheong/i.test(String(repo.liveUrl))) {
+        showToast('Already viewing Ecosystem Hub — use Open Live App for a new tab');
+        return;
+      }
       if (thTitle) thTitle.textContent = repo.name + ' — Live App Theater';
       if (thFrame) thFrame.src = repo.liveUrl;
       if (thExt) thExt.href = repo.liveUrl;
@@ -874,9 +888,9 @@
       pillar: 'aveslution',
       pathway: 'creator',
       repo: 'AvESLuTion_Hyperframe',
-      brief: 'Explore the 4-stage TypeScript creative suite: Voice -> Image FX -> Hyperframe -> Swift Cut Pro.',
-      ctaLabel: 'Inspect Hyperframe',
-      ctaUrl: ''
+      brief: 'Explore the 8-tool AvEsLution creative suite: Voice, Kinoframe, Hyperframe, Swift Cut Pro, Motion Studio, Chibi Studio & Documentary Automation.',
+      ctaLabel: 'Launch Hyperframe ↗',
+      ctaUrl: 'https://avescheong.github.io/AvESLuTion_Hyperframe/'
     },
     ai: {
       label: 'AI Builder',

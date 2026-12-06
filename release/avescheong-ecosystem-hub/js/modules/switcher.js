@@ -4,8 +4,8 @@
 // appear immediately in instant search.
 // ============================================================================
 
-import { CONTACT_EMAIL, GITHUB_REPOS_URL } from '../registry.js?v=a6f70f37';
-import { escapeHtml, sanitizeUrl } from '../github-sync.js?v=a6f70f37';
+import { CONTACT_EMAIL, GITHUB_REPOS_URL } from '../registry.js?v=4c0f0031';
+import { escapeHtml, sanitizeUrl } from '../github-sync.js?v=4c0f0031';
 
 export const switcherModule = {
   id: 'switcher',

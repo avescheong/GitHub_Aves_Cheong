@@ -12,18 +12,18 @@
 //             call `window.AvesEcosystem.registerModule({ id, mount })`.
 // ============================================================================
 
-import { BASELINE_REGISTRY, GITHUB_USERNAME } from './registry.js?v=a6f70f37';
-import { fetchLiveGitHubRepos, mergeGitHubRepos, escapeHtml } from './github-sync.js?v=a6f70f37';
-import { createEcosystemStore } from './store.js?v=a6f70f37';
-import { createModuleLoader, extractAssetVersion } from './module-loader.js?v=a6f70f37';
-import { PLUGINS } from './plugins/manifest.js?v=a6f70f37';
+import { BASELINE_REGISTRY, GITHUB_USERNAME } from './registry.js?v=4c0f0031';
+import { fetchLiveGitHubRepos, mergeGitHubRepos, escapeHtml } from './github-sync.js?v=4c0f0031';
+import { createEcosystemStore } from './store.js?v=4c0f0031';
+import { createModuleLoader, extractAssetVersion } from './module-loader.js?v=4c0f0031';
+import { PLUGINS } from './plugins/manifest.js?v=4c0f0031';
 
-import { constellationModule } from './modules/constellation.js?v=a6f70f37';
-import { atlasStageModule } from './modules/atlas-stage.js?v=a6f70f37';
-import { architectureModule } from './modules/architecture.js?v=a6f70f37';
-import { switcherModule } from './modules/switcher.js?v=a6f70f37';
-import { heroMotionModule } from './modules/hero-motion.js?v=a6f70f37';
-import { footerControlsModule } from './modules/footer-controls.js?v=a6f70f37';
+import { constellationModule } from './modules/constellation.js?v=4c0f0031';
+import { atlasStageModule } from './modules/atlas-stage.js?v=4c0f0031';
+import { architectureModule } from './modules/architecture.js?v=4c0f0031';
+import { switcherModule } from './modules/switcher.js?v=4c0f0031';
+import { heroMotionModule } from './modules/hero-motion.js?v=4c0f0031';
+import { footerControlsModule } from './modules/footer-controls.js?v=4c0f0031';
 
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';

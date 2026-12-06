@@ -7,7 +7,7 @@
   "owner": "Cheong Hon Loong (avescheong)",
   "location": "Penang, Malaysia",
   "version": "12.0.0-modular",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
   "anchors": {
     "github": "https://github.com/avescheong?tab=repositories",
     "tgl": "https://tglenvironment.com/",
@@ -31,8 +31,8 @@
       "elementIndex": 1,
       "color": "#f59e0b",
       "glowColor": "#fde68a",
-      "repoCount": 4,
-      "tagline": "4-stage TypeScript creative pipeline from voiceover to interactive Hyperframes and video."
+      "repoCount": 8,
+      "tagline": "8-tool TypeScript & offline creative pipeline from voiceover and chibi art to Hyperframes, motion ads, and documentary video."
     },
     {
       "id": "ai-os",
@@ -51,8 +51,8 @@
       "elementIndex": 3,
       "color": "#0ea5e9",
       "glowColor": "#bae6fd",
-      "repoCount": 2,
-      "tagline": "Penang youth workshops, Tzu Chi Kindness City, and TGL Environmental practice."
+      "repoCount": 3,
+      "tagline": "Penang youth workshops, Master Ecosystem Hub, Tzu Chi Kindness City, and TGL Environmental practice."
     }
   ],
   "repositories": [
@@ -218,16 +218,16 @@
       "name": "AvEsLution_Voice",
       "pillar": "aveslution",
       "language": "TypeScript",
-      "liveUrl": "",
+      "liveUrl": "https://avescheong.github.io/AvEsLution_Voice/",
       "githubUrl": "https://github.com/avescheong/AvEsLution_Voice",
       "pinned": false,
-      "updated": "Updated 49 minutes ago",
-      "description": "A text to voice converter",
-      "role": "Stage 1 (Audio): Text-to-voice converter for narration and voiceovers.",
+      "updated": "Updated recently",
+      "description": "Bilingual (EN/ZH) Text-to-Audio & Voice Cloning Studio with 14 voices and broadcast vocal mastering DSP.",
+      "role": "Stage 1 (Audio): Bilingual Text-to-Audio & Voice Cloning Studio for narration and voiceovers.",
       "neighbors": [
         "Swift_Cut_Pro",
-        "Hero-Kai-Pythonia-Adventures",
-        "Kindness_City_Website"
+        "AvEsLuTion_Documentary_Video_Automation",
+        "Hero-Kai-Pythonia-Adventures"
       ]
     },
     {
@@ -238,8 +238,8 @@
       "liveUrl": "",
       "githubUrl": "https://github.com/avescheong/AvEsLuTioN_Kinoframe",
       "pinned": false,
-      "updated": "Updated 1 hour ago",
-      "description": "Creates Effects for Images",
+      "updated": "Updated recently",
+      "description": "Browser image-to-video animation studio with 26+ real-time HTML5 Canvas VFX layers.",
       "role": "Stage 2 (Kinoframe FX): Creates cinematic animated effects for images and artwork.",
       "neighbors": [
         "AvESLuTion_Hyperframe",
@@ -252,16 +252,16 @@
       "name": "AvESLuTion_Hyperframe",
       "pillar": "aveslution",
       "language": "TypeScript",
-      "liveUrl": "",
+      "liveUrl": "https://avescheong.github.io/AvESLuTion_Hyperframe/",
       "githubUrl": "https://github.com/avescheong/AvESLuTion_Hyperframe",
       "pinned": false,
-      "updated": "Updated 2 hours ago",
-      "description": "A Tool to create Hyperframe",
+      "updated": "Updated recently",
+      "description": "Responsive media & Hyperframe website embed studio for interactive scroll-scrubbed scenes.",
       "role": "Stage 3 (Interactive Scenes): Tool to create interactive Hyperframe scenes.",
       "neighbors": [
         "AvEsLuTioN_Kinoframe",
+        "AvEsLuTion_Motion_Studio",
         "Swift_Cut_Pro",
-        "Hero_Kai_Mini_Project_PYGameStudio",
         "Kindness_City_Website"
       ]
     },
@@ -273,13 +273,81 @@
       "liveUrl": "",
       "githubUrl": "https://github.com/avescheong/Swift_Cut_Pro",
       "pinned": false,
-      "updated": "Updated 20 hours ago",
-      "description": "A Simple Basic Video Editing Tools",
-      "role": "Stage 4 (Video Assembly): Simple browser video editing tool for final cuts.",
+      "updated": "Updated recently",
+      "description": "Browser-based 4K multitrack video editor with drag-and-drop timeline and precision trimming.",
+      "role": "Stage 4 (Video Assembly): Browser multitrack video editing tool for final cuts.",
       "neighbors": [
         "AvEsLution_Voice",
         "AvEsLuTioN_Kinoframe",
-        "AvESLuTion_Hyperframe"
+        "AvESLuTion_Hyperframe",
+        "AvEsLuTion_Motion_Studio"
+      ]
+    },
+    {
+      "id": "AvEsLuTion_Motion_Studio",
+      "name": "AvEsLuTion_Motion_Studio",
+      "pillar": "aveslution",
+      "language": "HTML",
+      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Motion_Studio/",
+      "githubUrl": "https://github.com/avescheong/AvEsLuTion_Motion_Studio",
+      "pinned": false,
+      "updated": "Updated recently",
+      "description": "Offline-first commercial motion video studio: beat-locked 16:9, 9:16 & 1:1 kinetic ads, 15 templates & Batch 5x3.",
+      "role": "Stage 5 (Motion Studio): Offline-first 128 BPM commercial kinetic ad studio.",
+      "neighbors": [
+        "AvESLuTion_Hyperframe",
+        "Swift_Cut_Pro",
+        "AvEsLuTion_Documentary_Video_Automation"
+      ]
+    },
+    {
+      "id": "AvEsLuTion_Documentary_Video_Automation",
+      "name": "AvEsLuTion_Documentary_Video_Automation",
+      "pillar": "aveslution",
+      "language": "TypeScript",
+      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
+      "githubUrl": "https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation",
+      "pinned": false,
+      "updated": "Updated recently",
+      "description": "Documentary video automation studio — scripted scene assembly, narration sync, and automated production workflow.",
+      "role": "Stage 6 (Documentary Studio): Automated script-to-scene documentary production studio.",
+      "neighbors": [
+        "AvEsLution_Voice",
+        "AvEsLuTion_Motion_Studio",
+        "Swift_Cut_Pro"
+      ]
+    },
+    {
+      "id": "AvEsLution_Chibi_Studio",
+      "name": "AvEsLution_Chibi_Studio",
+      "pillar": "aveslution",
+      "language": "TypeScript",
+      "liveUrl": "https://avescheong.github.io/AvEsLution_Chibi_Studio/",
+      "githubUrl": "https://github.com/avescheong/AvEsLution_Chibi_Studio",
+      "pinned": false,
+      "updated": "Updated recently",
+      "description": "Chibi character & stylized illustration creation studio for the AvEsLution creative suite.",
+      "role": "Stage 7 (Chibi Studio): Stylized chibi character & illustration creation studio.",
+      "neighbors": [
+        "AvEsLuTioN_Kinoframe",
+        "Hero_Kai_Capybara_GO",
+        "San_Jie_Guardians_Website"
+      ]
+    },
+    {
+      "id": "AvEsLuTion_REA_Video",
+      "name": "AvEsLuTion_REA_Video",
+      "pillar": "aveslution",
+      "language": "TypeScript",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/avescheong/AvEsLuTion_REA_Video",
+      "pinned": false,
+      "updated": "Updated recently",
+      "description": "REA Video production toolkit extending the AvEsLution creator video pipeline.",
+      "role": "Stage 8 (REA Video): Rapid video creation toolkit for the AvEsLution suite.",
+      "neighbors": [
+        "AvEsLuTion_Motion_Studio",
+        "Swift_Cut_Pro"
       ]
     },
     {
@@ -356,7 +424,7 @@
       "liveUrl": "",
       "githubUrl": "https://github.com/avescheong/Spin_Wheel",
       "pinned": false,
-      "updated": "Updated 2 days ago",
+      "updated": "Updated recently",
       "description": "A Tool for Class Use Cases",
       "role": "Interactive classroom wheel tool for live youth workshops.",
       "neighbors": [
@@ -364,12 +432,29 @@
         "Hero_Kai_Mini_Project_Dashboard",
         "Advance-Py-Ice-Cream-Machine"
       ]
+    },
+    {
+      "id": "GitHub_Aves_Cheong",
+      "name": "GitHub_Aves_Cheong",
+      "pillar": "community",
+      "language": "JavaScript",
+      "liveUrl": "https://avescheong.github.io/GitHub_Aves_Cheong/",
+      "githubUrl": "https://github.com/avescheong/GitHub_Aves_Cheong",
+      "pinned": false,
+      "updated": "Updated recently",
+      "description": "Zero-build modular portfolio & live-synced GitHub Ecosystem Hub uniting Hero Kai Pythonia, AvEsLution Media Suite, AI Continuity OS & Community Practice.",
+      "role": "Master Ecosystem Hub uniting all 23 repositories with 2D Constellation, Circular Glide Dial & 3D Cosmos.",
+      "neighbors": [
+        "Kindness_City_Website",
+        "Hero-Kai-Pythonia-Adventures",
+        "AvEsLuTion_Motion_Studio"
+      ]
     }
   ]
 };
 
   global.CosmosApp.PATHWAYS = [
-    { id: 'all', label: 'All Flows (18)', pillars: ['hero-kai', 'aveslution', 'ai-os', 'community'] },
+    { id: 'all', label: 'All Flows (23)', pillars: ['hero-kai', 'aveslution', 'ai-os', 'community'] },
     { id: 'student', label: '1. Student Loop', pillars: ['hero-kai', 'community'] },
     { id: 'creator', label: '2. Creator Pipeline', pillars: ['aveslution', 'hero-kai', 'community'] },
     { id: 'ai-os', label: '3. AI Continuity', pillars: ['ai-os', 'hero-kai', 'aveslution', 'community'] },

@@ -398,6 +398,18 @@ test('release and 3D Cosmos artifacts have subpath-safe paths, hub-switcher.js, 
   assert.ok(cosmosCss.includes('--bg-void'));
   assert.equal(cosmosCoreJs.includes('AvEsLuTioN_Kinoframe'), true);
   assert.equal(cosmosCoreJs.includes('San_Jie_Guardians_Website'), true);
+  assert.equal(cosmosCoreJs.includes('AvEsLution_Chibi_Studio'), true);
+  assert.equal(cosmosCoreJs.includes('AvEsLuTion_Motion_Studio'), true);
+  assert.equal(cosmosCoreJs.includes('AvEsLuTion_Documentary_Video_Automation'), true);
+  assert.equal(cosmosCoreJs.includes('AvEsLuTion_REA_Video'), true);
+  assert.equal(cosmosCoreJs.includes('GitHub_Aves_Cheong'), true);
+  assert.equal(cosmosCoreJs.includes('All Flows (23)'), true);
+  assert.equal(cosmosHtml.includes('23 Public Repos'), true);
+  assert.equal(cosmosHtml.includes('All 23 Repos'), true);
+  assert.equal(cosmosHtml.includes('18 Public Repos'), false);
+  assert.equal(cosmosUiJs.includes('.speed-btn[data-speed]'), true, 'Time-dilation buttons must not strip .active from pathway buttons');
+  assert.equal(cosmosUiJs.includes('Live GitHub Pages'), true, 'Cosmos inspector must distinguish GitHub Pages from Netlify apps');
+  assert.equal(cosmosUiJs.includes('isSelfHub'), true, 'Cosmos inspector must block recursive self-iframe embedding of GitHub_Aves_Cheong');
   assert.equal(cosmosUiJs.includes('/17 Repos'), false);
   assert.equal(cosmosCoreJs.includes('All 17 Repos'), false);
 });
@@ -498,6 +510,10 @@ test('Circular Glide Dial shelf artifact is split into standalone HTML/CSS/JS wi
   assert.equal(shelfHtml.includes('./shelf.js'), true);
   assert.equal(shelfHtml.includes('<style>'), false, 'Shelf HTML should not contain inline <style> block');
   assert.equal(shelfHtml.includes('user-scalable=no'), false);
+  assert.equal(shelfHtml.includes('23 works'), true);
+  assert.equal(shelfHtml.includes('01 / 23'), true);
+  assert.equal(shelfHtml.includes('19 works'), false);
+  assert.equal(shelfHtml.includes('01 / 19'), false);
 
   assert.equal(/\.artifact\s*\{[^}]*will-change:\s*transform,\s*opacity/.test(shelfCss), false, 'will-change: opacity on .artifact flattens preserve-3d in Chromium');
   assert.equal(shelfJs.includes('window.ShelfDialApp'), true);
