@@ -12,16 +12,18 @@
 //             call `window.AvesEcosystem.registerModule({ id, mount })`.
 // ============================================================================
 
-import { BASELINE_REGISTRY, GITHUB_USERNAME } from './registry.js?v=aa3b5e4a';
-import { fetchLiveGitHubRepos, mergeGitHubRepos, escapeHtml } from './github-sync.js?v=aa3b5e4a';
-import { createEcosystemStore } from './store.js?v=aa3b5e4a';
+import { BASELINE_REGISTRY, GITHUB_USERNAME } from './registry.js?v=a6f70f37';
+import { fetchLiveGitHubRepos, mergeGitHubRepos, escapeHtml } from './github-sync.js?v=a6f70f37';
+import { createEcosystemStore } from './store.js?v=a6f70f37';
+import { createModuleLoader, extractAssetVersion } from './module-loader.js?v=a6f70f37';
+import { PLUGINS } from './plugins/manifest.js?v=a6f70f37';
 
-import { constellationModule } from './modules/constellation.js?v=aa3b5e4a';
-import { atlasStageModule } from './modules/atlas-stage.js?v=aa3b5e4a';
-import { architectureModule } from './modules/architecture.js?v=aa3b5e4a';
-import { switcherModule } from './modules/switcher.js?v=aa3b5e4a';
-import { heroMotionModule } from './modules/hero-motion.js?v=aa3b5e4a';
-import { footerControlsModule } from './modules/footer-controls.js?v=aa3b5e4a';
+import { constellationModule } from './modules/constellation.js?v=a6f70f37';
+import { atlasStageModule } from './modules/atlas-stage.js?v=a6f70f37';
+import { architectureModule } from './modules/architecture.js?v=a6f70f37';
+import { switcherModule } from './modules/switcher.js?v=a6f70f37';
+import { heroMotionModule } from './modules/hero-motion.js?v=a6f70f37';
+import { footerControlsModule } from './modules/footer-controls.js?v=a6f70f37';
 
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
@@ -50,7 +52,7 @@ if (typeof window.Lenis !== 'undefined') {
 }
 
 const store = createEcosystemStore(BASELINE_REGISTRY);
-const mountedModules = new Map();
+const assetVersion = extractAssetVersion(import.meta.url);
 
 let lastRawGhRepos = [];
 let lastSyncedAt = null;
@@ -266,23 +268,16 @@ const moduleContext = {
   clearSimulatedRepos
 };
 
-function registerModule(mod) {
-  if (!mod || !mod.id || typeof mod.mount !== 'function') {
-    throw new Error('Module must provide { id: string, mount(ctx): void }');
-  }
-  if (mountedModules.has(mod.id)) {
-    return mountedModules.get(mod.id);
-  }
-  const instance = mod.mount(moduleContext) || true;
-  mountedModules.set(mod.id, instance);
-  return instance;
-}
+const moduleLoader = createModuleLoader(moduleContext, { assetVersion });
 
-// Expose stable public extension API for plugging in future modules
+// Expose stable public extension API for plugging in future standalone modules
 window.AvesEcosystem = {
-  version: '2.1.0',
-  registerModule,
-  listModules: () => Array.from(mountedModules.keys()),
+  version: '2.2.0',
+  registerModule: (mod) => moduleLoader.register(mod),
+  unregisterModule: (id) => moduleLoader.unregister(id),
+  getModule: (id) => moduleLoader.get(id),
+  listModules: () => moduleLoader.list(),
+  loadPlugin: (entry) => moduleLoader.loadPlugin(entry),
   getStore: () => store,
   syncGitHub,
   focusNode,
@@ -300,7 +295,12 @@ const CORE_MODULES = [
   footerControlsModule
 ];
 
-CORE_MODULES.forEach((mod) => registerModule(mod));
+CORE_MODULES.forEach((mod) => moduleLoader.register(mod));
+
+// Auto-load any optional standalone feature plugins declared in js/plugins/manifest.js
+if (Array.isArray(PLUGINS) && PLUGINS.length > 0) {
+  moduleLoader.loadManifest(PLUGINS);
+}
 
 // Automatically pull live updates from https://github.com/avescheong?tab=repositories
 syncGitHub({ force: false });

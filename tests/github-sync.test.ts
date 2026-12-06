@@ -17,6 +17,11 @@ import {
   summarizeLanguages
 } from '../public/js/github-sync.js';
 import { createEcosystemStore } from '../public/js/store.js';
+import {
+  createModuleLoader,
+  extractAssetVersion,
+  withAssetVersion
+} from '../public/js/module-loader.js';
 
 test('baseline registry uses AvEsLuTioN_Kinoframe instead of Image_Effects_Animator', () => {
   const kino = BASELINE_REGISTRY.repos.find((r) => r.id === 'kinoframe');
@@ -373,10 +378,28 @@ test('release and 3D Cosmos artifacts have subpath-safe paths, hub-switcher.js, 
     path.join(root, 'public', 'assets', 'aistudio', 'avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html'),
     'utf8'
   );
-  assert.equal(cosmosHtml.includes('AvEsLuTioN_Kinoframe'), true);
-  assert.equal(cosmosHtml.includes('San_Jie_Guardians_Website'), true);
-  assert.equal(cosmosHtml.includes('/17 Repos'), false);
-  assert.equal(cosmosHtml.includes('All 17 Repos'), false);
+  const cosmosCss = fs.readFileSync(
+    path.join(root, 'public', 'assets', 'aistudio', 'cosmos', 'cosmos.css'),
+    'utf8'
+  );
+  const cosmosCoreJs = fs.readFileSync(
+    path.join(root, 'public', 'assets', 'aistudio', 'cosmos', 'cosmos-core.js'),
+    'utf8'
+  );
+  const cosmosUiJs = fs.readFileSync(
+    path.join(root, 'public', 'assets', 'aistudio', 'cosmos', 'cosmos-ui.js'),
+    'utf8'
+  );
+  assert.equal(cosmosHtml.includes('./cosmos/cosmos.css'), true);
+  assert.equal(cosmosHtml.includes('./cosmos/cosmos-core.js'), true);
+  assert.equal(cosmosHtml.includes('./cosmos/cosmos-engine.js'), true);
+  assert.equal(cosmosHtml.includes('./cosmos/cosmos-ui.js'), true);
+  assert.equal(cosmosHtml.includes('<style>'), false, 'Cosmos HTML should not contain inline <style> block');
+  assert.ok(cosmosCss.includes('--bg-void'));
+  assert.equal(cosmosCoreJs.includes('AvEsLuTioN_Kinoframe'), true);
+  assert.equal(cosmosCoreJs.includes('San_Jie_Guardians_Website'), true);
+  assert.equal(cosmosUiJs.includes('/17 Repos'), false);
+  assert.equal(cosmosCoreJs.includes('All 17 Repos'), false);
 });
 
 test('buildShelfPayload maintains 100% repo parity, Kinoframe deduplication, and sanitized URLs', () => {
@@ -458,26 +481,37 @@ test('buildShelfPayload maintains 100% repo parity, Kinoframe deduplication, and
   assert.equal(unsafeRepo.liveUrl, null);
 });
 
-test('Circular Glide Dial shelf artifact is packaged cleanly without viewport locks or stale alias', () => {
+test('Circular Glide Dial shelf artifact is split into standalone HTML/CSS/JS without viewport locks or stale alias', () => {
   const root = process.cwd();
-  const publicShelfPath = path.join(root, 'public', 'assets', 'shelf', 'index.html');
-  const releaseShelfPath = path.join(root, 'release', 'avescheong-ecosystem-hub', 'assets', 'shelf', 'index.html');
-  assert.equal(fs.existsSync(publicShelfPath), true);
-  assert.equal(fs.existsSync(releaseShelfPath), true);
+  const publicShelfDir = path.join(root, 'public', 'assets', 'shelf');
+  const releaseShelfDir = path.join(root, 'release', 'avescheong-ecosystem-hub', 'assets', 'shelf');
+  for (const name of ['index.html', 'shelf.css', 'shelf.js']) {
+    assert.equal(fs.existsSync(path.join(publicShelfDir, name)), true, `Missing public shelf file: ${name}`);
+    assert.equal(fs.existsSync(path.join(releaseShelfDir, name)), true, `Missing release shelf file: ${name}`);
+  }
 
-  const shelfHtml = fs.readFileSync(publicShelfPath, 'utf8');
-  assert.equal(shelfHtml.includes('window.ShelfDialApp'), true);
+  const shelfHtml = fs.readFileSync(path.join(publicShelfDir, 'index.html'), 'utf8');
+  const shelfCss = fs.readFileSync(path.join(publicShelfDir, 'shelf.css'), 'utf8');
+  const shelfJs = fs.readFileSync(path.join(publicShelfDir, 'shelf.js'), 'utf8');
+
+  assert.equal(shelfHtml.includes('./shelf.css'), true);
+  assert.equal(shelfHtml.includes('./shelf.js'), true);
+  assert.equal(shelfHtml.includes('<style>'), false, 'Shelf HTML should not contain inline <style> block');
   assert.equal(shelfHtml.includes('user-scalable=no'), false);
-  assert.equal(shelfHtml.includes("repo: 'Image_Effects_Animator'"), false);
-  assert.equal(shelfHtml.includes('sanjie26.netlify.app'), true);
-  assert.equal(/\.artifact\s*\{[^}]*will-change:\s*transform,\s*opacity/.test(shelfHtml), false, 'will-change: opacity on .artifact flattens preserve-3d in Chromium');
-  assert.equal(shelfHtml.includes('a-front-inner'), true);
-  assert.equal(shelfHtml.includes('a-core-back'), true);
-  assert.equal(shelfHtml.includes('a-back-inner'), true);
 
-  const releaseShelfHtml = fs.readFileSync(releaseShelfPath, 'utf8');
-  assert.equal(releaseShelfHtml.includes('a-core-back'), true);
-  assert.equal(/\.artifact\s*\{[^}]*will-change:\s*transform,\s*opacity/.test(releaseShelfHtml), false);
+  assert.equal(/\.artifact\s*\{[^}]*will-change:\s*transform,\s*opacity/.test(shelfCss), false, 'will-change: opacity on .artifact flattens preserve-3d in Chromium');
+  assert.equal(shelfJs.includes('window.ShelfDialApp'), true);
+  assert.equal(shelfJs.includes("repo: 'Image_Effects_Animator'"), false);
+  assert.equal(shelfJs.includes('sanjie26.netlify.app'), true);
+  assert.equal(shelfJs.includes('https://avescheong.github.io/AvEsLution_Chibi_Studio/'), true);
+  assert.equal(shelfJs.includes('a-front-inner'), true);
+  assert.equal(shelfJs.includes('a-core-back'), true);
+  assert.equal(shelfJs.includes('a-back-inner'), true);
+
+  const releaseShelfCss = fs.readFileSync(path.join(releaseShelfDir, 'shelf.css'), 'utf8');
+  const releaseShelfJs = fs.readFileSync(path.join(releaseShelfDir, 'shelf.js'), 'utf8');
+  assert.equal(releaseShelfJs.includes('a-core-back'), true);
+  assert.equal(/\.artifact\s*\{[^}]*will-change:\s*transform,\s*opacity/.test(releaseShelfCss), false);
 
   const releaseHtml = fs.readFileSync(path.join(root, 'release', 'avescheong-ecosystem-hub', 'index.html'), 'utf8');
   assert.equal(releaseHtml.includes('./assets/shelf/index.html?embed=1'), true);
@@ -530,10 +564,105 @@ test('Release HTML and JS modules stamp matching content-hash ?v= cache-busting 
   const stageAppJs = fs.readFileSync(path.join(stageDir, 'js', 'app.js'), 'utf8');
   assert.equal(stageAppJs.includes(`./registry.js?v=${rev}`), true);
   assert.equal(stageAppJs.includes(`./store.js?v=${rev}`), true);
+  assert.equal(stageAppJs.includes(`./module-loader.js?v=${rev}`), true);
+  assert.equal(stageAppJs.includes(`./plugins/manifest.js?v=${rev}`), true);
+
+  const stageShelfHtml = fs.readFileSync(path.join(stageDir, 'assets', 'shelf', 'index.html'), 'utf8');
+  assert.equal(stageShelfHtml.includes(`./shelf.css?v=${rev}`), true);
+  assert.equal(stageShelfHtml.includes(`./shelf.js?v=${rev}`), true);
+
+  const stageCosmosHtml = fs.readFileSync(
+    path.join(stageDir, 'assets', 'aistudio', 'avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html'),
+    'utf8'
+  );
+  assert.equal(stageCosmosHtml.includes(`./cosmos/cosmos.css?v=${rev}`), true);
+  assert.equal(stageCosmosHtml.includes(`./cosmos/cosmos-core.js?v=${rev}`), true);
+  assert.equal(stageCosmosHtml.includes(`./cosmos/cosmos-engine.js?v=${rev}`), true);
+  assert.equal(stageCosmosHtml.includes(`./cosmos/cosmos-ui.js?v=${rev}`), true);
 
   const hyperframeJs = fs.readFileSync(path.join(root, 'public', 'assets', 'hyperframe', 'hyperframe.js'), 'utf8');
   assert.equal(hyperframeJs.includes('new ResizeObserver'), true);
   assert.equal(hyperframeJs.includes("window.addEventListener('load', resize"), true);
   assert.equal(hyperframeJs.includes('isSoftwareGl'), true, 'hyperframe.js must detect software WebGL renderers');
   assert.equal(hyperframeJs.includes("fxCtx.filter = 'blur("), false, 'hyperframe.js must not invoke per-leaf Gaussian fxCtx.filter blur each frame');
+});
+
+test('createModuleLoader registers standalone CSS+JS plugins, preserves ?v= cache-busters, cleans up on unregister, and isolates faults', async () => {
+  assert.equal(extractAssetVersion('https://avescheong.github.io/hub/js/app.js?v=a1b2c3d4'), 'a1b2c3d4');
+  assert.equal(withAssetVersion('./plugins/demo/styles.css', 'a1b2c3d4'), './plugins/demo/styles.css?v=a1b2c3d4');
+  assert.equal(withAssetVersion('javascript:alert(1)', 'a1b2c3d4'), '');
+
+  // Minimal fake DOM head for headless Node verification
+  const headChildren: Array<Record<string, unknown>> = [];
+  const fakeDoc = {
+    head: {
+      appendChild(el: Record<string, unknown>) { headChildren.push(el); },
+      querySelector(sel: string) {
+        const m = sel.match(/data-module-href="([^"]+)"/);
+        if (!m) return null;
+        return headChildren.find((c) => (c.attrs as Record<string, string>)['data-module-href'] === m[1]) || null;
+      }
+    },
+    createElement(tag: string) {
+      const attrs: Record<string, string> = {};
+      const el: Record<string, unknown> = {
+        tag,
+        attrs,
+        rel: '',
+        href: '',
+        setAttribute(k: string, v: string) { attrs[k] = v; },
+        getAttribute(k: string) { return attrs[k]; },
+        remove() {
+          const idx = headChildren.indexOf(el);
+          if (idx >= 0) headChildren.splice(idx, 1);
+        }
+      };
+      return el;
+    }
+  };
+
+  let unmounted = false;
+  const errors: string[] = [];
+  const loader = createModuleLoader(
+    { tag: 'hub-ctx' },
+    {
+      doc: fakeDoc,
+      assetVersion: 'deadbeef',
+      onError: (id: string) => errors.push(id),
+      importer: async (spec: string) => {
+        if (spec.includes('broken')) throw new Error('Simulated plugin failure');
+        return {
+          default: {
+            id: 'workshop-widget',
+            styles: './js/plugins/workshop/extra.css',
+            mount(ctx: { tag: string }) {
+              assert.equal(ctx.tag, 'hub-ctx');
+              return () => { unmounted = true; };
+            }
+          }
+        };
+      }
+    }
+  );
+
+  const summary = await loader.loadManifest([
+    { id: 'disabled-mod', entry: './plugins/off/index.js', enabled: false },
+    { id: 'broken-mod', entry: './plugins/broken/index.js', styles: './js/plugins/broken/styles.css' },
+    { id: 'workshop-widget', entry: './plugins/workshop/index.js', styles: './js/plugins/workshop/styles.css' }
+  ]);
+
+  assert.deepEqual(summary.loaded, ['workshop-widget']);
+  assert.equal(summary.failed.length, 1);
+  assert.equal(summary.failed[0].id, 'broken-mod');
+  assert.deepEqual(errors, ['broken-mod']);
+  assert.equal(loader.has('workshop-widget'), true);
+  assert.equal(headChildren.length, 2);
+  assert.equal(headChildren[0].href, './js/plugins/workshop/styles.css?v=deadbeef');
+  assert.equal(headChildren[1].href, './js/plugins/workshop/extra.css?v=deadbeef');
+
+  // Unregister should run cleanup and remove both injected stylesheets
+  assert.equal(loader.unregister('workshop-widget'), true);
+  assert.equal(unmounted, true);
+  assert.equal(loader.has('workshop-widget'), false);
+  assert.equal(headChildren.length, 0);
 });

@@ -1,0 +1,40 @@
+/* ==========================================================================
+   FEATURE MODULE TEMPLATE STYLESHEET
+   Inherits design tokens from `public/css/tokens.css` automatically.
+   ========================================================================== */
+
+.plugin-feature-shell {
+  padding: 56px 24px;
+}
+
+.plugin-feature-card {
+  max-width: var(--max-w, 1140px);
+  margin: 0 auto;
+  padding: 28px 32px;
+  border-radius: 22px;
+  background: var(--paper, #ffffff);
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.1));
+  color: var(--ink, #0f172a);
+}
+
+.plugin-feature-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive, #0f6b5b);
+  margin-bottom: 8px;
+}
+
+.plugin-feature-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.plugin-feature-meta {
+  margin: 0;
+  color: var(--mute, #475569);
+  font-size: 0.95rem;
+}

@@ -15,6 +15,8 @@
 import { BASELINE_REGISTRY, GITHUB_USERNAME } from './registry.js';
 import { fetchLiveGitHubRepos, mergeGitHubRepos, escapeHtml } from './github-sync.js';
 import { createEcosystemStore } from './store.js';
+import { createModuleLoader, extractAssetVersion } from './module-loader.js';
+import { PLUGINS } from './plugins/manifest.js';
 
 import { constellationModule } from './modules/constellation.js';
 import { atlasStageModule } from './modules/atlas-stage.js';
@@ -50,7 +52,7 @@ if (typeof window.Lenis !== 'undefined') {
 }
 
 const store = createEcosystemStore(BASELINE_REGISTRY);
-const mountedModules = new Map();
+const assetVersion = extractAssetVersion(import.meta.url);
 
 let lastRawGhRepos = [];
 let lastSyncedAt = null;
@@ -266,23 +268,16 @@ const moduleContext = {
   clearSimulatedRepos
 };
 
-function registerModule(mod) {
-  if (!mod || !mod.id || typeof mod.mount !== 'function') {
-    throw new Error('Module must provide { id: string, mount(ctx): void }');
-  }
-  if (mountedModules.has(mod.id)) {
-    return mountedModules.get(mod.id);
-  }
-  const instance = mod.mount(moduleContext) || true;
-  mountedModules.set(mod.id, instance);
-  return instance;
-}
+const moduleLoader = createModuleLoader(moduleContext, { assetVersion });
 
-// Expose stable public extension API for plugging in future modules
+// Expose stable public extension API for plugging in future standalone modules
 window.AvesEcosystem = {
-  version: '2.1.0',
-  registerModule,
-  listModules: () => Array.from(mountedModules.keys()),
+  version: '2.2.0',
+  registerModule: (mod) => moduleLoader.register(mod),
+  unregisterModule: (id) => moduleLoader.unregister(id),
+  getModule: (id) => moduleLoader.get(id),
+  listModules: () => moduleLoader.list(),
+  loadPlugin: (entry) => moduleLoader.loadPlugin(entry),
   getStore: () => store,
   syncGitHub,
   focusNode,
@@ -300,7 +295,12 @@ const CORE_MODULES = [
   footerControlsModule
 ];
 
-CORE_MODULES.forEach((mod) => registerModule(mod));
+CORE_MODULES.forEach((mod) => moduleLoader.register(mod));
+
+// Auto-load any optional standalone feature plugins declared in js/plugins/manifest.js
+if (Array.isArray(PLUGINS) && PLUGINS.length > 0) {
+  moduleLoader.loadManifest(PLUGINS);
+}
 
 // Automatically pull live updates from https://github.com/avescheong?tab=repositories
 syncGitHub({ force: false });

@@ -7,13 +7,13 @@
 //   Expansion Simulator) aligned beside the Live Spec Ribbon + Code Console.
 // ============================================================================
 
-import { BASE_ROUTES, PHASE2_APPS } from '../registry.js?v=aa3b5e4a';
+import { BASE_ROUTES, PHASE2_APPS } from '../registry.js?v=a6f70f37';
 import {
   escapeHtml,
   extractHostLabel,
   sanitizeUrl,
   buildCosmosPayload
-} from '../github-sync.js?v=aa3b5e4a';
+} from '../github-sync.js?v=a6f70f37';
 
 const COSMOS_SRC = './assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html';
 

@@ -257,6 +257,15 @@
       } catch (_) {
         state.isSoftwareGl = false;
       }
+      try {
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        const rendererStr = String(
+          (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '') || gl.getParameter(gl.RENDERER) || ''
+        );
+        state.isSoftwareGl = /swiftshader|llvmpipe|software|mesa offscreen|microsoft basic/i.test(rendererStr);
+      } catch (_) {
+        state.isSoftwareGl = false;
+      }
       const compile = (type, src) => {
         const sh = gl.createShader(type);
         gl.shaderSource(sh, src);

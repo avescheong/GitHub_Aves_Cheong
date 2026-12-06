@@ -161,10 +161,10 @@ copyFileSafe('LICENSE');
 copyFileSafe('.github/workflows/deploy-pages.yml');
 
 copyDirSafe('public/css', 'css');
-copyDirSafe('public/js', 'js');
+copyDirSafe('public/js', 'js', (name) => name !== '_template');
 copyDirSafe('src/assets/images', 'src/assets/images', (name) => /\.(jpe?g|png|webp|svg)$/i.test(name));
 
-// Copy ONLY production assets from public/assets/aistudio (brand logo SVG + 3D Elemental Cosmos HTML)
+// Copy ONLY production assets from public/assets/aistudio (brand logo SVG + modular 3D Elemental Cosmos)
 copyFileSafe(
   'public/assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg',
   'assets/aistudio/aveslution-logo-cobalt_dd8bafcc.svg'
@@ -173,11 +173,9 @@ copyFileSafe(
   'public/assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html',
   'assets/aistudio/avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html'
 );
-// Copy AvEsLuTion Circular Glide Dial UI for Section 5 (#atlas)
-copyFileSafe(
-  'public/assets/shelf/index.html',
-  'assets/shelf/index.html'
-);
+copyDirSafe('public/assets/aistudio/cosmos', 'assets/aistudio/cosmos');
+// Copy modular AvEsLuTion Circular Glide Dial (index.html + shelf.css + shelf.js) for Section 5 (#atlas)
+copyDirSafe('public/assets/shelf', 'assets/shelf');
 // Copy Tropical Rainforest Living Sanctuary Hyperframe v4.0 for Section 1 (#hero)
 copyDirSafe('public/assets/hyperframe', 'assets/hyperframe');
 
@@ -223,6 +221,28 @@ if (fs.existsSync(stageMainCssPath)) {
     `$1?v=${assetRev}$2`
   );
   fs.writeFileSync(stageMainCssPath, mainCss, 'utf8');
+}
+
+// Stamp standalone CSS/JS links inside embedded Circular Glide Dial & 3D Cosmos HTML shells
+const stageShelfHtmlPath = path.join(STAGE_DIR, 'assets', 'shelf', 'index.html');
+if (fs.existsSync(stageShelfHtmlPath)) {
+  const stampedShelf = fs.readFileSync(stageShelfHtmlPath, 'utf8')
+    .replace(/href="(\.\/shelf\.css)"/g, `href="$1?v=${assetRev}"`)
+    .replace(/src="(\.\/shelf\.js)"/g, `src="$1?v=${assetRev}"`);
+  fs.writeFileSync(stageShelfHtmlPath, stampedShelf, 'utf8');
+}
+
+const stageCosmosHtmlPath = path.join(
+  STAGE_DIR,
+  'assets',
+  'aistudio',
+  'avescheong_unified_3d_elemental_cosmos_live_github_sync_5efd3c32.html'
+);
+if (fs.existsSync(stageCosmosHtmlPath)) {
+  const stampedCosmos = fs.readFileSync(stageCosmosHtmlPath, 'utf8')
+    .replace(/href="(\.\/cosmos\/[^"?]+\.css)"/g, `href="$1?v=${assetRev}"`)
+    .replace(/src="(\.\/cosmos\/[^"?]+\.js)"/g, `src="$1?v=${assetRev}"`);
+  fs.writeFileSync(stageCosmosHtmlPath, stampedCosmos, 'utf8');
 }
 
 // Stamp relative static ES module imports in js/**/*.js with the SAME assetRev
