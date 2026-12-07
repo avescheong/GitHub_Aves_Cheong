@@ -7,7 +7,7 @@
   "owner": "Cheong Hon Loong (avescheong)",
   "location": "Penang, Malaysia",
   "version": "12.0.0-modular",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "anchors": {
     "github": "https://github.com/avescheong?tab=repositories",
     "tgl": "https://tglenvironment.com/",
@@ -31,8 +31,8 @@
       "elementIndex": 1,
       "color": "#f59e0b",
       "glowColor": "#fde68a",
-      "repoCount": 8,
-      "tagline": "8-tool TypeScript & offline creative pipeline from voiceover and chibi art to Hyperframes, motion ads, and documentary video."
+      "repoCount": 9,
+      "tagline": "9-tool TypeScript & creative pipeline from voiceover and chibi art to Hyperframes, motion ads, documentary video, and Suite Showcase."
     },
     {
       "id": "ai-os",
@@ -41,8 +41,8 @@
       "elementIndex": 2,
       "color": "#8b5cf6",
       "glowColor": "#c4b5fd",
-      "repoCount": 3,
-      "tagline": "Human-governed AI session continuity, multi-agent stewards, and privacy-first knowledge graphs."
+      "repoCount": 4,
+      "tagline": "Human-governed AI session continuity, multi-agent stewards, privacy-first knowledge graphs, and live equity research."
     },
     {
       "id": "community",
@@ -305,12 +305,12 @@
       "name": "AvEsLuTion_Documentary_Video_Automation",
       "pillar": "aveslution",
       "language": "TypeScript",
-      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
+      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/",
       "githubUrl": "https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation",
       "pinned": false,
       "updated": "Updated recently",
-      "description": "Documentary video automation studio — scripted scene assembly, narration sync, and automated production workflow.",
-      "role": "Stage 6 (Documentary Studio): Automated script-to-scene documentary production studio.",
+      "description": "AvEsLuTion Documentary Studio — 4-step documentary production app with 5000x4100 evidence-board animatics, 12fps Vintage 2D inserts, 14-file MP4 render bundles & Windows offline support.",
+      "role": "Stage 6 (Documentary Studio): 4-step documentary production app with evidence-board animatics & MP4 render bundles.",
       "neighbors": [
         "AvEsLution_Voice",
         "AvEsLuTion_Motion_Studio",
@@ -326,8 +326,8 @@
       "githubUrl": "https://github.com/avescheong/AvEsLution_Chibi_Studio",
       "pinned": false,
       "updated": "Updated recently",
-      "description": "Chibi character & stylized illustration creation studio for the AvEsLution creative suite.",
-      "role": "Stage 7 (Chibi Studio): Stylized chibi character & illustration creation studio.",
+      "description": "AvEsLuTion What-If-Born Chibi Studio (v4.3) — 9-step local production studio for 16:9 YouTube & 9:16 Shorts animated Chibi documentaries with Gemini Bridge, Smart Chroma & local 1080p Python/FFmpeg rendering.",
+      "role": "Stage 7 (Chibi Studio): 9-step animated Chibi documentary production studio.",
       "neighbors": [
         "AvEsLuTioN_Kinoframe",
         "Hero_Kai_Capybara_GO",
@@ -348,6 +348,22 @@
       "neighbors": [
         "AvEsLuTion_Motion_Studio",
         "Swift_Cut_Pro"
+      ]
+    },
+    {
+      "id": "AvEsLuTion_Suite_Showcase",
+      "name": "AvEsLuTion_Suite_Showcase",
+      "pillar": "aveslution",
+      "language": "JavaScript",
+      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Suite_Showcase/",
+      "githubUrl": "https://github.com/avescheong/AvEsLuTion_Suite_Showcase",
+      "pinned": false,
+      "updated": "Updated recently",
+      "description": "AvEsLuTion unified orbital space landing page — Obsidian Orbital Portal, Humanoid Rune Ignition, and interactive 3D Meteor Product Vault.",
+      "role": "Stage 9 (Suite Showcase): Unified orbital space landing page & 3D Meteor Product Vault.",
+      "neighbors": [
+        "AvEsLuTioN_Motion_Studio",
+        "AvESLuTion_Hyperframe"
       ]
     },
     {
@@ -400,6 +416,22 @@
       ]
     },
     {
+      "id": "Stock_Specialist_Research",
+      "name": "Stock_Specialist_Research",
+      "pillar": "ai-os",
+      "language": "HTML",
+      "liveUrl": "https://avescheong.github.io/Stock_Specialist_Research/",
+      "githubUrl": "https://github.com/avescheong/Stock_Specialist_Research",
+      "pinned": false,
+      "updated": "Updated recently",
+      "description": "Self-hosted, 100% offline-first AI equity research studio & live valuation workbench for Bursa Malaysia, US tech, and metals ETFs — with automated daily price sync via GitHub Actions.",
+      "role": "Equity Research OS: offline-first AI equity research & live valuation workbench.",
+      "neighbors": [
+        "Research-Intelligence-Engine",
+        "Agent_Continuity_Steward"
+      ]
+    },
+    {
       "id": "Kindness_City_Website",
       "name": "Kindness_City_Website",
       "pillar": "community",
@@ -443,7 +475,7 @@
       "pinned": false,
       "updated": "Updated recently",
       "description": "Zero-build modular portfolio & live-synced GitHub Ecosystem Hub uniting Hero Kai Pythonia, AvEsLution Media Suite, AI Continuity OS & Community Practice.",
-      "role": "Master Ecosystem Hub uniting all 23 repositories with 2D Constellation, Circular Glide Dial & 3D Cosmos.",
+      "role": "Master Ecosystem Hub uniting all 25 repositories with 2D Constellation, Circular Glide Dial & 3D Cosmos.",
       "neighbors": [
         "Kindness_City_Website",
         "Hero-Kai-Pythonia-Adventures",
@@ -454,7 +486,7 @@
 };
 
   global.CosmosApp.PATHWAYS = [
-    { id: 'all', label: 'All Flows (23)', pillars: ['hero-kai', 'aveslution', 'ai-os', 'community'] },
+    { id: 'all', label: 'All Flows (25)', pillars: ['hero-kai', 'aveslution', 'ai-os', 'community'] },
     { id: 'student', label: '1. Student Loop', pillars: ['hero-kai', 'community'] },
     { id: 'creator', label: '2. Creator Pipeline', pillars: ['aveslution', 'hero-kai', 'community'] },
     { id: 'ai-os', label: '3. AI Continuity', pillars: ['ai-os', 'hero-kai', 'aveslution', 'community'] },

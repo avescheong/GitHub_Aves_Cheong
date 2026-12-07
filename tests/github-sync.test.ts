@@ -130,17 +130,34 @@ test('classifyPillar honors explicit GitHub topic overrides and keyword routing'
 });
 
 test('buildCosmosPayload keeps 100% repo count, pillar count, and Kinoframe parity between Hub and 3D Cosmos', () => {
-  assert.equal(BASELINE_REGISTRY.repos.length, 23, 'Curated baseline should reflect all 23 live public repositories');
+  assert.equal(BASELINE_REGISTRY.repos.length, 25, 'Curated baseline should reflect all 25 live public repositories');
   assert.equal(
     BASELINE_REGISTRY.repos.filter((r) => r.status === 'Live').length,
-    12,
-    'Curated baseline should reflect all 12 live repositories'
+    14,
+    'Curated baseline should reflect all 14 live repositories'
   );
   const chibi = BASELINE_REGISTRY.repos.find((r) => r.id === 'chibi-studio');
   assert.ok(chibi, 'chibi-studio should exist in baseline registry');
   assert.equal(chibi.status, 'Live');
   assert.equal(chibi.liveUrl, 'https://avescheong.github.io/AvEsLution_Chibi_Studio/');
   assert.ok(BASE_ROUTES.some((r) => r.id === 'chibi-studio' && r.path === '/chibi'));
+
+  const showcase = BASELINE_REGISTRY.repos.find((r) => r.id === 'suite-showcase');
+  assert.ok(showcase, 'suite-showcase should exist in baseline registry');
+  assert.equal(showcase.status, 'Live');
+  assert.equal(showcase.liveUrl, 'https://avescheong.github.io/AvEsLuTion_Suite_Showcase/');
+  assert.ok(BASE_ROUTES.some((r) => r.id === 'suite-showcase' && r.path === '/showcase'));
+
+  const stock = BASELINE_REGISTRY.repos.find((r) => r.id === 'stock-research');
+  assert.ok(stock, 'stock-research should exist in baseline registry');
+  assert.equal(stock.status, 'Live');
+  assert.equal(stock.liveUrl, 'https://avescheong.github.io/Stock_Specialist_Research/');
+  assert.ok(BASE_ROUTES.some((r) => r.id === 'stock-research' && r.path === '/stock'));
+
+  const doc = BASELINE_REGISTRY.repos.find((r) => r.id === 'doc-video-automation');
+  assert.ok(doc, 'doc-video-automation should exist in baseline registry');
+  assert.equal(doc.liveUrl, 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/');
+  assert.ok(BASE_ROUTES.some((r) => r.id === 'doc-video-automation' && r.url === 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/'));
 
   const { registry } = mergeGitHubRepos(BASELINE_REGISTRY, [
     {
@@ -178,7 +195,7 @@ test('buildCosmosPayload keeps 100% repo count, pillar count, and Kinoframe pari
 
   const payload = buildCosmosPayload(registry);
   assert.equal(payload.total, registry.repos.length);
-  assert.equal(payload.repositories.length, 24);
+  assert.equal(payload.repositories.length, 26);
   assert.equal(
     payload.repositories.some((r: { name: string }) => r.name === 'Image_Effects_Animator'),
     false,
@@ -402,10 +419,12 @@ test('release and 3D Cosmos artifacts have subpath-safe paths, hub-switcher.js, 
   assert.equal(cosmosCoreJs.includes('AvEsLuTion_Motion_Studio'), true);
   assert.equal(cosmosCoreJs.includes('AvEsLuTion_Documentary_Video_Automation'), true);
   assert.equal(cosmosCoreJs.includes('AvEsLuTion_REA_Video'), true);
+  assert.equal(cosmosCoreJs.includes('AvEsLuTion_Suite_Showcase'), true);
+  assert.equal(cosmosCoreJs.includes('Stock_Specialist_Research'), true);
   assert.equal(cosmosCoreJs.includes('GitHub_Aves_Cheong'), true);
-  assert.equal(cosmosCoreJs.includes('All Flows (23)'), true);
-  assert.equal(cosmosHtml.includes('23 Public Repos'), true);
-  assert.equal(cosmosHtml.includes('All 23 Repos'), true);
+  assert.equal(cosmosCoreJs.includes('All Flows (25)'), true);
+  assert.equal(cosmosHtml.includes('25 Public Repos'), true);
+  assert.equal(cosmosHtml.includes('All 25 Repos'), true);
   assert.equal(cosmosHtml.includes('18 Public Repos'), false);
   assert.equal(cosmosUiJs.includes('.speed-btn[data-speed]'), true, 'Time-dilation buttons must not strip .active from pathway buttons');
   assert.equal(cosmosUiJs.includes('Live GitHub Pages'), true, 'Cosmos inspector must distinguish GitHub Pages from Netlify apps');
@@ -476,7 +495,7 @@ test('buildShelfPayload maintains 100% repo parity, Kinoframe deduplication, and
   assert.equal(docAuto.archetype, 'media');
   assert.equal(
     docAuto.liveUrl,
-    'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/'
+    'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/'
   );
 
   const newPagesDemo = shelf.repositories.find((r: { repo: string }) => r.repo === 'AvEsLuTion_New_Pages_Demo');
@@ -510,8 +529,8 @@ test('Circular Glide Dial shelf artifact is split into standalone HTML/CSS/JS wi
   assert.equal(shelfHtml.includes('./shelf.js'), true);
   assert.equal(shelfHtml.includes('<style>'), false, 'Shelf HTML should not contain inline <style> block');
   assert.equal(shelfHtml.includes('user-scalable=no'), false);
-  assert.equal(shelfHtml.includes('23 works'), true);
-  assert.equal(shelfHtml.includes('01 / 23'), true);
+  assert.equal(shelfHtml.includes('25 works'), true);
+  assert.equal(shelfHtml.includes('01 / 25'), true);
   assert.equal(shelfHtml.includes('19 works'), false);
   assert.equal(shelfHtml.includes('01 / 19'), false);
 
@@ -520,6 +539,8 @@ test('Circular Glide Dial shelf artifact is split into standalone HTML/CSS/JS wi
   assert.equal(shelfJs.includes("repo: 'Image_Effects_Animator'"), false);
   assert.equal(shelfJs.includes('sanjie26.netlify.app'), true);
   assert.equal(shelfJs.includes('https://avescheong.github.io/AvEsLution_Chibi_Studio/'), true);
+  assert.equal(shelfJs.includes('AvEsLuTion_Suite_Showcase'), true);
+  assert.equal(shelfJs.includes('Stock_Specialist_Research'), true);
   assert.equal(shelfJs.includes('a-front-inner'), true);
   assert.equal(shelfJs.includes('a-core-back'), true);
   assert.equal(shelfJs.includes('a-back-inner'), true);

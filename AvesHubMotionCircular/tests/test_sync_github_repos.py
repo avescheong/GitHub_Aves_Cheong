@@ -31,8 +31,8 @@ def test_offline_curated_baseline():
     assert "[SYNC SUCCESS]" in res.stderr
 
     data = json.loads(LIVE_OUT.read_text(encoding="utf-8"))
-    assert data["stats"]["totalRepos"] == 22, f"Expected 22 curated repos, got {data['stats']['totalRepos']}"
-    assert data["stats"]["liveApps"] == 11, f"Expected 11 live apps, got {data['stats']['liveApps']}"
+    assert data["stats"]["totalRepos"] == 24, f"Expected 24 curated repos, got {data['stats']['totalRepos']}"
+    assert data["stats"]["liveApps"] == 13, f"Expected 13 live apps, got {data['stats']['liveApps']}"
     pillar_ids = {p["id"] for p in data["pillars"]}
     assert {"hero-kai", "aveslution", "ai-os", "community"}.issubset(pillar_ids)
 

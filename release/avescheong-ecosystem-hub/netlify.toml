@@ -38,12 +38,22 @@
 
 [[redirects]]
   from = "/docvideo"
-  to = "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/"
+  to = "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/"
   status = 301
 
 [[redirects]]
   from = "/chibi"
   to = "https://avescheong.github.io/AvEsLution_Chibi_Studio/"
+  status = 301
+
+[[redirects]]
+  from = "/showcase"
+  to = "https://avescheong.github.io/AvEsLuTion_Suite_Showcase/"
+  status = 301
+
+[[redirects]]
+  from = "/stock"
+  to = "https://avescheong.github.io/Stock_Specialist_Research/"
   status = 301
 
 [[redirects]]

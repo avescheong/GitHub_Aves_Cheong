@@ -14,13 +14,13 @@ export const BASELINE_REGISTRY = {
   githubUsername: GITHUB_USERNAME,
   contactEmail: CONTACT_EMAIL,
   location: 'Penang, Malaysia',
-  auditDate: '2026-12-05',
+  auditDate: '2026-12-07',
   githubProfile: `https://github.com/${GITHUB_USERNAME}`,
   driveWorkspace: 'https://drive.google.com/drive/folders/137dWhJFUNgU3f_9qvy2WzEhhWWjGprcv',
   pillars: {
     1: { id: 1, name: 'Hero Kai Pythonia Learning Universe', short: 'Hero Kai', focus: 'Youth Python Education', pathway: 'A' },
     2: { id: 2, name: 'AvEsLution Creative & Media Suite', short: 'AvEsLution', focus: 'TypeScript & Offline Media Pipeline', pathway: 'B' },
-    3: { id: 3, name: 'AI Governance, Continuity & Research OS', short: 'AI Continuity OS', focus: '100% Python · All Pinned', pathway: 'C' },
+    3: { id: 3, name: 'AI Governance, Continuity & Research OS', short: 'AI Continuity OS', focus: 'Python Local OS & Live Research Workbench', pathway: 'C' },
     4: { id: 4, name: 'Community, Classroom & Environmental Practice', short: 'Community', focus: 'Penang Workshops, Hub & Tzu Chi', pathway: 'D' }
   },
   pathways: {
@@ -32,12 +32,12 @@ export const BASELINE_REGISTRY = {
     B: {
       code: 'B',
       name: 'Pathway B — Creator Media Pipeline',
-      summary: 'AvEsLution_Voice + AvEsLuTioN_Kinoframe + AvESLuTion_Hyperframe + Chibi Studio -> Swift_Cut_Pro, Motion Studio, Documentary Automation & REA Video -> publish into Hero Kai & Kindness City.'
+      summary: 'AvEsLution_Voice + AvEsLuTioN_Kinoframe + AvESLuTion_Hyperframe + Chibi Studio -> Swift_Cut_Pro, Motion Studio, Documentary Automation, REA Video & Suite Showcase -> publish into Hero Kai & Kindness City.'
     },
     C: {
       code: 'C',
       name: 'Pathway C — AI Governance & Research Backbone',
-      summary: 'Session_Continuity_Steward -> Agent_Continuity_Steward keeps handovers & registries synced across all repos; Research-Intelligence-Engine builds local privacy-first knowledge graphs.'
+      summary: 'Session_Continuity_Steward -> Agent_Continuity_Steward keeps handovers & registries synced across all repos; Research-Intelligence-Engine & Stock_Specialist_Research power local privacy-first knowledge graphs and live equity research.'
     },
     D: {
       code: 'D',
@@ -195,7 +195,7 @@ export const BASELINE_REGISTRY = {
       linksTo: ['sanjie']
     },
 
-    // Pillar 2 (8 Repos)
+    // Pillar 2 (9 Repos)
     {
       id: 'voice',
       name: 'AvEsLution_Voice',
@@ -286,11 +286,11 @@ export const BASELINE_REGISTRY = {
       pathway: ['B'],
       language: 'TypeScript',
       status: 'Live',
-      liveUrl: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/',
+      liveUrl: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/',
       liveLabel: 'avescheong.github.io',
       github: 'https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation',
       pinned: false,
-      role: 'Documentary video automation studio — scripted scene assembly, narration sync, and automated documentary production workflow.',
+      role: 'AvEsLuTion Documentary Studio — 4-step documentary production app with 5000x4100 evidence-board animatics, 12fps Vintage 2D inserts, 14-file MP4 render bundles & Windows offline support.',
       x: 310, y: 442,
       autoPlaced: true,
       linksTo: ['swift-cut']
@@ -307,7 +307,7 @@ export const BASELINE_REGISTRY = {
       liveLabel: 'avescheong.github.io',
       github: 'https://github.com/avescheong/AvEsLution_Chibi_Studio',
       pinned: false,
-      role: 'Chibi character & stylized illustration creation studio for the AvEsLution creative suite.',
+      role: 'AvEsLuTion What-If-Born Chibi Studio (v4.3) — 9-step local production studio for 16:9 YouTube & 9:16 Shorts animated Chibi documentaries with Gemini Bridge, Smart Chroma & local 1080p Python/FFmpeg rendering.',
       x: 102, y: 498,
       autoPlaced: true,
       linksTo: ['swift-cut']
@@ -329,8 +329,25 @@ export const BASELINE_REGISTRY = {
       autoPlaced: true,
       linksTo: ['swift-cut']
     },
+    {
+      id: 'suite-showcase',
+      name: 'AvEsLuTion_Suite_Showcase',
+      short: 'Suite Showcase',
+      pillar: 2,
+      pathway: ['B'],
+      language: 'JavaScript',
+      status: 'Live',
+      liveUrl: 'https://avescheong.github.io/AvEsLuTion_Suite_Showcase/',
+      liveLabel: 'avescheong.github.io',
+      github: 'https://github.com/avescheong/AvEsLuTion_Suite_Showcase',
+      pinned: false,
+      role: 'AvEsLuTion unified orbital space landing page — Obsidian Orbital Portal, Humanoid Rune Ignition, and interactive 3D Meteor Product Vault.',
+      x: 102, y: 554,
+      autoPlaced: true,
+      linksTo: ['motion-studio', 'hyperframe']
+    },
 
-    // Pillar 3 (3 Repos)
+    // Pillar 3 (4 Repos)
     {
       id: 'session-steward',
       name: 'Session_Continuity_Steward',
@@ -378,6 +395,23 @@ export const BASELINE_REGISTRY = {
       role: 'Local, privacy-first sovereign intelligence OS (RIE) to extract, synthesize, validate & query deep knowledge graphs from research papers, discourse & technical transcripts.',
       x: 526, y: 384,
       linksTo: ['tgl-orcid']
+    },
+    {
+      id: 'stock-research',
+      name: 'Stock_Specialist_Research',
+      short: 'Stock Research',
+      pillar: 3,
+      pathway: ['C'],
+      language: 'HTML',
+      status: 'Live',
+      liveUrl: 'https://avescheong.github.io/Stock_Specialist_Research/',
+      liveLabel: 'avescheong.github.io',
+      github: 'https://github.com/avescheong/Stock_Specialist_Research',
+      pinned: false,
+      role: 'Self-hosted, 100% offline-first AI equity research studio & live valuation workbench for Bursa Malaysia, US tech, and metals ETFs — with automated daily price sync via GitHub Actions.',
+      x: 526, y: 442,
+      autoPlaced: true,
+      linksTo: ['research-engine']
     },
 
     // Pillar 4 (3 Repos)
@@ -457,8 +491,10 @@ export const BASE_ROUTES = [
   { id: 'voice', path: '/voice', label: 'AvEsLution Voice', repo: 'AvEsLution_Voice', url: 'https://avescheong.github.io/AvEsLution_Voice/', host: 'avescheong.github.io', role: 'Bilingual (EN/ZH) Text-to-Audio & Voice Cloning Studio', status: 301, live: true },
   { id: 'hyperframe', path: '/hyperframe', label: 'Hyperframe', repo: 'AvESLuTion_Hyperframe', url: 'https://avescheong.github.io/AvESLuTion_Hyperframe/', host: 'avescheong.github.io', role: 'Responsive media & Hyperframe website embed studio', status: 301, live: true },
   { id: 'motion-studio', path: '/motion', label: 'Motion Studio', repo: 'AvEsLuTion_Motion_Studio', url: 'https://avescheong.github.io/AvEsLuTion_Motion_Studio/', host: 'avescheong.github.io', role: 'Offline-first commercial motion video studio with 15 kinetic templates', status: 301, live: true },
-  { id: 'doc-video-automation', path: '/docvideo', label: 'Documentary Studio', repo: 'AvEsLuTion_Documentary_Video_Automation', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/', host: 'avescheong.github.io', role: 'Automated documentary video production studio', status: 301, live: true },
+  { id: 'doc-video-automation', path: '/docvideo', label: 'Documentary Studio', repo: 'AvEsLuTion_Documentary_Video_Automation', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/', host: 'avescheong.github.io', role: 'Automated documentary video production studio', status: 301, live: true },
   { id: 'chibi-studio', path: '/chibi', label: 'Chibi Studio', repo: 'AvEsLution_Chibi_Studio', url: 'https://avescheong.github.io/AvEsLution_Chibi_Studio/', host: 'avescheong.github.io', role: 'Stylized Chibi character & illustration creator for AvEsLution', status: 301, live: true },
+  { id: 'suite-showcase', path: '/showcase', label: 'Suite Showcase', repo: 'AvEsLuTion_Suite_Showcase', url: 'https://avescheong.github.io/AvEsLuTion_Suite_Showcase/', host: 'avescheong.github.io', role: 'AvEsLuTion unified orbital space landing page & 3D Meteor Vault', status: 301, live: true },
+  { id: 'stock-research', path: '/stock', label: 'Stock Research', repo: 'Stock_Specialist_Research', url: 'https://avescheong.github.io/Stock_Specialist_Research/', host: 'avescheong.github.io', role: 'Offline-first AI equity research & live valuation workbench', status: 301, live: true },
   { id: 'kindness-city', path: '/kindness', label: 'Kindness City', repo: 'Kindness_City_Website', url: 'https://kindnesscity.netlify.app/', host: 'kindnesscity.netlify.app', role: 'Tzu Chi interactive community landing page', status: 301, live: true },
   { id: 'github-all', path: '/github', label: 'All Repos', repo: 'avescheong', url: GITHUB_REPOS_URL, host: 'github.com/avescheong', role: 'Complete verified GitHub repository index', status: 302, live: true, isAnchor: true }
 ];

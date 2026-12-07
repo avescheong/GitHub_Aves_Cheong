@@ -679,8 +679,8 @@ const SHELF_CURATED_META = {
     archetype: 'media',
     color: '#d97706',
     highlights: [
-      'Automated documentary scene assembly & script-to-timeline workflow',
-      'Published live on GitHub Pages under /studio/',
+      '4-step documentary production app with 5000x4100 evidence-board animatics',
+      'Published live on GitHub Pages with 14-file MP4 render bundles',
       'Pairs with AvEsLution Voice narration & Swift Cut Pro'
     ],
     neighbors: ['AvEsLution_Voice', 'Swift_Cut_Pro']
@@ -694,8 +694,8 @@ const SHELF_CURATED_META = {
     archetype: 'media',
     color: '#fbbf24',
     highlights: [
-      'Stylized Chibi character & illustration authoring tool',
-      'Built in TypeScript as part of the AvEsLution Creative Suite',
+      'v4.3 9-step local production studio for 16:9 & 9:16 Chibi documentaries',
+      'Includes Gemini Bridge, Smart Chroma & local 1080p Python/FFmpeg rendering',
       'Feeds mascot & character artwork into Hero Kai & media reels'
     ],
     neighbors: ['AvEsLuTioN_Kinoframe', 'Hero_Kai_Capybara_GO']
@@ -714,6 +714,21 @@ const SHELF_CURATED_META = {
       'Integrates into the AvEsLution creative media pipeline'
     ],
     neighbors: ['AvEsLuTion_Motion_Studio', 'Swift_Cut_Pro']
+  },
+  aveslutionsuiteshowcase: {
+    serial: 'AV-09',
+    stage: 9,
+    motif: 'prism',
+    badge: '3D ORBITAL',
+    title: 'Suite Showcase',
+    archetype: 'media',
+    color: '#f59e0b',
+    highlights: [
+      'Obsidian Orbital Portal with Humanoid Rune Ignition intro',
+      'Interactive 3D Meteor Product Vault uniting the AvEsLution suite',
+      'Hosted live on GitHub Pages with custom Web Audio synthesis'
+    ],
+    neighbors: ['AvEsLuTion_Motion_Studio', 'AvESLuTion_Hyperframe']
   },
   sessioncontinuitysteward: {
     serial: 'AI-01',
@@ -756,6 +771,20 @@ const SHELF_CURATED_META = {
       'Supports environmental engineering and equity research workflows'
     ],
     neighbors: ['Agent_Continuity_Steward', 'Session_Continuity_Steward']
+  },
+  stockspecialistresearch: {
+    serial: 'AI-04',
+    motif: 'graph',
+    badge: 'EQUITY OS',
+    title: 'Stock Research',
+    archetype: 'tool',
+    color: '#7c3aed',
+    highlights: [
+      'Offline-first AI equity research & live valuation workbench',
+      'Covers Bursa Malaysia, US tech & metals ETFs with daily price sync',
+      'Published live on GitHub Pages with deterministic audit workflows'
+    ],
+    neighbors: ['Research-Intelligence-Engine', 'Agent_Continuity_Steward']
   },
   kindnesscitywebsite: {
     serial: 'CM-01',
@@ -856,7 +885,7 @@ export function buildShelfPayload(registry) {
   const repos = Array.isArray(registry?.repos) ? registry.repos : [];
   const nameById = new Map(repos.map((r) => [r.id, r.name]));
   const existingNames = new Set(repos.map((r) => r.name));
-  const serialCounter = { 1: 10, 2: 6, 3: 4, 4: 4 };
+  const serialCounter = { 1: 10, 2: 10, 3: 5, 4: 4 };
 
   const shelfRepos = repos.map((repo) => {
     const pNum = SHELF_PILLAR_META[repo.pillar] ? repo.pillar : 4;

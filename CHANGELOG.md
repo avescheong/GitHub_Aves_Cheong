@@ -2,9 +2,10 @@
 
 All notable releases for the **avescheong Unified Ecosystem Master Hub** are documented here.
 
-## [1.0.1] — 2026-12-05
+## [1.0.1] — 2026-12-07
 
 ### Fixes & Improvements
+- **Full 25-Repo / 14-Live-App Ecosystem Sync (2026-12-07):** Added `AvEsLuTion_Suite_Showcase` (`/showcase`) and `Stock_Specialist_Research` (`/stock`) across `registry.js`, `github-sync.js`, `netlify.toml`, `hub-switcher.js`, `index.html`, Circular Glide Dial (`shelf/`), 3D Elemental Cosmos (`cosmos-core.js`), `AvesHubMotionCircular`, `README.md`, and unit tests. Switched `AvEsLuTion_Documentary_Video_Automation` to its root GitHub Pages homepage and aligned repo languages and descriptions (`AvEsLution_Chibi_Studio` v4.3, `AvEsLuTion_Documentary_Video_Automation`, `AvEsLuTion_Motion_Studio`, `GitHub_Aves_Cheong`) with live GitHub metadata.
 - **Full 23-Repo Live Ecosystem Update:** Synchronized curated baseline, Circular Glide Dial, `netlify.toml`, `hub-switcher.js`, `AvesHubMotionCircular`, and `index.html` with all 23 live public repositories on `github.com/avescheong` (11 live web deployments), adding `AvEsLuTion_Motion_Studio`, `AvEsLuTion_Documentary_Video_Automation`, `AvEsLution_Chibi_Studio`, `AvEsLuTion_REA_Video`, and `GitHub_Aves_Cheong`, and promoting `AvEsLution_Voice` and `AvESLuTion_Hyperframe` to Live GitHub Pages.
 - **Live GitHub Sync & Canonical URLs:** Preserved `https://sanjie26.netlify.app/` for `San_Jie_Guardians_Website` against stale GitHub homepage metadata (`sanjie01.netlify.app`), stripped trailing `Hub: https://avescheong.github.io/GitHub_Aves_Cheong/` footers from live GitHub descriptions, auto-derived GitHub Pages URLs (`has_pages`) across Hub, Dial, and 3D Cosmos, and added dynamic bottom-edge clearance in the 2D Constellation SVG for 8+ Pillar 2 repositories.
 - **3D Elemental Cosmos & Circular Glide Dial Parity:** Hardened embedded and standalone sync across both iframes, fixed `/17 Repos` denominator drift, added HTML escaping / URL sanitization in inspector & directory modals, and synchronized `AvesHubMotionCircular/data/repos-live.json` live from GitHub.

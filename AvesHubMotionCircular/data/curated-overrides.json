@@ -80,13 +80,13 @@
       "id": "creator",
       "label": "Creator Media Pipeline",
       "pillars": ["aveslution", "hero-kai", "community"],
-      "summary": "AvEsLution_Voice (audio) + AvEsLuTioN_Kinoframe (FX) + AvESLuTion_Hyperframe (scroll scenes) -> Swift_Cut_Pro (video) + AvEsLuTion_Motion_Studio (kinetic ads) + AvEsLuTion_Documentary_Video_Automation."
+      "summary": "AvEsLution_Voice (audio) + AvEsLuTioN_Kinoframe (FX) + AvESLuTion_Hyperframe (scroll scenes) -> Swift_Cut_Pro (video) + AvEsLuTion_Motion_Studio (kinetic ads) + AvEsLuTion_Documentary_Video_Automation + AvEsLuTion_Suite_Showcase."
     },
     {
       "id": "ai-os",
       "label": "AI Continuity Backbone",
       "pillars": ["ai-os", "hero-kai", "aveslution", "community"],
-      "summary": "Session_Continuity_Steward evolves into Agent_Continuity_Steward to keep handovers and registries synced across all repos, paired with Research-Intelligence-Engine."
+      "summary": "Session_Continuity_Steward evolves into Agent_Continuity_Steward to keep handovers and registries synced across all repos, paired with Research-Intelligence-Engine and Stock_Specialist_Research."
     },
     {
       "id": "community",
@@ -296,7 +296,7 @@
       "shortTitle": "Motion Studio",
       "pillar": "aveslution",
       "archetype": "media",
-      "language": "TypeScript",
+      "language": "HTML",
       "color": "#fbbf24",
       "liveUrl": "https://avescheong.github.io/AvEsLuTion_Motion_Studio/",
       "status": "Live Web App",
@@ -311,14 +311,14 @@
       "shortTitle": "Documentary Studio",
       "pillar": "aveslution",
       "archetype": "media",
-      "language": "HTML",
+      "language": "TypeScript",
       "color": "#ea580c",
-      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
+      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/",
       "status": "Live Web App",
       "pinned": false,
       "featured": true,
       "pathway": "creator",
-      "role": "Stage 6 (Documentary Automation): Script-to-storyboard documentary video automation browser studio.",
+      "role": "Stage 6 (Documentary Automation): 4-step documentary production app with 5000x4100 evidence-board animatics, 12fps Vintage 2D inserts, and 14-file MP4 render bundles.",
       "neighbors": ["AvEsLution_Voice", "AvEsLuTion_Motion_Studio", "Swift_Cut_Pro"]
     },
     "AvEsLution_Chibi_Studio": {
@@ -326,14 +326,14 @@
       "shortTitle": "Chibi Studio",
       "pillar": "aveslution",
       "archetype": "media",
-      "language": "HTML",
+      "language": "TypeScript",
       "color": "#f59e0b",
       "liveUrl": "https://avescheong.github.io/AvEsLution_Chibi_Studio/",
       "status": "Live Web App",
       "pinned": false,
       "featured": true,
       "pathway": "creator",
-      "role": "Stage 7 (Chibi Studio): Chibi character & sticker creation studio for Hero Kai and San Jie storytelling.",
+      "role": "Stage 7 (Chibi Studio): What-If-Born Chibi Studio (v4.3) — 9-step local production studio for 16:9 YouTube & 9:16 Shorts animated Chibi documentaries.",
       "neighbors": ["AvEsLuTioN_Kinoframe", "Hero_Kai_Capybara_GO"]
     },
     "AvEsLuTion_REA_Video": {
@@ -350,6 +350,21 @@
       "pathway": "creator",
       "role": "Stage 8 (REA Video): TypeScript rapid video creation and scene assembly workspace.",
       "neighbors": ["AvEsLuTion_Motion_Studio", "Swift_Cut_Pro"]
+    },
+    "AvEsLuTion_Suite_Showcase": {
+      "title": "AvEsLuTion Suite Showcase",
+      "shortTitle": "Suite Showcase",
+      "pillar": "aveslution",
+      "archetype": "media",
+      "language": "JavaScript",
+      "color": "#f59e0b",
+      "liveUrl": "https://avescheong.github.io/AvEsLuTion_Suite_Showcase/",
+      "status": "Live Web App",
+      "pinned": false,
+      "featured": true,
+      "pathway": "creator",
+      "role": "Stage 9 (Suite Showcase): Unified orbital space landing page — Obsidian Orbital Portal, Humanoid Rune Ignition, and interactive 3D Meteor Product Vault.",
+      "neighbors": ["AvEsLuTion_Motion_Studio", "AvESLuTion_Hyperframe"]
     },
     "Session_Continuity_Steward": {
       "title": "Session Continuity Steward",
@@ -395,6 +410,21 @@
       "pathway": "ai-os",
       "role": "Intelligence OS: local, privacy-first deep knowledge graph extractor, validator, and query engine.",
       "neighbors": ["Agent_Continuity_Steward", "Session_Continuity_Steward"]
+    },
+    "Stock_Specialist_Research": {
+      "title": "Stock Specialist Research",
+      "shortTitle": "Stock Research",
+      "pillar": "ai-os",
+      "archetype": "tool",
+      "language": "HTML",
+      "color": "#7c3aed",
+      "liveUrl": "https://avescheong.github.io/Stock_Specialist_Research/",
+      "status": "Live Web App",
+      "pinned": false,
+      "featured": true,
+      "pathway": "ai-os",
+      "role": "Self-hosted, 100% offline-first AI equity research studio & live valuation workbench for Bursa Malaysia, US tech, and metals ETFs — with automated daily price sync via GitHub Actions.",
+      "neighbors": ["Research-Intelligence-Engine", "Agent_Continuity_Steward"]
     },
     "Kindness_City_Website": {
       "title": "Tzu Chi Kindness City",

@@ -18,8 +18,10 @@
     { short: 'AvEsLution Voice', url: 'https://avescheong.github.io/AvEsLution_Voice/' },
     { short: 'Hyperframe', url: 'https://avescheong.github.io/AvESLuTion_Hyperframe/' },
     { short: 'Motion Studio', url: 'https://avescheong.github.io/AvEsLuTion_Motion_Studio/' },
-    { short: 'Documentary Studio', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/' },
+    { short: 'Documentary Studio', url: 'https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/' },
     { short: 'Chibi Studio', url: 'https://avescheong.github.io/AvEsLution_Chibi_Studio/' },
+    { short: 'Suite Showcase', url: 'https://avescheong.github.io/AvEsLuTion_Suite_Showcase/' },
+    { short: 'Stock Research', url: 'https://avescheong.github.io/Stock_Specialist_Research/' },
     { short: 'Kindness City', url: 'https://kindnesscity.netlify.app/' },
     { short: 'All Repos', url: 'https://github.com/avescheong?tab=repositories' }
   ];

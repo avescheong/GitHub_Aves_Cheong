@@ -4,10 +4,10 @@
   "githubUsername": "avescheong",
   "contactEmail": "avescheong@gmail.com",
   "location": "Penang, Malaysia",
-  "auditDate": "2026-12-05",
+  "auditDate": "2026-12-07",
   "githubSource": "https://api.github.com/users/avescheong/repos",
-  "totalBaselineRepositories": 23,
-  "liveAppCount": 12,
+  "totalBaselineRepositories": 25,
+  "liveAppCount": 14,
   "routes": [
     {
       "id": "kai-adventures",
@@ -91,7 +91,7 @@
       "path": "/docvideo",
       "label": "Documentary Studio",
       "repo": "AvEsLuTion_Documentary_Video_Automation",
-      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
+      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/",
       "host": "avescheong.github.io",
       "role": "Automated documentary video production studio",
       "status": 301,
@@ -105,6 +105,28 @@
       "url": "https://avescheong.github.io/AvEsLution_Chibi_Studio/",
       "host": "avescheong.github.io",
       "role": "Stylized Chibi character & illustration creator for AvEsLution",
+      "status": 301,
+      "live": true
+    },
+    {
+      "id": "suite-showcase",
+      "path": "/showcase",
+      "label": "Suite Showcase",
+      "repo": "AvEsLuTion_Suite_Showcase",
+      "url": "https://avescheong.github.io/AvEsLuTion_Suite_Showcase/",
+      "host": "avescheong.github.io",
+      "role": "AvEsLuTion unified orbital space landing page & 3D Meteor Vault",
+      "status": 301,
+      "live": true
+    },
+    {
+      "id": "stock-research",
+      "path": "/stock",
+      "label": "Stock Research",
+      "repo": "Stock_Specialist_Research",
+      "url": "https://avescheong.github.io/Stock_Specialist_Research/",
+      "host": "avescheong.github.io",
+      "role": "Offline-first AI equity research & live valuation workbench",
       "status": 301,
       "live": true
     },
@@ -202,7 +224,7 @@
       "repo": "AvEsLuTion_Documentary_Video_Automation",
       "short": "Documentary Studio",
       "pillar": 2,
-      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/studio/",
+      "url": "https://avescheong.github.io/AvEsLuTion_Documentary_Video_Automation/",
       "github": "https://github.com/avescheong/AvEsLuTion_Documentary_Video_Automation"
     },
     {
@@ -212,6 +234,22 @@
       "pillar": 2,
       "url": "https://avescheong.github.io/AvEsLution_Chibi_Studio/",
       "github": "https://github.com/avescheong/AvEsLution_Chibi_Studio"
+    },
+    {
+      "id": "suite-showcase",
+      "repo": "AvEsLuTion_Suite_Showcase",
+      "short": "Suite Showcase",
+      "pillar": 2,
+      "url": "https://avescheong.github.io/AvEsLuTion_Suite_Showcase/",
+      "github": "https://github.com/avescheong/AvEsLuTion_Suite_Showcase"
+    },
+    {
+      "id": "stock-research",
+      "repo": "Stock_Specialist_Research",
+      "short": "Stock Research",
+      "pillar": 3,
+      "url": "https://avescheong.github.io/Stock_Specialist_Research/",
+      "github": "https://github.com/avescheong/Stock_Specialist_Research"
     },
     {
       "id": "kindness-city",
